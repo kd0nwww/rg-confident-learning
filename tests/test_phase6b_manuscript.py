@@ -139,6 +139,7 @@ def test_all_c1_c20_and_r1_r16_guards() -> None:
         "Remudin Reshid Mekuria",
         "Ala-Too International University",
         "0009-0001-8121-7054",
+        "0009-0005-6235-2954",
         "0000-0001-6207-8143",
     ):
         assert required in tex, f"Missing required author/affiliation/ORCID token: {required!r}"

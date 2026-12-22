@@ -192,8 +192,9 @@ def test_jgs_length_and_round3_edits() -> None:
     assert c20_phrase in main_tex and "test\\_phase4\\_xai.py" in main_tex, "Missing C20 shap bug-report sentence in main.tex"
     assert c20_phrase in supp_tex and "test\\_phase4\\_xai.py" in supp_tex, "Missing C20 shap bug-report sentence in supplement_jgs.tex"
 
-    # C23: Zenodo DOI placeholder appears strictly once in Data and Code Availability
-    assert main_tex.count("zenodo.XXXXXXX") == 1, "Expected zenodo.XXXXXXX strictly once in main.tex"
+    # C23: Live Zenodo Concept DOI appears strictly once in Data and Code Availability (no placeholder left)
+    assert "zenodo.XXXXXXX" not in main_tex, "Legacy zenodo.XXXXXXX placeholder still in main.tex"
+    assert main_tex.count("10.5281/zenodo.25540629") == 1, "Expected live Zenodo Concept DOI strictly once in main.tex"
 
     # 41/41 verified bib keys resolved with 0 undefined and 0 uncited in main.tex
     verified_keys = {

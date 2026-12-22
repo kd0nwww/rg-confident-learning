@@ -25,6 +25,7 @@ BLIND_LEAK_TOKENS: tuple[str, ...] = (
     "Kyrgyzstan",
     "alatoo.edu.kg",
     "0009-0001-8121-7054",
+    "0009-0005-6235-2954",
     "0000-0001-6207-8143",
 )
 
