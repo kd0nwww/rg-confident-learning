@@ -18,7 +18,7 @@ Across two temporally censored open archives from The Transparency Project—nat
 
 To keep the main manuscript concise and aligned with Journal of Gambling Studies formatting (~6,000 prose words, 6 tables, 4 figures), secondary specialist paradigms (Arms 7-8), full 14-arm and hyperparameter tables, the full Contour 1 semi-synthetic stress test, extended TreeSHAP tables, the shap float32 technical note, and the complete 95-test Holm-Bonferroni ledger are housed cleanly in our companion Online Supplementary Information (supplement_jgs.pdf).
 
-We confirm that this manuscript is original, has not been published previously, and is not under consideration elsewhere. All authors have approved the manuscript, declare no competing financial or non-financial interests and no external funding, and request publication via the journal's standard subscription (non-open-access / no-APC) publishing route. In full support of open science, our complete deterministic codebase, automated pytest anti-leakage suites, frozen experimental logs, architectural decision log, and results walkthrough notebook are prepared for permanent open archival on Zenodo (DOI minted at v1.0.0 release).
+We confirm that this manuscript is original, has not been published previously, and is not under consideration elsewhere. All authors have approved the manuscript, declare no competing financial or non-financial interests and no external funding, and request publication via the journal's standard subscription (non-open-access / no-APC) publishing route. In full support of open science, our complete deterministic codebase, automated pytest anti-leakage suites, frozen experimental logs, architectural decision log, and results walkthrough notebook are permanently archived on Zenodo at https://doi.org/10.5281/zenodo.25540629 (v1.0.0: 10.5281/zenodo.25540630).
 
 Thank you for your time and consideration.
 
@@ -26,5 +26,5 @@ Sincerely,
 
 Kirill Donetskov (Corresponding Author)
 ORCID: 0009-0001-8121-7054 | kirill.donetskov@alatoo.edu.kg
-On behalf of co-authors Magomed Mukhamedov and Remudin Reshid Mekuria
+On behalf of co-authors Magomed Mukhamedov (ORCID: 0009-0005-6235-2954) and Remudin Reshid Mekuria (ORCID: 0000-0001-6207-8143)
 Faculty of Engineering and Informatics, Ala-Too International University, Bishkek, Kyrgyzstan
