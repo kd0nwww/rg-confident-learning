@@ -1,0 +1,1878 @@
+{
+  "generated_at_utc": "2026-12-19T11:15:21.983665+00:00",
+  "policy": "Zero-Hallucination API-Verified Bibliography (DEC-008): 100% HTTP 200 from Crossref/PubMed/arXiv.",
+  "counts": {
+    "candidates_queried": 42,
+    "verified_included": 41,
+    "unverified_or_excluded": 1,
+    "explicit_policy_drops": 2
+  },
+  "explicit_drops": [
+    {
+      "bib_key": "braverman2010",
+      "reason": "Duplicate of braverman2012 (same paper; merged to single official DOI 10.1093/eurpub/ckp232 per DEC-008)."
+    },
+    {
+      "bib_key": "legrand2025",
+      "reason": "Explicitly dropped per DEC-008 (low-tier SvedbergOpen venue)."
+    }
+  ],
+  "entries": [
+    {
+      "bib_key": "abellan2018",
+      "intended": "Abellan et al., rough class noise estimator in ESWA",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "crossref_rest_api",
+      "exact_title": "AdaptativeCC4.5: Credal C4.5 with a rough class noise estimator",
+      "exact_authors": [
+        {
+          "given": "Joaquín",
+          "family": "Abellán"
+        },
+        {
+          "given": "Carlos J.",
+          "family": "Mantas"
+        },
+        {
+          "given": "Javier G.",
+          "family": "Castellano"
+        }
+      ],
+      "venue": "Expert Systems with Applications",
+      "volume": "92",
+      "number": "",
+      "pages": "363-379",
+      "year": 2018,
+      "doi": "10.1016/j.eswa.2017.09.057",
+      "arxiv_id": "",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "crossref_doi",
+          "target": "10.1016/j.eswa.2017.09.057",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "AdaptativeCC4.5: Credal C4.5 with a rough class noise estimator",
+          "returned_authors": [
+            {
+              "given": "Joaquín",
+              "family": "Abellán"
+            },
+            {
+              "given": "Carlos J.",
+              "family": "Mantas"
+            },
+            {
+              "given": "Javier G.",
+              "family": "Castellano"
+            }
+          ],
+          "returned_year": 2018,
+          "returned_doi": "10.1016/j.eswa.2017.09.057",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "abusitta2024",
+      "intended": "Abusitta, Li, & Fung (2024), XAI survey in ESWA",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "crossref_rest_api",
+      "exact_title": "Survey on Explainable AI: Techniques, challenges and open issues",
+      "exact_authors": [
+        {
+          "given": "Adel",
+          "family": "Abusitta"
+        },
+        {
+          "given": "Miles Q.",
+          "family": "Li"
+        },
+        {
+          "given": "Benjamin C.M.",
+          "family": "Fung"
+        }
+      ],
+      "venue": "Expert Systems with Applications",
+      "volume": "255",
+      "number": "",
+      "pages": "124710",
+      "year": 2024,
+      "doi": "10.1016/j.eswa.2024.124710",
+      "arxiv_id": "",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "crossref_doi",
+          "target": "10.1016/j.eswa.2024.124710",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "Survey on Explainable AI: Techniques, challenges and open issues",
+          "returned_authors": [
+            {
+              "given": "Adel",
+              "family": "Abusitta"
+            },
+            {
+              "given": "Miles Q.",
+              "family": "Li"
+            },
+            {
+              "given": "Benjamin C.M.",
+              "family": "Fung"
+            }
+          ],
+          "returned_year": 2024,
+          "returned_doi": "10.1016/j.eswa.2024.124710",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "andersson2025",
+      "intended": "Andersson et al. (2025), JBA",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "crossref_rest_api",
+      "exact_title": "Insights into the temporal dynamics of identifying problem gambling on an online casino: A machine learning study on routinely collected individual account data",
+      "exact_authors": [
+        "Sam Andersson",
+        "Per Carlbring",
+        "Keenan Lyon",
+        "Måns Bermell",
+        "Philip Lindner"
+      ],
+      "venue": "Journal of Behavioral Addictions",
+      "volume": "14",
+      "number": "1",
+      "pages": "490-500",
+      "year": 2025,
+      "doi": "10.1556/2006.2025.00013",
+      "arxiv_id": "",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "crossref_doi",
+          "target": "10.1556/2006.2025.00013",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "Insights into the temporal dynamics of identifying problem gambling on an online casino: A machine learning study on routinely collected individual account data",
+          "returned_authors": [
+            "Sam Andersson",
+            "Per Carlbring",
+            "Keenan Lyon",
+            "Måns Bermell",
+            "Philip Lindner"
+          ],
+          "returned_year": 2025,
+          "returned_doi": "10.1556/2006.2025.00013",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "andersson2026",
+      "intended": "Andersson et al. (2026), EPJ Data Science (fallback Research Square)",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "crossref_rest_api",
+      "exact_title": "Heavy-tail-aware representation learning and dynamic Bayesian state modelling to derive an operational proxy definition of problem gambling risk from routine online gambling data",
+      "exact_authors": [
+        "Sam Andersson",
+        "Helga Westerlind",
+        "Timo Koski",
+        "Keenan Lyon",
+        "Per Carlbring",
+        "Philip Lindner",
+        "Olof Molander"
+      ],
+      "venue": "EPJ Data Science",
+      "volume": "15",
+      "number": "1",
+      "pages": "77",
+      "year": 2026,
+      "doi": "10.1140/epjds/s13688-026-00698-3",
+      "arxiv_id": "",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "crossref_doi",
+          "target": "10.1140/epjds/s13688-026-00698-3",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "Heavy-tail-aware representation learning and dynamic Bayesian state modelling to derive an operational proxy definition of problem gambling risk from routine online gambling data",
+          "returned_authors": [
+            "Sam Andersson",
+            "Helga Westerlind",
+            "Timo Koski",
+            "Keenan Lyon",
+            "Per Carlbring",
+            "Philip Lindner",
+            "Olof Molander"
+          ],
+          "returned_year": 2026,
+          "returned_doi": "10.1140/epjds/s13688-026-00698-3",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "auer2024",
+      "intended": "Auer & Griffiths (2024), IJMHA",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "crossref_rest_api",
+      "exact_title": "Predicting High-Risk Gambling Based on the First Seven Days of Gambling Activity After Registration Using Account-Based Tracking Data",
+      "exact_authors": [
+        "Michael Auer",
+        "Mark D. Griffiths"
+      ],
+      "venue": "International Journal of Mental Health and Addiction",
+      "volume": "22",
+      "number": "6",
+      "pages": "3397-3413",
+      "year": 2024,
+      "doi": "10.1007/s11469-023-01056-4",
+      "arxiv_id": "",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "crossref_doi",
+          "target": "10.1007/s11469-023-01056-4",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "Predicting High-Risk Gambling Based on the First Seven Days of Gambling Activity After Registration Using Account-Based Tracking Data",
+          "returned_authors": [
+            "Michael Auer",
+            "Mark D. Griffiths"
+          ],
+          "returned_year": 2024,
+          "returned_doi": "10.1007/s11469-023-01056-4",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "auer2026",
+      "intended": "Auer & Griffiths (2026), IJMHA",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "crossref_rest_api",
+      "exact_title": "Using Machine-Learning Algorithms to Predict Self-Reported Problem Gambling Among a Sample of Online Gamblers",
+      "exact_authors": [
+        "Michael Auer",
+        "Mark D. Griffiths"
+      ],
+      "venue": "International Journal of Mental Health and Addiction",
+      "volume": "24",
+      "number": "5",
+      "pages": "4436-4464",
+      "year": 2026,
+      "doi": "10.1007/s11469-025-01602-2",
+      "arxiv_id": "",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "crossref_doi",
+          "target": "10.1007/s11469-025-01602-2",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "Using Machine-Learning Algorithms to Predict Self-Reported Problem Gambling Among a Sample of Online Gamblers",
+          "returned_authors": [
+            "Michael Auer",
+            "Mark D. Griffiths"
+          ],
+          "returned_year": 2026,
+          "returned_doi": "10.1007/s11469-025-01602-2",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "bates2024",
+      "intended": "Bates, Hastie, & Tibshirani (2024), JASA — Cross-validation uncertainty",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "crossref_rest_api",
+      "exact_title": "Cross-Validation: What Does It Estimate and How Well Does It Do It?",
+      "exact_authors": [
+        "Stephen Bates",
+        "Trevor Hastie",
+        "Robert Tibshirani"
+      ],
+      "venue": "Journal of the American Statistical Association",
+      "volume": "119",
+      "number": "546",
+      "pages": "1434-1445",
+      "year": 2024,
+      "doi": "10.1080/01621459.2023.2197686",
+      "arxiv_id": "",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "crossref_doi",
+          "target": "10.1080/01621459.2023.2197686",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "Cross-Validation: What Does It Estimate and How Well Does It Do It?",
+          "returned_authors": [
+            "Stephen Bates",
+            "Trevor Hastie",
+            "Robert Tibshirani"
+          ],
+          "returned_year": 2024,
+          "returned_doi": "10.1080/01621459.2023.2197686",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "braverman2012",
+      "intended": "Braverman & Shaffer (2012), Eur. J. Public Health (single merged entry)",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "crossref_rest_api",
+      "exact_title": "How do gamblers start gambling: identifying behavioural markers for high-risk internet gambling",
+      "exact_authors": [
+        "J. Braverman",
+        "H. J. Shaffer"
+      ],
+      "venue": "The European Journal of Public Health",
+      "volume": "22",
+      "number": "2",
+      "pages": "273-278",
+      "year": 2012,
+      "doi": "10.1093/eurpub/ckp232",
+      "arxiv_id": "",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "crossref_doi",
+          "target": "10.1093/eurpub/ckp232",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "How do gamblers start gambling: identifying behavioural markers for high-risk internet gambling",
+          "returned_authors": [
+            "J. Braverman",
+            "H. J. Shaffer"
+          ],
+          "returned_year": 2012,
+          "returned_doi": "10.1093/eurpub/ckp232",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "braverman2013",
+      "intended": "Braverman, LaPlante, Nelson, & Shaffer (2013), Psych. Addict. Behav.",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "crossref_rest_api (via_search_doi)",
+      "exact_title": "Using cross-game behavioral markers for early identification of high-risk internet gamblers.",
+      "exact_authors": [
+        "Julia Braverman",
+        "Debi A. LaPlante",
+        "Sarah E. Nelson",
+        "Howard J. Shaffer"
+      ],
+      "venue": "Psychology of Addictive Behaviors",
+      "volume": "27",
+      "number": "3",
+      "pages": "868-877",
+      "year": 2013,
+      "doi": "10.1037/a0032818",
+      "arxiv_id": "",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "crossref_doi",
+          "target": "10.1037/a0030847",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "What Is a Mind? III: Buddhism and Cognitive Science",
+          "returned_authors": [
+            "Thomas Leahey"
+          ],
+          "returned_year": 2012,
+          "returned_doi": "10.1037/a0030847",
+          "surname_and_title_match": false
+        },
+        {
+          "api": "crossref_search",
+          "target": "Braverman LaPlante Nelson Shaffer 2013 Psychology of Addictive Behaviors internet gamblers",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "Using cross-game behavioral markers for early identification of high-risk internet gamblers.",
+          "returned_authors": [
+            "Julia Braverman",
+            "Debi A. LaPlante",
+            "Sarah E. Nelson",
+            "Howard J. Shaffer"
+          ],
+          "returned_year": 2013,
+          "returned_doi": "10.1037/a0032818",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "catania2021",
+      "intended": "Catania & Griffiths (2021), IJERPH",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "crossref_rest_api",
+      "exact_title": "Understanding Online Voluntary Self-Exclusion in Gambling: An Empirical Study Using Account-Based Behavioral Tracking Data",
+      "exact_authors": [
+        "Maris Catania",
+        "Mark D. Griffiths"
+      ],
+      "venue": "International Journal of Environmental Research and Public Health",
+      "volume": "18",
+      "number": "4",
+      "pages": "2000",
+      "year": 2021,
+      "doi": "10.3390/ijerph18042000",
+      "arxiv_id": "",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "crossref_doi",
+          "target": "10.3390/ijerph18042000",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "Understanding Online Voluntary Self-Exclusion in Gambling: An Empirical Study Using Account-Based Behavioral Tracking Data",
+          "returned_authors": [
+            "Maris Catania",
+            "Mark D. Griffiths"
+          ],
+          "returned_year": 2021,
+          "returned_doi": "10.3390/ijerph18042000",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "challetbouju2020",
+      "intended": "Challet-Bouju et al. (2020), JGS 36(4):1215-1238",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "crossref_rest_api (via_search_doi)",
+      "exact_title": "Modeling Early Gambling Behavior Using Indicators from Online Lottery Gambling Tracking Data: Longitudinal Analysis",
+      "exact_authors": [
+        "Gaëlle Challet-Bouju",
+        "Jean-Benoit Hardouin",
+        "Elsa Thiabaud",
+        "Anaïs Saillard",
+        "Yann Donnio",
+        "Marie Grall-Bronnec",
+        "Bastien Perrot"
+      ],
+      "venue": "Journal of Medical Internet Research",
+      "volume": "22",
+      "number": "8",
+      "pages": "e17675",
+      "year": 2020,
+      "doi": "10.2196/17675",
+      "arxiv_id": "",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "crossref_doi",
+          "target": "10.1007/s10899-019-09912-w",
+          "http_status": 404,
+          "error": "HTTP 404 for Crossref DOI 10.1007/s10899-019-09912-w",
+          "surname_and_title_match": false
+        },
+        {
+          "api": "crossref_search",
+          "target": "Challet-Bouju 2020 Journal of Gambling Studies online lottery gambling tracking",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "Modeling Early Gambling Behavior Using Indicators from Online Lottery Gambling Tracking Data: Longitudinal Analysis",
+          "returned_authors": [
+            "Gaëlle Challet-Bouju",
+            "Jean-Benoit Hardouin",
+            "Elsa Thiabaud",
+            "Anaïs Saillard",
+            "Yann Donnio",
+            "Marie Grall-Bronnec",
+            "Bastien Perrot"
+          ],
+          "returned_year": 2020,
+          "returned_doi": "10.2196/17675",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "chibane2025",
+      "intended": "Chibane et al. (2025), arXiv:2511.02738",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "arxiv_api",
+      "exact_title": "Calibration improves detection of mislabeled examples",
+      "exact_authors": [
+        "Ilies Chibane",
+        "Thomas George",
+        "Pierre Nodet",
+        "Vincent Lemaire"
+      ],
+      "venue": "",
+      "volume": "",
+      "number": "",
+      "pages": "",
+      "year": 2025,
+      "doi": "",
+      "arxiv_id": "2511.02738",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "arxiv",
+          "target": "2511.02738",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "Calibration improves detection of mislabeled examples",
+          "returned_authors": [
+            "Ilies Chibane",
+            "Thomas George",
+            "Pierre Nodet",
+            "Vincent Lemaire"
+          ],
+          "returned_year": 2025,
+          "returned_doi": "",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "edson2025",
+      "intended": "Edson et al. (2025), JGS",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "crossref_rest_api",
+      "exact_title": "Multidimensional Loss Chasing among Online Gamblers: Assessing Optimized Thresholds for the Prediction of Gambling Harm",
+      "exact_authors": [
+        "Timothy C. Edson",
+        "Eric R. Louderback",
+        "Matthew A. Tom",
+        "Debi A. LaPlante"
+      ],
+      "venue": "Journal of Gambling Studies",
+      "volume": "41",
+      "number": "4",
+      "pages": "1443-1467",
+      "year": 2025,
+      "doi": "10.1007/s10899-025-10391-1",
+      "arxiv_id": "",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "crossref_doi",
+          "target": "10.1007/s10899-025-10391-1",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "Multidimensional Loss Chasing among Online Gamblers: Assessing Optimized Thresholds for the Prediction of Gambling Harm",
+          "returned_authors": [
+            "Timothy C. Edson",
+            "Eric R. Louderback",
+            "Matthew A. Tom",
+            "Debi A. LaPlante"
+          ],
+          "returned_year": 2025,
+          "returned_doi": "10.1007/s10899-025-10391-1",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "elkan2008",
+      "intended": "Elkan & Noto (2008), KDD",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "crossref_rest_api",
+      "exact_title": "Learning classifiers from only positive and unlabeled data",
+      "exact_authors": [
+        "Charles Elkan",
+        "Keith Noto"
+      ],
+      "venue": "Proceedings of the 14th ACM SIGKDD international conference on Knowledge discovery and data mining",
+      "volume": "",
+      "number": "",
+      "pages": "213-220",
+      "year": 2008,
+      "doi": "10.1145/1401890.1401920",
+      "arxiv_id": "",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "crossref_doi",
+          "target": "10.1145/1401890.1401920",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "Learning classifiers from only positive and unlabeled data",
+          "returned_authors": [
+            "Charles Elkan",
+            "Keith Noto"
+          ],
+          "returned_year": 2008,
+          "returned_doi": "10.1145/1401890.1401920",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "finkenwirth2021",
+      "intended": "Finkenwirth et al. (2021), IGS 21(2):220-237",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "crossref_rest_api (via_search_doi)",
+      "exact_title": "Using machine learning to predict self-exclusion status in online gamblers on the PlayNow.com platform in British Columbia",
+      "exact_authors": [
+        "Stephanie Finkenwirth",
+        "Kent MacDonald",
+        "Xiaolei Deng",
+        "Tilman Lesch",
+        "Luke Clark"
+      ],
+      "venue": "International Gambling Studies",
+      "volume": "21",
+      "number": "2",
+      "pages": "220-237",
+      "year": 2021,
+      "doi": "10.1080/14459795.2020.1832132",
+      "arxiv_id": "",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "crossref_doi",
+          "target": "10.1080/14459795.2021.1883705",
+          "http_status": 404,
+          "error": "HTTP 404 for Crossref DOI 10.1080/14459795.2021.1883705",
+          "surname_and_title_match": false
+        },
+        {
+          "api": "crossref_search",
+          "target": "Finkenwirth MacDonald Deng Lesch Clark 2021 International Gambling Studies self-exclusion",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "Using machine learning to predict self-exclusion status in online gamblers on the PlayNow.com platform in British Columbia",
+          "returned_authors": [
+            "Stephanie Finkenwirth",
+            "Kent MacDonald",
+            "Xiaolei Deng",
+            "Tilman Lesch",
+            "Luke Clark"
+          ],
+          "returned_year": 2021,
+          "returned_doi": "10.1080/14459795.2020.1832132",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "ghaharian2026",
+      "intended": "Ghaharian et al. (2026), JGS (fallback arXiv:2511.21658)",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "crossref_rest_api",
+      "exact_title": "The Need for Benchmarks to Advance AI-Enabled Player Risk Detection in Gambling",
+      "exact_authors": [
+        "Kasra Ghaharian",
+        "Simo Dragicevic",
+        "Chris Percy",
+        "Sarah E. Nelson",
+        "W. Spencer Murch",
+        "Robert M. Heirene",
+        "Kahlil Simeon-Rose",
+        "Tracy Schrans"
+      ],
+      "venue": "Journal of Gambling Studies",
+      "volume": "42",
+      "number": "1",
+      "pages": "1-26",
+      "year": 2026,
+      "doi": "10.1007/s10899-026-10483-6",
+      "arxiv_id": "",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "crossref_doi",
+          "target": "10.1007/s10899-026-10483-6",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "The Need for Benchmarks to Advance AI-Enabled Player Risk Detection in Gambling",
+          "returned_authors": [
+            "Kasra Ghaharian",
+            "Simo Dragicevic",
+            "Chris Percy",
+            "Sarah E. Nelson",
+            "W. Spencer Murch",
+            "Robert M. Heirene",
+            "Kahlil Simeon-Rose",
+            "Tracy Schrans"
+          ],
+          "returned_year": 2026,
+          "returned_doi": "10.1007/s10899-026-10483-6",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "gray2012",
+      "intended": "Gray, LaPlante, & Shaffer (2012), Psych. Addict. Behav.",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "crossref_rest_api (via_search_doi)",
+      "exact_title": "Behavioral characteristics of Internet gamblers who trigger corporate responsible gambling interventions.",
+      "exact_authors": [
+        "Heather M. Gray",
+        "Debi A. LaPlante",
+        "Howard J. Shaffer"
+      ],
+      "venue": "Psychology of Addictive Behaviors",
+      "volume": "26",
+      "number": "3",
+      "pages": "527-535",
+      "year": 2012,
+      "doi": "10.1037/a0028545",
+      "arxiv_id": "",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "crossref_doi",
+          "target": "10.1037/a0027545",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "Mnemonic strategy training improves memory for object location associations in both healthy elderly and patients with amnestic mild cognitive impairment: A randomized, single-blind study.",
+          "returned_authors": [
+            "Benjamin M. Hampstead",
+            "Krish Sathian",
+            "Pamela A. Phillips",
+            "Akshay Amaraneni",
+            "William R. Delaune",
+            "Anthony Y. Stringer"
+          ],
+          "returned_year": 2012,
+          "returned_doi": "10.1037/a0027545",
+          "surname_and_title_match": false
+        },
+        {
+          "api": "crossref_search",
+          "target": "Gray LaPlante Shaffer 2012 Psychology of Addictive Behaviors Behavioral Characteristics responsible gambling",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "Behavioral characteristics of Internet gamblers who trigger corporate responsible gambling interventions.",
+          "returned_authors": [
+            "Heather M. Gray",
+            "Debi A. LaPlante",
+            "Howard J. Shaffer"
+          ],
+          "returned_year": 2012,
+          "returned_doi": "10.1037/a0028545",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "griffiths2016",
+      "intended": "Auer & Griffiths (2016/2017) Should voluntary self-exclusion by gamblers be used as a proxy measure for problem gambling",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "crossref_rest_api",
+      "exact_title": "Should Voluntary \"Self-Exclusion\" by Gamblers be used as a Proxy Measure for Problem Gambling?",
+      "exact_authors": [
+        "Mark D Griffiths"
+      ],
+      "venue": "MOJ Addiction Medicine & Therapy",
+      "volume": "2",
+      "number": "2",
+      "pages": "",
+      "year": 2016,
+      "doi": "10.15406/mojamt.2016.02.00019",
+      "arxiv_id": "",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "crossref_doi",
+          "target": "10.15406/mojamt.2016.02.00019",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "Should Voluntary \"Self-Exclusion\" by Gamblers be used as a Proxy Measure for Problem Gambling?",
+          "returned_authors": [
+            "Mark D Griffiths"
+          ],
+          "returned_year": 2016,
+          "returned_doi": "10.15406/mojamt.2016.02.00019",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "heirene2026",
+      "intended": "Heirene et al. (2026), JBA",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "crossref_rest_api",
+      "exact_title": "Predicting problem gambling among online sports and race bettors: Assessing the value of machine learning using behavioural and self-reported data",
+      "exact_authors": [
+        "Robert M. Heirene",
+        "Eden Zhang",
+        "Darya Vanichkina",
+        "Charles T. de Leau",
+        "Eunice L. Y. Huynh",
+        "Sally M. Gainsbury"
+      ],
+      "venue": "Journal of Behavioral Addictions",
+      "volume": "15",
+      "number": "2",
+      "pages": "846-862",
+      "year": 2026,
+      "doi": "10.1556/2006.2025.00525",
+      "arxiv_id": "",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "crossref_doi",
+          "target": "10.1556/2006.2025.00525",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "Predicting problem gambling among online sports and race bettors: Assessing the value of machine learning using behavioural and self-reported data",
+          "returned_authors": [
+            "Robert M. Heirene",
+            "Eden Zhang",
+            "Darya Vanichkina",
+            "Charles T. de Leau",
+            "Eunice L. Y. Huynh",
+            "Sally M. Gainsbury"
+          ],
+          "returned_year": 2026,
+          "returned_doi": "10.1556/2006.2025.00525",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "hopfgartner2023",
+      "intended": "Hopfgartner et al. (2023), JGS",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "crossref_rest_api",
+      "exact_title": "Predicting self-exclusion among online gamblers: An empirical real-world study",
+      "exact_authors": [
+        "Niklas Hopfgartner",
+        "Michael Auer",
+        "Mark D. Griffiths",
+        "Denis Helic"
+      ],
+      "venue": "Journal of Gambling Studies",
+      "volume": "39",
+      "number": "1",
+      "pages": "447-465",
+      "year": 2023,
+      "doi": "10.1007/s10899-022-10149-z",
+      "arxiv_id": "",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "crossref_doi",
+          "target": "10.1007/s10899-022-10149-z",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "Predicting self-exclusion among online gamblers: An empirical real-world study",
+          "returned_authors": [
+            "Niklas Hopfgartner",
+            "Michael Auer",
+            "Mark D. Griffiths",
+            "Denis Helic"
+          ],
+          "returned_year": 2023,
+          "returned_doi": "10.1007/s10899-022-10149-z",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "idrees2026",
+      "intended": "Idrees et al. (2026), Research Square",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "crossref_rest_api",
+      "exact_title": "Distinguishing Order Effects from Random Variation in Cleaning Pipelines for Tabular Data Classification",
+      "exact_authors": [
+        "Muhammad Idrees",
+        "Zaheer Ullah",
+        "Thanh Thi Nguyen",
+        "Muhammad Taimour Hamid"
+      ],
+      "venue": "",
+      "volume": "",
+      "number": "",
+      "pages": "",
+      "year": 2026,
+      "doi": "10.21203/rs.3.rs-11432555/v1",
+      "arxiv_id": "",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "crossref_doi",
+          "target": "10.21203/rs.3.rs-11432555/v1",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "Distinguishing Order Effects from Random Variation in Cleaning Pipelines for Tabular Data Classification",
+          "returned_authors": [
+            "Muhammad Idrees",
+            "Zaheer Ullah",
+            "Thanh Thi Nguyen",
+            "Muhammad Taimour Hamid"
+          ],
+          "returned_year": 2026,
+          "returned_doi": "10.21203/rs.3.rs-11432555/v1",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "jiao2024",
+      "intended": "Jiao et al. (2024), arXiv:2403.15962",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "arxiv_api",
+      "exact_title": "Detection of Problem Gambling with Less Features Using Machine Learning Methods",
+      "exact_authors": [
+        "Yang Jiao",
+        "Gloria Wong-Padoongpatt",
+        "Mei Yang"
+      ],
+      "venue": "",
+      "volume": "",
+      "number": "",
+      "pages": "",
+      "year": 2024,
+      "doi": "",
+      "arxiv_id": "2403.15962",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "arxiv",
+          "target": "2403.15962",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "Detection of Problem Gambling with Less Features Using Machine Learning Methods",
+          "returned_authors": [
+            "Yang Jiao",
+            "Gloria Wong-Padoongpatt",
+            "Mei Yang"
+          ],
+          "returned_year": 2024,
+          "returned_doi": "",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "kumar2024",
+      "intended": "Kumar & Lambert (2024), PeerJ CS (PULSNAR)",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "crossref_rest_api",
+      "exact_title": "Positive Unlabeled Learning Selected Not At Random (PULSNAR): class proportion estimation without the selected completely at random assumption",
+      "exact_authors": [
+        "Praveen Kumar",
+        "Christophe G. Lambert"
+      ],
+      "venue": "PeerJ Computer Science",
+      "volume": "10",
+      "number": "",
+      "pages": "e2451",
+      "year": 2024,
+      "doi": "10.7717/peerj-cs.2451",
+      "arxiv_id": "",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "crossref_doi",
+          "target": "10.7717/peerj-cs.2451",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "Positive Unlabeled Learning Selected Not At Random (PULSNAR): class proportion estimation without the selected completely at random assumption",
+          "returned_authors": [
+            "Praveen Kumar",
+            "Christophe G. Lambert"
+          ],
+          "returned_year": 2024,
+          "returned_doi": "10.7717/peerj-cs.2451",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "kumar2025",
+      "intended": "Kumar et al. (2025), IEEE JBHI",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "crossref_rest_api",
+      "exact_title": "Detecting Opioid Use Disorder in Health Claims Data With Positive Unlabeled Learning",
+      "exact_authors": [
+        "Praveen Kumar",
+        "Fariha Moomtaheen",
+        "Scott A. Malec",
+        "Jeremy J. Yang",
+        "Cristian G. Bologa",
+        "Kristan A Schneider",
+        "Yiliang Zhu",
+        "Mauricio Tohen",
+        "Gerardo Villarreal",
+        "Douglas J. Perkins",
+        "Elliot M. Fielstein",
+        "Sharon E. Davis",
+        "Michael E. Matheny",
+        "Christophe G. Lambert"
+      ],
+      "venue": "IEEE Journal of Biomedical and Health Informatics",
+      "volume": "29",
+      "number": "2",
+      "pages": "750-757",
+      "year": 2025,
+      "doi": "10.1109/jbhi.2024.3515805",
+      "arxiv_id": "",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "crossref_doi",
+          "target": "10.1109/JBHI.2024.3515805",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "Detecting Opioid Use Disorder in Health Claims Data With Positive Unlabeled Learning",
+          "returned_authors": [
+            "Praveen Kumar",
+            "Fariha Moomtaheen",
+            "Scott A. Malec",
+            "Jeremy J. Yang",
+            "Cristian G. Bologa",
+            "Kristan A Schneider",
+            "Yiliang Zhu",
+            "Mauricio Tohen",
+            "Gerardo Villarreal",
+            "Douglas J. Perkins",
+            "Elliot M. Fielstein",
+            "Sharon E. Davis",
+            "Michael E. Matheny",
+            "Christophe G. Lambert"
+          ],
+          "returned_year": 2025,
+          "returned_doi": "10.1109/jbhi.2024.3515805",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "labrie2007",
+      "intended": "LaBrie et al. (2007), JGS",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "crossref_rest_api",
+      "exact_title": "Assessing the Playing Field: A Prospective Longitudinal Study of Internet Sports Gambling Behavior",
+      "exact_authors": [
+        "Richard A. LaBrie",
+        "Debi A. LaPlante",
+        "Sarah E. Nelson",
+        "Anja Schumann",
+        "Howard J. Shaffer"
+      ],
+      "venue": "Journal of Gambling Studies",
+      "volume": "23",
+      "number": "3",
+      "pages": "347-362",
+      "year": 2007,
+      "doi": "10.1007/s10899-007-9067-3",
+      "arxiv_id": "",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "crossref_doi",
+          "target": "10.1007/s10899-007-9067-3",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "Assessing the Playing Field: A Prospective Longitudinal Study of Internet Sports Gambling Behavior",
+          "returned_authors": [
+            "Richard A. LaBrie",
+            "Debi A. LaPlante",
+            "Sarah E. Nelson",
+            "Anja Schumann",
+            "Howard J. Shaffer"
+          ],
+          "returned_year": 2007,
+          "returned_doi": "10.1007/s10899-007-9067-3",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "lundberg2020",
+      "intended": "Lundberg et al. (2020), Nature Machine Intelligence",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "crossref_rest_api",
+      "exact_title": "From local explanations to global understanding with explainable AI for trees",
+      "exact_authors": [
+        "Scott M. Lundberg",
+        "Gabriel Erion",
+        "Hugh Chen",
+        "Alex DeGrave",
+        "Jordan M. Prutkin",
+        "Bala Nair",
+        "Ronit Katz",
+        "Jonathan Himmelfarb",
+        "Nisha Bansal",
+        "Su-In Lee"
+      ],
+      "venue": "Nature Machine Intelligence",
+      "volume": "2",
+      "number": "1",
+      "pages": "56-67",
+      "year": 2020,
+      "doi": "10.1038/s42256-019-0138-9",
+      "arxiv_id": "",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "crossref_doi",
+          "target": "10.1038/s42256-019-0138-9",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "From local explanations to global understanding with explainable AI for trees",
+          "returned_authors": [
+            "Scott M. Lundberg",
+            "Gabriel Erion",
+            "Hugh Chen",
+            "Alex DeGrave",
+            "Jordan M. Prutkin",
+            "Bala Nair",
+            "Ronit Katz",
+            "Jonathan Himmelfarb",
+            "Nisha Bansal",
+            "Su-In Lee"
+          ],
+          "returned_year": 2020,
+          "returned_doi": "10.1038/s42256-019-0138-9",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "luo2025",
+      "intended": "Luo, Quan, & Xu (2025) Robust-GBDT Knowledge and Information Systems",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "crossref_rest_api (via_search_doi)",
+      "exact_title": "Robust-GBDT: leveraging robust loss for noisy and imbalanced classification with GBDT",
+      "exact_authors": [
+        "Jiaqi Luo",
+        "Yuedong Quan",
+        "Shixin Xu"
+      ],
+      "venue": "Knowledge and Information Systems",
+      "volume": "67",
+      "number": "12",
+      "pages": "12361-12381",
+      "year": 2025,
+      "doi": "10.1007/s10115-025-02595-z",
+      "arxiv_id": "",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "crossref_doi",
+          "target": "10.1007/s10115-025-02521-5",
+          "http_status": 404,
+          "error": "HTTP 404 for Crossref DOI 10.1007/s10115-025-02521-5",
+          "surname_and_title_match": false
+        },
+        {
+          "api": "crossref_search",
+          "target": "Robust-GBDT Leveraging robust loss for noisy and imbalanced classification with GBDT",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "Robust-GBDT: leveraging robust loss for noisy and imbalanced classification with GBDT",
+          "returned_authors": [
+            "Jiaqi Luo",
+            "Yuedong Quan",
+            "Shixin Xu"
+          ],
+          "returned_year": 2025,
+          "returned_doi": "10.1007/s10115-025-02595-z",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "luquiens2018",
+      "intended": "Luquiens et al. (2018), BMJ Open",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "crossref_rest_api",
+      "exact_title": "Description and assessment of trustability of motives for self-exclusion reported by online poker gamblers in a cohort using account-based gambling data",
+      "exact_authors": [
+        "Amandine Luquiens",
+        "Delphine Vendryes",
+        "Henri-Jean Aubin",
+        "Amine Benyamina",
+        "Stéphane Gaiffas",
+        "Emmanuel Bacry"
+      ],
+      "venue": "BMJ Open",
+      "volume": "8",
+      "number": "12",
+      "pages": "e022541",
+      "year": 2018,
+      "doi": "10.1136/bmjopen-2018-022541",
+      "arxiv_id": "",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "crossref_doi",
+          "target": "10.1136/bmjopen-2018-022541",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "Description and assessment of trustability of motives for self-exclusion reported by online poker gamblers in a cohort using account-based gambling data",
+          "returned_authors": [
+            "Amandine Luquiens",
+            "Delphine Vendryes",
+            "Henri-Jean Aubin",
+            "Amine Benyamina",
+            "Stéphane Gaiffas",
+            "Emmanuel Bacry"
+          ],
+          "returned_year": 2018,
+          "returned_doi": "10.1136/bmjopen-2018-022541",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "morampudi2026",
+      "intended": "Morampudi et al. (2026), Algorithms",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "crossref_rest_api",
+      "exact_title": "Noise-Dependent Robustness of XGBoost, LightGBM, and CatBoost",
+      "exact_authors": [
+        "Arun Morampudi",
+        "Praveena Padi",
+        "Pradeep Kumar Dolabehera Kakitapelli",
+        "Rakesh Kumar Surapani"
+      ],
+      "venue": "Algorithms",
+      "volume": "19",
+      "number": "9",
+      "pages": "730",
+      "year": 2026,
+      "doi": "10.3390/a19090730",
+      "arxiv_id": "",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "crossref_doi",
+          "target": "10.3390/a19090730",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "Noise-Dependent Robustness of XGBoost, LightGBM, and CatBoost",
+          "returned_authors": [
+            "Arun Morampudi",
+            "Praveena Padi",
+            "Pradeep Kumar Dolabehera Kakitapelli",
+            "Rakesh Kumar Surapani"
+          ],
+          "returned_year": 2026,
+          "returned_doi": "10.3390/a19090730",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "murch2024chbr",
+      "intended": "Murch, Kairouz, & French (2024), CHB Reports",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "crossref_rest_api",
+      "exact_title": "Establishing the temporal stability of machine learning models that detect online gambling-related harms",
+      "exact_authors": [
+        "W. Spencer Murch",
+        "Sylvia Kairouz",
+        "Martin French"
+      ],
+      "venue": "Computers in Human Behavior Reports",
+      "volume": "14",
+      "number": "",
+      "pages": "100427",
+      "year": 2024,
+      "doi": "10.1016/j.chbr.2024.100427",
+      "arxiv_id": "",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "crossref_doi",
+          "target": "10.1016/j.chbr.2024.100427",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "Establishing the temporal stability of machine learning models that detect online gambling-related harms",
+          "returned_authors": [
+            "W. Spencer Murch",
+            "Sylvia Kairouz",
+            "Martin French"
+          ],
+          "returned_year": 2024,
+          "returned_doi": "10.1016/j.chbr.2024.100427",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "murch2025igs",
+      "intended": "Murch, Kairouz, & French (2025), IGS",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "crossref_rest_api",
+      "exact_title": "Comparing ‘fair’ machine learning models for detecting at-risk online gamblers",
+      "exact_authors": [
+        "W. Spencer Murch",
+        "Sylvia Kairouz",
+        "Martin French"
+      ],
+      "venue": "International Gambling Studies",
+      "volume": "25",
+      "number": "1",
+      "pages": "84-106",
+      "year": 2025,
+      "doi": "10.1080/14459795.2024.2412051",
+      "arxiv_id": "",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "crossref_doi",
+          "target": "10.1080/14459795.2024.2412051",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "Comparing ‘fair’ machine learning models for detecting at-risk online gamblers",
+          "returned_authors": [
+            "W. Spencer Murch",
+            "Sylvia Kairouz",
+            "Martin French"
+          ],
+          "returned_year": 2025,
+          "returned_doi": "10.1080/14459795.2024.2412051",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "nadeau2003",
+      "intended": "Nadeau & Bengio (2003), Machine Learning — Corrected repeated-CV t-test",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "crossref_rest_api",
+      "exact_title": "Inference for the Generalization Error",
+      "exact_authors": [
+        "Claude Nadeau",
+        "Yoshua Bengio"
+      ],
+      "venue": "Machine Learning",
+      "volume": "52",
+      "number": "3",
+      "pages": "239-281",
+      "year": 2003,
+      "doi": "10.1023/a:1024068626366",
+      "arxiv_id": "",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "crossref_doi",
+          "target": "10.1023/A:1024068626366",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "Inference for the Generalization Error",
+          "returned_authors": [
+            "Claude Nadeau",
+            "Yoshua Bengio"
+          ],
+          "returned_year": 2003,
+          "returned_doi": "10.1023/a:1024068626366",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "nelson2022",
+      "intended": "Nelson et al. (2022), Psych. Addict. Behav.",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "crossref_rest_api",
+      "exact_title": "Time out: Prediction of self-exclusion from daily fantasy sports.",
+      "exact_authors": [
+        "Sarah E. Nelson",
+        "Timothy C. Edson",
+        "Alessandra Grossman",
+        "Eric R. Louderback",
+        "Heather M. Gray",
+        "Debi A. LaPlante"
+      ],
+      "venue": "Psychology of Addictive Behaviors",
+      "volume": "36",
+      "number": "4",
+      "pages": "318-332",
+      "year": 2022,
+      "doi": "10.1037/adb0000829",
+      "arxiv_id": "",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "crossref_doi",
+          "target": "10.1037/adb0000829",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "Time out: Prediction of self-exclusion from daily fantasy sports.",
+          "returned_authors": [
+            "Sarah E. Nelson",
+            "Timothy C. Edson",
+            "Alessandra Grossman",
+            "Eric R. Louderback",
+            "Heather M. Gray",
+            "Debi A. LaPlante"
+          ],
+          "returned_year": 2022,
+          "returned_doi": "10.1037/adb0000829",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "nelson2024",
+      "intended": "Nelson et al. (2024), JGS (PMID 38592617)",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "pubmed_eutils+crossref_rest_api",
+      "exact_title": "Overtime: Long-Term Betting Trajectories Among Highly-Involved and Less-Involved Online Sports Bettors",
+      "exact_authors": [
+        "Sarah E. Nelson",
+        "Eric R. Louderback",
+        "Timothy C. Edson",
+        "Matthew A. Tom",
+        "Debi A. LaPlante"
+      ],
+      "venue": "Journal of Gambling Studies",
+      "volume": "40",
+      "number": "3",
+      "pages": "1245-1270",
+      "year": 2024,
+      "doi": "10.1007/s10899-024-10294-7",
+      "arxiv_id": "",
+      "pmid": "38592617",
+      "attempts": [
+        {
+          "api": "pubmed_pmid",
+          "target": "38592617",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "Overtime: Long-Term Betting Trajectories Among Highly-Involved and Less-Involved Online Sports Bettors",
+          "returned_authors": [
+            "Sarah E. Nelson",
+            "Eric R. Louderback",
+            "Timothy C. Edson",
+            "Matthew A. Tom",
+            "Debi A. LaPlante"
+          ],
+          "returned_year": 2024,
+          "returned_doi": "10.1007/s10899-024-10294-7",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "nikpour2026",
+      "intended": "Nikpour et al., imbalanced classification data-level review in ESWA",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "crossref_rest_api",
+      "exact_title": "A comprehensive review on data-level methods for imbalanced data classification",
+      "exact_authors": [
+        {
+          "given": "Bahareh",
+          "family": "Nikpour"
+        },
+        {
+          "given": "Farshad",
+          "family": "Rahmati"
+        },
+        {
+          "given": "Behzad",
+          "family": "Mirzaei"
+        },
+        {
+          "given": "Hossein",
+          "family": "Nezamabadi-pour"
+        }
+      ],
+      "venue": "Expert Systems with Applications",
+      "volume": "295",
+      "number": "",
+      "pages": "128920",
+      "year": 2026,
+      "doi": "10.1016/j.eswa.2025.128920",
+      "arxiv_id": "",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "crossref_doi",
+          "target": "10.1016/j.eswa.2025.128920",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "A comprehensive review on data-level methods for imbalanced data classification",
+          "returned_authors": [
+            {
+              "given": "Bahareh",
+              "family": "Nikpour"
+            },
+            {
+              "given": "Farshad",
+              "family": "Rahmati"
+            },
+            {
+              "given": "Behzad",
+              "family": "Mirzaei"
+            },
+            {
+              "given": "Hossein",
+              "family": "Nezamabadi-pour"
+            }
+          ],
+          "returned_year": 2026,
+          "returned_doi": "10.1016/j.eswa.2025.128920",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "northcutt2021",
+      "intended": "Northcutt, Jiang, & Chuang (2021), JAIR",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "crossref_rest_api",
+      "exact_title": "Confident Learning: Estimating Uncertainty in Dataset Labels",
+      "exact_authors": [
+        "Curtis Northcutt",
+        "Lu Jiang",
+        "Isaac Chuang"
+      ],
+      "venue": "Journal of Artificial Intelligence Research",
+      "volume": "70",
+      "number": "",
+      "pages": "1373-1411",
+      "year": 2021,
+      "doi": "10.1613/jair.1.12125",
+      "arxiv_id": "",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "crossref_doi",
+          "target": "10.1613/jair.1.12125",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "Confident Learning: Estimating Uncertainty in Dataset Labels",
+          "returned_authors": [
+            "Curtis Northcutt",
+            "Lu Jiang",
+            "Isaac Chuang"
+          ],
+          "returned_year": 2021,
+          "returned_doi": "10.1613/jair.1.12125",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "perrot2022",
+      "intended": "Perrot et al. (2022), JBA",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "crossref_rest_api",
+      "exact_title": "Development and validation of a prediction model for online gambling problems based on players' account data",
+      "exact_authors": [
+        "Bastien Perrot",
+        "Jean-Benoit Hardouin",
+        "Elsa Thiabaud",
+        "Anaïs Saillard",
+        "Marie Grall-Bronnec",
+        "Gaëlle Challet-Bouju"
+      ],
+      "venue": "Journal of Behavioral Addictions",
+      "volume": "11",
+      "number": "3",
+      "pages": "874-889",
+      "year": 2022,
+      "doi": "10.1556/2006.2022.00063",
+      "arxiv_id": "",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "crossref_doi",
+          "target": "10.1556/2006.2022.00063",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "Development and validation of a prediction model for online gambling problems based on players' account data",
+          "returned_authors": [
+            "Bastien Perrot",
+            "Jean-Benoit Hardouin",
+            "Elsa Thiabaud",
+            "Anaïs Saillard",
+            "Marie Grall-Bronnec",
+            "Gaëlle Challet-Bouju"
+          ],
+          "returned_year": 2022,
+          "returned_doi": "10.1556/2006.2022.00063",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "sandor2024",
+      "intended": "Sandor & Bako (2024), JGS",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "crossref_rest_api",
+      "exact_title": "Unmasking Risky Habits: Identifying and Predicting Problem Gamblers Through Machine Learning Techniques",
+      "exact_authors": [
+        "Máté Cs. Sándor",
+        "Barna Bakó"
+      ],
+      "venue": "Journal of Gambling Studies",
+      "volume": "40",
+      "number": "3",
+      "pages": "1367-1377",
+      "year": 2024,
+      "doi": "10.1007/s10899-024-10297-4",
+      "arxiv_id": "",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "crossref_doi",
+          "target": "10.1007/s10899-024-10297-4",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "Unmasking Risky Habits: Identifying and Predicting Problem Gamblers Through Machine Learning Techniques",
+          "returned_authors": [
+            "Máté Cs. Sándor",
+            "Barna Bakó"
+          ],
+          "returned_year": 2024,
+          "returned_doi": "10.1007/s10899-024-10297-4",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "su2026",
+      "intended": "Su et al. (2026), arXiv:2605.04671",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "arxiv_api",
+      "exact_title": "ITBoost: Information-Theoretic Trust for Robust Boosting",
+      "exact_authors": [
+        "Ye Su",
+        "Longlong Zhao",
+        "Diego Garcia-Gil",
+        "Jipeng Guo",
+        "Gangchun Zhang",
+        "Jinxin Chen",
+        "Jinsong Chen"
+      ],
+      "venue": "Proceedings of the 35th International Joint Conference on Artificial Intelligence (IJCAI-26), pp. 4849-4857, 2026",
+      "volume": "",
+      "number": "",
+      "pages": "",
+      "year": 2026,
+      "doi": "10.24963/ijcai.2026/540",
+      "arxiv_id": "2605.04671",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "arxiv",
+          "target": "2605.04671",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "ITBoost: Information-Theoretic Trust for Robust Boosting",
+          "returned_authors": [
+            "Ye Su",
+            "Longlong Zhao",
+            "Diego Garcia-Gil",
+            "Jipeng Guo",
+            "Gangchun Zhang",
+            "Jinxin Chen",
+            "Jinsong Chen"
+          ],
+          "returned_year": 2026,
+          "returned_doi": "10.24963/ijcai.2026/540",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "trerotola2026",
+      "intended": "Trerotola, Calvaresi, & Parente (2025/2026), LNCS — verify cleanlab relevance!",
+      "status": "UNVERIFIED_EXCLUDE",
+      "exclusion_reason": "Excluded per DEC-008 relevance gate: official Crossref metadata/title ('An Explainable Machine-Learning Framework for Detecting Fraudulent Bitcoin Addresses with Graph–Temporal Features') does not verify cleanlab/confident-learning usage.",
+      "http_status": 200,
+      "source_api": "crossref_doi",
+      "exact_title": "",
+      "exact_authors": [],
+      "venue": "",
+      "volume": "",
+      "number": "",
+      "pages": "",
+      "year": null,
+      "doi": "",
+      "arxiv_id": "",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "crossref_doi",
+          "target": "10.1007/978-3-032-21811-7_16",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "An Explainable Machine-Learning Framework for Detecting Fraudulent Bitcoin Addresses with Graph–Temporal Features",
+          "returned_authors": [
+            "Mario Trerotola",
+            "Davide Calvaresi",
+            "Mimmo Parente"
+          ],
+          "returned_year": 2026,
+          "returned_doi": "10.1007/978-3-032-21811-7_16",
+          "surname_and_title_match": true
+        }
+      ],
+      "cleanlab_relevance_check": {
+        "mentions_cleanlab_or_cl_in_metadata": false,
+        "mentions_shap_or_xai_in_metadata": true,
+        "abstract_present": false,
+        "title": "An Explainable Machine-Learning Framework for Detecting Fraudulent Bitcoin Addresses with Graph–Temporal Features"
+      }
+    },
+    {
+      "bib_key": "ukhov2021",
+      "intended": "Ukhov et al. (2021), JGS",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "crossref_rest_api",
+      "exact_title": "Online Problem Gambling: A Comparison of Casino Players and Sports Bettors via Predictive Modeling Using Behavioral Tracking Data",
+      "exact_authors": [
+        "Ivan Ukhov",
+        "Johan Bjurgert",
+        "Michael Auer",
+        "Mark D. Griffiths"
+      ],
+      "venue": "Journal of Gambling Studies",
+      "volume": "37",
+      "number": "3",
+      "pages": "877-897",
+      "year": 2021,
+      "doi": "10.1007/s10899-020-09964-z",
+      "arxiv_id": "",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "crossref_doi",
+          "target": "10.1007/s10899-020-09964-z",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "Online Problem Gambling: A Comparison of Casino Players and Sports Bettors via Predictive Modeling Using Behavioral Tracking Data",
+          "returned_authors": [
+            "Ivan Ukhov",
+            "Johan Bjurgert",
+            "Michael Auer",
+            "Mark D. Griffiths"
+          ],
+          "returned_year": 2021,
+          "returned_doi": "10.1007/s10899-020-09964-z",
+          "surname_and_title_match": true
+        }
+      ]
+    },
+    {
+      "bib_key": "zhang2018",
+      "intended": "Zhang & Sabuncu (2018) Generalized Cross Entropy Loss for Training Deep Neural Networks with Noisy Labels",
+      "status": "VERIFIED_INCLUDE",
+      "exclusion_reason": "",
+      "http_status": 200,
+      "source_api": "arxiv_api",
+      "exact_title": "Generalized Cross Entropy Loss for Training Deep Neural Networks with Noisy Labels",
+      "exact_authors": [
+        "Zhilu Zhang",
+        "Mert R. Sabuncu"
+      ],
+      "venue": "",
+      "volume": "",
+      "number": "",
+      "pages": "",
+      "year": 2018,
+      "doi": "",
+      "arxiv_id": "1805.07836",
+      "pmid": "",
+      "attempts": [
+        {
+          "api": "arxiv",
+          "target": "1805.07836",
+          "http_status": 200,
+          "error": "",
+          "returned_title": "Generalized Cross Entropy Loss for Training Deep Neural Networks with Noisy Labels",
+          "returned_authors": [
+            "Zhilu Zhang",
+            "Mert R. Sabuncu"
+          ],
+          "returned_year": 2018,
+          "returned_doi": "",
+          "surname_and_title_match": true
+        }
+      ]
+    }
+  ]
+}

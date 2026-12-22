@@ -1,0 +1,23 @@
+# Core out-of-core data & numerical stack
+duckdb>=1.1.0
+polars>=1.0.0
+pyarrow>=17.0.0
+pandas>=2.2.0
+numpy>=1.26.0
+scipy>=1.13.0
+
+# Modeling, Confident Learning & XAI
+scikit-learn>=1.5.0
+catboost>=1.2.5
+lightgbm>=4.5.0
+cleanlab>=2.6.0
+shap>=0.46.0
+
+# Testing & visualization
+pytest>=8.0.0
+matplotlib>=3.9.0
+seaborn>=0.13.0
+
+# Phase 0 raw ingestion support (.sav, .sas7bdat, .xlsx)
+pyreadstat>=1.2.7
+openpyxl>=3.1.0

@@ -1,0 +1,322 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.65in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,longtable,array}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage{pdflscape}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\DeclareRobustCommand{\_}{\textunderscore\allowbreak}
+\emergencystretch=1.5em
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theequation}{S\arabic{equation}}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Online Supplementary Information: Proxy Label Cleaning in Responsible Gambling Truncates Low-Stake Problem Gamblers},
+  pdfauthor={Kirill Donetskov, Magomed Mukhamedov, Remudin Reshid Mekuria}
+}
+
+\title{\textbf{Online Supplementary Information}\\[0.35em]
+\large Proxy Label Cleaning in Responsible Gambling Truncates Low-Stake Problem Gamblers: A Calibrated Confident Learning and TreeSHAP Audit}
+
+\author{Kirill Donetskov\thanks{Corresponding author: \texttt{kirill.donetskov@alatoo.edu.kg} (ORCID: \href{https://orcid.org/0009-0001-8121-7054}{0009-0001-8121-7054}).}, Magomed Mukhamedov, and Remudin Reshid Mekuria\\
+\small\textit{Faculty of Engineering and Informatics, Ala-Too International University, Bishkek, Kyrgyzstan}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent This Online Supplementary Information accompanies the main manuscript submitted to \textit{Journal of Gambling Studies}. It provides: (i)~mathematical specifications for specialist paradigms (\texttt{Arms 7--8}), hyperparameter sensitivity for \texttt{Arm 6}, and complete 14-arm real-world, imbalance-sweep, and hardening matrices (Section~\ref{sec:s1_specialist}, Tables~\ref{tab:s1_hyperparam}--\ref{tab:hardening}); (ii)~the full Contour~1 semi-synthetic stress-test matrix, omitted secondary arms, and Figure~\ref{fig:s1_contour1} (Section~\ref{sec:s2_contour1}, Tables~\ref{tab:contour1}--\ref{tab:s7_omitted}); (iii)~the extended 7-model orthogonal TreeSHAP stability audit (including \texttt{Arms 7--8}), Figure~\ref{fig:s2_xai_oracle}, and technical documentation of the upstream \texttt{shap 0.51.0} \texttt{float32} split-threshold casting defect (Section~\ref{sec:s3_xai_shap}, Table~\ref{tab:xai}); and (iv)~the complete $M=95$ Global Holm--Bonferroni and Benjamini--Hochberg FDR multiple-testing ledger (Section~\ref{sec:s4_holm95}, Table~\ref{tab:s9_holm95}). All numerical tables are generated programmatically from frozen aggregate JSON logs in \texttt{experiments/}.
+
+% ==============================================================================
+\section{Specialist Paradigms (\texorpdfstring{\texttt{Arms 7--8}}{Arms 7-8}), Hyperparameter Sensitivity, and Full 14-Arm Real-World Matrices}
+\label{sec:s1_specialist}
+% ==============================================================================
+
+\subsection{Mathematical Specifications for \texorpdfstring{\texttt{Arm 7}}{Arm 7} and \texorpdfstring{\texttt{Arm 8}}{Arm 8}}
+
+\paragraph{Clean-First Prior-Anchored CL-PU Hybrid (\texttt{Arm 7}).}
+To test whether purifying false positives prior to Positive-Unlabeled (PU) learning resolves unconstrained Elkan--Noto's severe rare-event calibration collapse, \texttt{Arm 7} executes two strictly nested stages inside each outer training fold $\mathcal{D}_{\text{train}}^{(k)}$:
+\begin{enumerate}
+  \item \textbf{Stage 1 (Deep-GBDT One-Sided Positive Purification):} Cross-fit the \texttt{Arm 5a} calibrated deep-GBDT probe inside $\mathcal{D}_{\text{train}}^{(k)}$ and prune only low-confidence observed positives ($\rho_{\min}=0.25$, retaining $48.3\%$ LGB / $50.2\%$ CB of \texttt{LiveMonth} closers and $100\%$ of observed negatives) to form the purified positive set $P_{\text{clean}}$ with prevalence $\pi_{\text{clean}}$.
+  \item \textbf{Stage 2 (Prior-Anchored Elkan--Noto Refit):} Run weighted-unlabeled Elkan--Noto refitting over $(P_{\text{clean}}, U)$ while clamping the estimated label frequency $c_{\text{raw}}$ via a universal prior-anchored lower bound:
+\end{enumerate}
+\begin{equation}
+  c_{\text{safe}} = \operatorname{clip}\!\left(c_{\text{raw}},\; \min\!\left(\frac{\pi_{\text{clean}}}{\min(1.30\,\pi_{\text{clean}},\; 0.65)},\; 0.99\right),\; 0.99\right),
+  \label{eq:s_arm7}
+\end{equation}
+which bounds implied PU prevalence at $\le 1.30\,\pi_{\text{clean}}$ (serving as a calibration guardrail rather than a clinical exclusion-rate assumption).
+
+\paragraph{Prior-Normalized Generalized Cross-Entropy (\texttt{Arm 8}).}
+Instantiating a zero-deletion loss-centric noisy-label baseline (adapting Generalized Cross-Entropy, GCE, with $q=0.5$ to imbalanced GBDTs), \texttt{Arm 8} scales binary cross-entropy gradients by a class-prior-normalized confidence factor:
+\begin{equation}
+  \begin{aligned}
+    \alpha_{\tilde{y}_i}^{\text{rel}} &= \operatorname{clip}\!\left(\left(\frac{p_{t,i}}{\hat{\pi}_{\tilde{y}_i}}\right)^{q},\; 0.05,\; 2.0\right), \qquad q = 0.5, \\
+    g_i^{\text{eff}} &= \alpha_{\tilde{y}_i}^{\text{rel}}(p_i - \tilde{y}_i), \qquad
+    h_i^{\text{eff}} = \max\!\left(\alpha_{\tilde{y}_i}^{\text{rel}}\, p_i(1-p_i),\; 10^{-5}\right),
+  \end{aligned}
+  \label{eq:s_arm8}
+\end{equation}
+where $p_{t,i} = p_i$ if $\tilde{y}_i=1$ and $1-p_i$ otherwise. Under LightGBM's native custom-objective iterative IRLS updates, enforcing $\mathbb{E}[g_i^{\text{eff}} \mid X=x] = 0$ yields the stationary odds-squaring solution $\mathrm{odds}(p^*(x)) = \mathrm{odds}(\eta(x))^{1/(1-q)} / \mathrm{odds}(\hat{\pi}_1)^{q/(1-q)} = \mathrm{odds}(\eta(x))^2 / \mathrm{odds}(\hat{\pi}_1)$, preserving base-rate stationarity ($p^*=\hat{\pi}_1$ at $\eta=\hat{\pi}_1$) while inducing improper odds-squaring calibration drift under low prevalence (\texttt{LiveMonth} $\text{ECE}_q = 0.0264$). By contrast, CatBoost executes \emph{1-step Early-Learning GCE Reweighting} using static sample weights $\alpha_{\tilde{y}_i}^{\text{rel}}$ frozen from a 60-tree inner-OOF fit ($\hat{p}^{(0)}(x) \approx \eta(x)$); the weighted cross-entropy minimizer satisfies
+\[
+  \mathrm{odds}(p^*(x)) = \frac{\alpha_1^{\text{rel}}(x)\,\eta(x)}{\alpha_0^{\text{rel}}(x)\,(1-\eta(x))} \propto \frac{\mathrm{odds}(\eta(x))^{1+q}}{\mathrm{odds}(\hat{\pi}_1)^{q}}, \qquad 1 + q = 1.5,
+\]
+explaining both CatBoost \texttt{Arm 8}'s milder calibration drift on \texttt{Cohort 3A} ($\text{ECE}_q: 0.049 \to 0.075$) and its top balanced-cohort Clean-Strict \texttt{PR-AUC} ($0.842$) and \texttt{Repeat\_RG PR-AUC} ($0.209$--$0.210$).
+
+\subsection{\texorpdfstring{\texttt{Arm 6}}{Arm 6} Hyperparameter Sensitivity and Full 14-Arm Benchmark Tables}
+
+Tables~\ref{tab:s1_hyperparam}--\ref{tab:hardening} provide the complete \texttt{Arm 6} hyperparameter/missingness sensitivity audit ($C \in \{0.05, 0.5, 5.0\}$, \texttt{+MissInd}), the full 13-arm \texttt{LiveMonth DOA} matrix (including \texttt{Arms 7--8} and Brier Skill Scores), the full 12-arm \texttt{Cohort 3A/3B} matrix (including \texttt{C+N} clean scoring and paired bootstrap CIs), the full $10\% \to 5\% \to 2\%$ \texttt{Cohort 3A} imbalance sweep, and the complete component ablation / \texttt{m1\_all} / OOT / 25-fold table (including 3-seed \texttt{C1B 5\% FP35/0} parity).
+
+\input{tables/table_s1_hyperparam_ablation.tex}
+\input{tables/table2_livemonth_benchmark.tex}
+\input{tables/table3_cohort3_benchmark.tex}
+\input{tables/table5_contour2c_imbalance_sweep.tex}
+\input{tables/table8_ablation_oot_multiseed.tex}
+
+\clearpage
+% ==============================================================================
+\section{Full Contour 1 Semi-Synthetic Stress Test and Omitted Secondary Arms}
+\label{sec:s2_contour1}
+% ==============================================================================
+
+Table~\ref{tab:contour1} and Figure~\ref{fig:s1_contour1} present the complete Contour~1A (native $44.2\%$ clean PG, $N=3{,}123$, 5 noise configurations) and Contour~1B (imbalanced $5\%$ clean PG, $N=1{,}836$, 3 seeds $\times$ 5 folds) semi-synthetic stress-test results on 100\% uncorrupted \texttt{Cohort 3 Clean Core} test folds, including FP-Recall, FP-Precision, overall Clean-PG Retention, and Acute ($\le 30$d) PG Retention. On Contour~1B, \texttt{Arm 6} raises genuine acute ($\le 30$d) PG retention over \texttt{Arm 5a} by exact $+13.5$--$17.4$~pp ($55.0\%$--$56.3\%$ vs.\ $38.9\%$--$41.5\%$). Table~\ref{tab:s7_omitted} records all secondary uncalibrated/unbounded arms omitted from compact matrices (\texttt{Arm 4b/5b} on \texttt{Cohort 3A/3B}; \texttt{Arm 3a/3b/4a/4b/5b} on Contour~1A/1B). Note that \texttt{Arm 2a} ($>7$d) on \texttt{LiveMonth DOA} deletes $0/530$ closers (all spans $\ge 30$d) and matches \texttt{Arm 1a} bit-for-bit.
+
+\input{tables/table4_contour1_noise_recovery.tex}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{../figures/fig2_contour1_noise_recovery.pdf}
+  \caption{Contour~1 semi-synthetic feature-dependent noise-injection stress test on 100\% uncorrupted \texttt{Cohort 3 Clean Core} test folds. \textbf{(A)} \texttt{PR-AUC} and $\text{ECE}_q$ (LGB/CB mean): \texttt{Arm 6} yields the lowest pure-FP algorithmic calibration error and avoids two-sided CL boundary drift. \textbf{(B)} FP-Recall vs.\ genuine Acute ($\le 30$d) PG Retention: \texttt{Arm 6} doubles FP-Recall over \texttt{Arm 5a} while preserving $55.0\%$--$100\%$ of acute cases vs.\ $0.0\%$ for manual $>30$d cutoffs (\texttt{Arm 2b}).}
+  \label{fig:s1_contour1}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Secondary unconstrained/uncalibrated modeling arms omitted from the primary \texttt{Cohort 3A/3B} (Panel A) and Contour 1A/1B (Panels B--C) benchmark matrices.}
+\label{tab:s7_omitted}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lllccccc}
+\toprule
+\multicolumn{8}{l}{\textbf{Panel A: Unconstrained Two-Sided Reweighting on \texttt{Cohort 3A/3B}} (pooled 5-fold OOS)} \\
+\midrule
+Cohort & BB & Paradigm Arm & Str.\ PR & Str.\ Brier & Str.\ $\text{ECE}_q$ & Rep.\ PR & Rep.\ L10 \\
+\midrule
+Cohort 3A & LGB & Arm 4b: Std.\ CL Reweight & 0.833 & 0.154 & 0.120 & 0.206 & 2.54$\times$ \\
+Cohort 3A & LGB & Arm 5b: Cal-CL Reweight & 0.832 & 0.150 & 0.107 & 0.196 & 2.44$\times$ \\
+Cohort 3A & CB & Arm 4b: Std.\ CL Reweight & 0.841 & 0.148 & 0.107 & 0.198 & 2.54$\times$ \\
+Cohort 3A & CB & Arm 5b: Cal-CL Reweight & 0.840 & 0.146 & 0.099 & 0.199 & 2.54$\times$ \\
+Cohort 3B & LGB & Arm 4b: Std.\ CL Reweight & 0.853 & 0.156 & 0.125 & 0.182 & 1.95$\times$ \\
+Cohort 3B & LGB & Arm 5b: Cal-CL Reweight & 0.851 & 0.151 & 0.111 & 0.183 & 1.72$\times$ \\
+Cohort 3B & CB & Arm 4b: Std.\ CL Reweight & 0.853 & 0.150 & 0.109 & 0.206 & 2.15$\times$ \\
+Cohort 3B & CB & Arm 5b: Cal-CL Reweight & 0.856 & 0.148 & 0.099 & 0.210 & 2.11$\times$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\vspace{4pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llccccc}
+\toprule
+\multicolumn{7}{l}{\textbf{Panel B: Contour 1A Native Clean Core Secondary Arms} ($N=3{,}123$, 44.2\% clean PG; \texttt{PR-AUC / ECE$_q$})} \\
+\midrule
+Paradigm Arm & BB & FP20/FN0 & FP35/FN0 & FP50/FN0 & FP35/FN20 & FP50/FN30 \\
+\midrule
+Arm 3a: Elkan--Noto PU & LGB & 0.749/0.240 & 0.512/0.341 & 0.474/0.383 & 0.507/0.278 & 0.418/0.350 \\
+Arm 3a: Elkan--Noto PU & CB & 0.749/0.232 & 0.549/0.331 & 0.504/0.374 & 0.524/0.261 & 0.425/0.341 \\
+Arm 3b: SNAR PU (PULSNAR-insp.) & LGB & -- & 0.523/0.347 & -- & 0.512/0.275 & 0.432/0.354 \\
+Arm 3b: SNAR PU (PULSNAR-insp.) & CB & -- & 0.547/0.337 & -- & 0.531/0.265 & 0.442/0.340 \\
+Arm 4a: Std.\ CL Prune & LGB & 0.745/0.222 & 0.562/0.312 & 0.513/0.342 & 0.532/0.283 & 0.424/0.360 \\
+Arm 4a: Std.\ CL Prune & CB & 0.756/0.219 & 0.568/0.301 & 0.532/0.330 & 0.556/0.281 & 0.431/0.351 \\
+Arm 4b: Std.\ CL Reweight & LGB & 0.650/0.200 & 0.465/0.290 & 0.443/0.327 & 0.480/0.251 & 0.410/0.302 \\
+Arm 4b: Std.\ CL Reweight & CB & 0.673/0.177 & 0.482/0.272 & 0.457/0.310 & 0.489/0.234 & 0.414/0.280 \\
+Arm 5b: Cal-CL Reweight & LGB & 0.632/0.182 & 0.460/0.279 & 0.438/0.309 & 0.478/0.235 & 0.409/0.281 \\
+Arm 5b: Cal-CL Reweight & CB & 0.658/0.168 & 0.473/0.264 & 0.451/0.297 & 0.486/0.224 & 0.414/0.267 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\vspace{4pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llcc}
+\toprule
+\multicolumn{4}{l}{\textbf{Panel C: Contour 1B Imbalanced 5\% Clean Core Secondary Arms} ($N=1{,}836$, 3 seeds $\times$ 5 folds; \texttt{PR-AUC / ECE$_q$})} \\
+\midrule
+Paradigm Arm & BB & 5\% FP35/FN0 & 5\% FP35/FN20 \\
+\midrule
+Arm 3a: Elkan--Noto PU & LGB & 0.167/0.157 & 0.171/0.119 \\
+Arm 3a: Elkan--Noto PU & CB & 0.195/0.183 & 0.214/0.141 \\
+Arm 4a: Std.\ CL Prune & LGB & 0.166/0.038 & 0.157/0.034 \\
+Arm 4a: Std.\ CL Prune & CB & 0.174/0.036 & 0.196/0.030 \\
+Arm 5b: Cal-CL Reweight & LGB & 0.175/0.047 & 0.163/0.041 \\
+Arm 5b: Cal-CL Reweight & CB & 0.180/0.041 & 0.183/0.035 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\clearpage
+% ==============================================================================
+\section{Extended TreeSHAP Audit (\texorpdfstring{\texttt{Arms 7--8}}{Arms 7-8}) and Upstream \texorpdfstring{\texttt{shap 0.51.0 float32}}{shap 0.51.0 float32} Technical Note}
+\label{sec:s3_xai_shap}
+% ==============================================================================
+
+Table~\ref{tab:xai} extends Main Table~6 to the complete 7-model portfolio (including \texttt{Arm 7: CL-PU Hybrid} and \texttt{Arm 8: Prior-GCE}), and Figure~\ref{fig:s2_xai_oracle} visualizes Top-10 feature attribution shifts from \texttt{Arm 1a} to \texttt{Arm 6} relative to \texttt{Oracle\_Clean\_PG}, the Clean-Oracle alignment forest plot ($\Delta\text{Cos}(\text{arm},\text{oracle})$), and 10-pair cross-fold stability across all arms.
+
+\input{tables/table7_treeshap_xai_audit.tex}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{../figures/fig5_treeshap_oracle_and_stability.pdf}
+  \caption{Extended RQ3 feature attribution shifts, Clean-Oracle alignment, and cross-fold stability across all audited paradigms. \textbf{(A1--A2)} Top-10 feature shifts from \texttt{Arm 1a} to \texttt{Arm 6} vs.\ \texttt{Oracle\_Clean\_PG}. \textbf{(B1)} $\Delta\text{Cos}(\text{arm},\text{oracle})$ forest plot confirming the Clean-Oracle alignment criterion was not met. \textbf{(B2)} 10-pair cross-fold stability confirming \texttt{Arm 6} peaks \texttt{LiveMonth} stability ($0.719 / 0.717$) while rescuing \texttt{Arm 5a} ($0.507$).}
+  \label{fig:s2_xai_oracle}
+\end{figure}
+
+\subsection*{Technical Note: Upstream \texorpdfstring{\texttt{shap 0.51.0 float32}}{shap 0.51.0 float32} Split-Threshold Drift and Exact \texorpdfstring{\texttt{float64}}{float64} Interventional TreeSHAP}
+
+During automated Shapley local-accuracy verification ($\max_i |\sum_j \phi_{ij} + \phi_0 - f(x_i)| < 10^{-3}$) on held-out \texttt{LiveMonth} and \texttt{Cohort 3} folds, invoking \texttt{shap.TreeExplainer} in interventional mode (\texttt{feature\_perturbation="interventional"}) under \texttt{shap 0.51.0} against LightGBM v4.7.0 models produced silent additivity violations up to $0.21$ log-odds. Root-cause inspection traced this defect to upstream C++ threshold casting in \texttt{shap/cext/tree\_shap.h} (line~771), where LightGBM \texttt{float64} split thresholds are cast to \texttt{float32} prior to tree traversal. Whenever a \texttt{float64} behavioral ratio or discrete aggregate feature (e.g., \texttt{m1\_loss\_ratio} $= 1.0$, \texttt{active\_density} $= 1.0$, or exact stake cutpoints) equals a LightGBM split threshold perturbed by $\approx 10^{-7}$ under \texttt{float32} rounding, the C++ interventional traversal routes sample $x$ or background row $r$ down the opposite child branch from LightGBM's native \texttt{float64} inference engine.
+
+To guarantee exact local accuracy without patching upstream library binaries, \texttt{src/xai\_audit.py} extracts each fitted model's parsed \texttt{TreeEnsemble} topology (\texttt{children\_left}, \texttt{children\_right}, \texttt{children\_default}, \texttt{features}, \texttt{thresholds}, \texttt{values}) strictly in IEEE-754 \texttt{float64} precision (preserving native \texttt{NaN} default routing and LightGBM custom-objective \texttt{init\_score} offsets for \texttt{Arm 8}) and executes a Numba-compiled parallel implementation of Lundberg et al.'s (2020) Algorithm~3 interventional TreeSHAP recursion (\texttt{\_interventional\_recurse}). Across all audited cohorts, folds, and models, verified worst-case additivity errors drop from $0.21$ to:
+\begin{itemize}
+  \item \textbf{LightGBM:} $3.02\times 10^{-14}$ (path-dependent) and $6.53\times 10^{-13}$ (exact \texttt{float64} interventional).
+  \item \textbf{CatBoost:} $3.20\times 10^{-14}$ (path-dependent) and $7.79\times 10^{-13}$ (exact \texttt{float64} interventional).
+\end{itemize}
+On tie-free synthetic fixtures where \texttt{float32} rounding does not flip branches, unit test \texttt{test\_shap\_additivity\_both\_modes} in \texttt{tests/test\_phase4\_xai.py} verifies element-wise equivalence against upstream \texttt{shap.\allowbreak TreeExplainer} ($\max|\phi_{\text{exact}} - \phi_{\text{shap}}| < 10^{-4}$) alongside native \texttt{NaN} routing and \texttt{Arm 8} custom-objective \texttt{init\_score} additivity. Scaling the \texttt{LiveMonth} Fold-0 train-only interventional background from $200$ to $1{,}000$ rows confirms near-identical inverse-probability-weighted attributions (feature Spearman $\rho \in [0.988, 0.999]$, maximum group-share shift $\le 0.60$~pp). A minimal reproducible test case isolating this \texttt{float32} split-threshold defect (\texttt{tests/test\_phase4\_xai.py}) is included in our public archive, and an upstream issue report is being filed with the \texttt{shap} maintainers.
+
+\clearpage
+\begin{landscape}
+% ==============================================================================
+\section{Complete \texorpdfstring{$M=95$}{M=95} Multiple-Testing Ledger (Global Holm--Bonferroni \& BH-FDR)}
+\label{sec:s4_holm95}
+% ==============================================================================
+
+\noindent Complete accounting of all $M=95$ primary inferential tests across four families (\texttt{repeated\_cv\_nb} $M=44$, \texttt{contour3\_selectivity\_harm} $M=19$, \texttt{oot\_validation} $M=20$, \texttt{xai\_oracle\_alignment} $M=12$), matching \texttt{experiments/phase7\_holm95\_ledger.csv} identically. All $12/12$ \texttt{xai\_oracle\_alignment} Global Holm rejections occur in the adverse/unmet direction ($\Delta\text{Cos} < 0$, $\Delta L_1 > 0$), leaving $19/83$ Global Holm survivors across predictive, harm, and OOT families. Within OOT ($M=20$), the single Global Holm survivor is LightGBM \texttt{Arm 6} vs.\ \texttt{Arm 1a} \texttt{C+N ECE}$_q$ ($\Delta=-0.0201$, $p_{\text{Holm}}<0.001$), and the second BH survivor is LightGBM \texttt{Arm 6} vs.\ \texttt{Arm 1a} Clean-Strict \texttt{ECE}$_q$ ($\Delta=-0.0256$, $q_{\text{BH}}=0.010$).
+\par\vspace{6pt}
+{\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{longtable}{r>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{2.3cm}rrrrl>{\raggedright\arraybackslash}p{2.5cm}}
+\caption{Complete $M=95$ Global Holm--Bonferroni and Benjamini--Hochberg FDR multiple-testing ledger matching \texttt{experiments/phase7\_holm95\_ledger.csv}.}
+\label{tab:s9_holm95} \\
+\toprule
+Rank & Family & Test ID & Metric & Test Type & Est. & Raw $p$ & $p_{\text{Holm}}$ & $q_{\text{BH}}$ & Global Sig. & Direction \\
+\midrule
+\endfirsthead
+\multicolumn{11}{l}{\footnotesize\textit{Table~\ref{tab:s9_holm95} (continued)}} \\
+\toprule
+Rank & Family & Test ID & Metric & Test Type & Est. & Raw $p$ & $p_{\text{Holm}}$ & $q_{\text{BH}}$ & Global Sig. & Direction \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+18 & \texttt{contour3\_selectivity\_harm} & \texttt{r3\_mwu\_arm6\_ge\_2of4\_future\_net\_loss\_per\_open\_month} & \texttt{future\_net\_loss\_per\_open\_month} & \texttt{mann\_whitney\_u\_2sided} & +0.5171 & $4.7\times 10^{-9}$ & $3.7\times 10^{-7}$ & $2.5\times 10^{-8}$ & Holm+BH & \texttt{higher\_in\_retained} \\
+22 & \texttt{contour3\_selectivity\_harm} & \texttt{r3\_mwu\_arm6\_ge\_3of4\_future\_net\_loss\_per\_open\_month} & \texttt{future\_net\_loss\_per\_open\_month} & \texttt{mann\_whitney\_u\_2sided} & +0.4848 & $2.8\times 10^{-8}$ & $2.1\times 10^{-6}$ & $1.2\times 10^{-7}$ & Holm+BH & \texttt{higher\_in\_retained} \\
+23 & \texttt{contour3\_selectivity\_harm} & \texttt{r3\_mwu\_arm6\_ge\_2of4\_future\_net\_loss} & \texttt{future\_net\_loss} & \texttt{mann\_whitney\_u\_2sided} & +0.4780 & $6.1\times 10^{-8}$ & $4.5\times 10^{-6}$ & $2.5\times 10^{-7}$ & Holm+BH & \texttt{higher\_in\_retained} \\
+24 & \texttt{contour3\_selectivity\_harm} & \texttt{r3\_mwu\_arm6\_ge\_3of4\_future\_net\_loss} & \texttt{future\_net\_loss} & \texttt{mann\_whitney\_u\_2sided} & +0.4612 & $1.3\times 10^{-7}$ & $9.2\times 10^{-6}$ & $5.1\times 10^{-7}$ & Holm+BH & \texttt{higher\_in\_retained} \\
+25 & \texttt{contour3\_selectivity\_harm} & \texttt{r3\_mwu\_arm6\_ge\_2of4\_future\_net\_loss\_per\_day} & \texttt{future\_net\_loss\_per\_day} & \texttt{mann\_whitney\_u\_2sided} & +0.4234 & $1.6\times 10^{-6}$ & $1.2\times 10^{-4}$ & $6.2\times 10^{-6}$ & Holm+BH & \texttt{higher\_in\_retained} \\
+26 & \texttt{contour3\_selectivity\_harm} & \texttt{r3\_mwu\_arm6\_ge\_3of4\_future\_net\_loss\_per\_day} & \texttt{future\_net\_loss\_per\_day} & \texttt{mann\_whitney\_u\_2sided} & +0.4134 & $2.2\times 10^{-6}$ & $1.5\times 10^{-4}$ & $8.0\times 10^{-6}$ & Holm+BH & \texttt{higher\_in\_retained} \\
+28 & \texttt{contour3\_selectivity\_harm} & \texttt{r3\_burn5\_arm6\_ge\_2of4} & \texttt{burn5\_rate\_ratio} & \texttt{fisher\_exact\_2sided} & +5.6600 & $2.5\times 10^{-5}$ & 0.002 & $8.5\times 10^{-5}$ & Holm+BH & \texttt{higher\_harm\_in\_retained} \\
+32 & \texttt{contour3\_selectivity\_harm} & \texttt{r3\_burn5\_arm6\_ge\_3of4} & \texttt{burn5\_rate\_ratio} & \texttt{fisher\_exact\_2sided} & +4.0100 & 0.001 & 0.076 & 0.004 & BH & \texttt{higher\_harm\_in\_retained} \\
+37 & \texttt{contour3\_selectivity\_harm} & \texttt{sel\_c3a\_arm6\_vs1\_fold\_mean} & \texttt{noise\_selectivity} & \texttt{stratified\_bootstrap\_1000} & +0.5599 & 0.004 & 0.238 & 0.010 & BH & \texttt{below\_unity} \\
+41 & \texttt{contour3\_selectivity\_harm} & \texttt{r3\_mwu\_arm6\_ge\_3of4\_total\_span\_days} & \texttt{total\_span\_days} & \texttt{mann\_whitney\_u\_2sided} & +0.1894 & 0.030 & 1.000 & 0.070 & -- & \texttt{higher\_in\_retained} \\
+43 & \texttt{contour3\_selectivity\_harm} & \texttt{sel\_lm\_arm6\_minus\_arm5a\_catboost\_fold\_mean} & \texttt{delta\_selectivity} & \texttt{stratified\_bootstrap\_1000} & +0.1222 & 0.058 & 1.000 & 0.128 & -- & \texttt{higher\_selectivity\_vs\_ref} \\
+44 & \texttt{contour3\_selectivity\_harm} & \texttt{c3a\_acute\_reprg\_arm5a\_lightgbm\_ge2of4} & \texttt{repeat\_rg\_odds\_ratio} & \texttt{fisher\_exact\_2sided} & +2.7458 & 0.072 & 1.000 & 0.153 & -- & \texttt{higher\_harm\_in\_retained} \\
+46 & \texttt{contour3\_selectivity\_harm} & \texttt{r3\_mwu\_arm6\_ge\_2of4\_total\_span\_days} & \texttt{total\_span\_days} & \texttt{mann\_whitney\_u\_2sided} & +0.1545 & 0.080 & 1.000 & 0.163 & -- & \texttt{higher\_in\_retained} \\
+55 & \texttt{contour3\_selectivity\_harm} & \texttt{c3a\_acute\_reprg\_arm5a\_catboost\_ge2of4} & \texttt{repeat\_rg\_odds\_ratio} & \texttt{fisher\_exact\_2sided} & +2.0372 & 0.181 & 1.000 & 0.313 & -- & \texttt{higher\_harm\_in\_retained} \\
+57 & \texttt{contour3\_selectivity\_harm} & \texttt{sel\_lm\_arm6\_minus\_arm5a\_lightgbm\_fold\_mean} & \texttt{delta\_selectivity} & \texttt{stratified\_bootstrap\_1000} & +0.0958 & 0.216 & 1.000 & 0.357 & -- & \texttt{higher\_selectivity\_vs\_ref} \\
+65 & \texttt{contour3\_selectivity\_harm} & \texttt{sel\_lm\_arm6\_vs1\_ge\_3of4} & \texttt{noise\_selectivity} & \texttt{stratified\_bootstrap\_1000} & +1.0868 & 0.362 & 1.000 & 0.519 & -- & \texttt{above\_unity} \\
+66 & \texttt{contour3\_selectivity\_harm} & \texttt{c3a\_acute\_reprg\_arm6\_am\_cal\_cl\_ge2of4} & \texttt{repeat\_rg\_odds\_ratio} & \texttt{fisher\_exact\_2sided} & +1.6654 & 0.365 & 1.000 & 0.519 & -- & \texttt{higher\_harm\_in\_retained} \\
+71 & \texttt{contour3\_selectivity\_harm} & \texttt{sel\_lm\_arm6\_vs1\_fold\_mean\_rate} & \texttt{noise\_selectivity} & \texttt{stratified\_bootstrap\_1000} & +1.0634 & 0.408 & 1.000 & 0.546 & -- & \texttt{above\_unity} \\
+84 & \texttt{contour3\_selectivity\_harm} & \texttt{sel\_lm\_arm6\_vs1\_ge\_2of4} & \texttt{noise\_selectivity} & \texttt{stratified\_bootstrap\_1000} & +1.0239 & 0.758 & 1.000 & 0.850 & -- & \texttt{above\_unity} \\
+1 & \texttt{oot\_validation} & \texttt{oot\_lightgbm\_arm6\_vs\_arm1a\_ctrl\_plus\_noise\_delta\_ece\_q} & \texttt{ctrl\_plus\_noise\_delta\_ece\_q} & \texttt{stratified\_bootstrap\_1000} & -0.0201 & $<0.001$ & $<0.001$ & $<0.001$ & Holm+BH & \texttt{favorable\_lower\_error} \\
+38 & \texttt{oot\_validation} & \texttt{oot\_lightgbm\_arm6\_vs\_arm1a\_clean\_strict\_delta\_ece\_q} & \texttt{clean\_strict\_delta\_ece\_q} & \texttt{stratified\_bootstrap\_1000} & -0.0256 & 0.004 & 0.238 & 0.010 & BH & \texttt{favorable\_lower\_error} \\
+40 & \texttt{oot\_validation} & \texttt{oot\_catboost\_arm6\_vs\_arm1a\_ctrl\_plus\_noise\_delta\_ece\_q} & \texttt{ctrl\_plus\_noise\_delta\_ece\_q} & \texttt{stratified\_bootstrap\_1000} & -0.0106 & 0.026 & 1.000 & 0.062 & -- & \texttt{favorable\_lower\_error} \\
+42 & \texttt{oot\_validation} & \texttt{oot\_catboost\_arm6\_vs\_arm1a\_clean\_strict\_delta\_ece\_q} & \texttt{clean\_strict\_delta\_ece\_q} & \texttt{stratified\_bootstrap\_1000} & -0.0126 & 0.050 & 1.000 & 0.113 & -- & \texttt{favorable\_lower\_error} \\
+49 & \texttt{oot\_validation} & \texttt{oot\_catboost\_arm6\_vs\_arm1a\_ctrl\_plus\_noise\_delta\_pr\_auc} & \texttt{ctrl\_plus\_noise\_delta\_pr\_auc} & \texttt{stratified\_bootstrap\_1000} & -0.0118 & 0.090 & 1.000 & 0.171 & -- & \texttt{unfavorable\_lower\_score} \\
+50 & \texttt{oot\_validation} & \texttt{oot\_catboost\_arm6\_vs\_arm1b\_ctrl\_plus\_noise\_delta\_pr\_auc} & \texttt{ctrl\_plus\_noise\_delta\_pr\_auc} & \texttt{stratified\_bootstrap\_1000} & -0.0118 & 0.090 & 1.000 & 0.171 & -- & \texttt{unfavorable\_lower\_score} \\
+51 & \texttt{oot\_validation} & \texttt{oot\_lightgbm\_arm6\_vs\_arm1a\_repeat\_rg\_delta\_pr\_auc} & \texttt{repeat\_rg\_delta\_pr\_auc} & \texttt{stratified\_bootstrap\_1000} & -0.0122 & 0.116 & 1.000 & 0.212 & -- & \texttt{unfavorable\_lower\_score} \\
+52 & \texttt{oot\_validation} & \texttt{oot\_lightgbm\_arm6\_vs\_arm1b\_repeat\_rg\_delta\_pr\_auc} & \texttt{repeat\_rg\_delta\_pr\_auc} & \texttt{stratified\_bootstrap\_1000} & -0.0122 & 0.116 & 1.000 & 0.212 & -- & \texttt{unfavorable\_lower\_score} \\
+53 & \texttt{oot\_validation} & \texttt{oot\_lightgbm\_arm6\_vs\_arm1a\_clean\_strict\_delta\_pr\_auc} & \texttt{clean\_strict\_delta\_pr\_auc} & \texttt{stratified\_bootstrap\_1000} & -0.0080 & 0.138 & 1.000 & 0.243 & -- & \texttt{unfavorable\_lower\_score} \\
+54 & \texttt{oot\_validation} & \texttt{oot\_lightgbm\_arm6\_vs\_arm1b\_clean\_strict\_delta\_pr\_auc} & \texttt{clean\_strict\_delta\_pr\_auc} & \texttt{stratified\_bootstrap\_1000} & -0.0080 & 0.138 & 1.000 & 0.243 & -- & \texttt{unfavorable\_lower\_score} \\
+60 & \texttt{oot\_validation} & \texttt{oot\_catboost\_arm6\_vs\_arm1a\_clean\_strict\_delta\_pr\_auc} & \texttt{clean\_strict\_delta\_pr\_auc} & \texttt{stratified\_bootstrap\_1000} & -0.0054 & 0.338 & 1.000 & 0.519 & -- & \texttt{unfavorable\_lower\_score} \\
+61 & \texttt{oot\_validation} & \texttt{oot\_catboost\_arm6\_vs\_arm1b\_clean\_strict\_delta\_pr\_auc} & \texttt{clean\_strict\_delta\_pr\_auc} & \texttt{stratified\_bootstrap\_1000} & -0.0054 & 0.338 & 1.000 & 0.519 & -- & \texttt{unfavorable\_lower\_score} \\
+68 & \texttt{oot\_validation} & \texttt{oot\_catboost\_arm6\_vs\_arm1a\_repeat\_rg\_delta\_pr\_auc} & \texttt{repeat\_rg\_delta\_pr\_auc} & \texttt{stratified\_bootstrap\_1000} & -0.0091 & 0.382 & 1.000 & 0.526 & -- & \texttt{unfavorable\_lower\_score} \\
+69 & \texttt{oot\_validation} & \texttt{oot\_catboost\_arm6\_vs\_arm1b\_repeat\_rg\_delta\_pr\_auc} & \texttt{repeat\_rg\_delta\_pr\_auc} & \texttt{stratified\_bootstrap\_1000} & -0.0091 & 0.382 & 1.000 & 0.526 & -- & \texttt{unfavorable\_lower\_score} \\
+73 & \texttt{oot\_validation} & \texttt{oot\_lightgbm\_arm6\_vs\_arm1b\_ctrl\_plus\_noise\_delta\_ece\_q} & \texttt{ctrl\_plus\_noise\_delta\_ece\_q} & \texttt{stratified\_bootstrap\_1000} & +0.0071 & 0.464 & 1.000 & 0.604 & -- & \texttt{unfavorable\_higher\_error} \\
+75 & \texttt{oot\_validation} & \texttt{oot\_lightgbm\_arm6\_vs\_arm1b\_clean\_strict\_delta\_ece\_q} & \texttt{clean\_strict\_delta\_ece\_q} & \texttt{stratified\_bootstrap\_1000} & +0.0056 & 0.570 & 1.000 & 0.722 & -- & \texttt{unfavorable\_higher\_error} \\
+77 & \texttt{oot\_validation} & \texttt{oot\_catboost\_arm6\_vs\_arm1b\_clean\_strict\_delta\_ece\_q} & \texttt{clean\_strict\_delta\_ece\_q} & \texttt{stratified\_bootstrap\_1000} & -0.0053 & 0.614 & 1.000 & 0.758 & -- & \texttt{favorable\_lower\_error} \\
+78 & \texttt{oot\_validation} & \texttt{oot\_catboost\_arm6\_vs\_arm1b\_ctrl\_plus\_noise\_delta\_ece\_q} & \texttt{ctrl\_plus\_noise\_delta\_ece\_q} & \texttt{stratified\_bootstrap\_1000} & -0.0015 & 0.682 & 1.000 & 0.812 & -- & \texttt{favorable\_lower\_error} \\
+79 & \texttt{oot\_validation} & \texttt{oot\_lightgbm\_arm6\_vs\_arm1a\_ctrl\_plus\_noise\_delta\_pr\_auc} & \texttt{ctrl\_plus\_noise\_delta\_pr\_auc} & \texttt{stratified\_bootstrap\_1000} & -0.0022 & 0.700 & 1.000 & 0.812 & -- & \texttt{unfavorable\_lower\_score} \\
+80 & \texttt{oot\_validation} & \texttt{oot\_lightgbm\_arm6\_vs\_arm1b\_ctrl\_plus\_noise\_delta\_pr\_auc} & \texttt{ctrl\_plus\_noise\_delta\_pr\_auc} & \texttt{stratified\_bootstrap\_1000} & -0.0022 & 0.700 & 1.000 & 0.812 & -- & \texttt{unfavorable\_lower\_score} \\
+14 & \texttt{repeated\_cv\_nb} & \texttt{nb\_livemonth\_doa\_lightgbm\_arm6\_minus\_arm1a\_spearman\_fnl} & \texttt{spearman\_fnl} & \texttt{nadeau\_bengio\_5x5} & +0.1580 & $1.2\times 10^{-13}$ & $9.6\times 10^{-12}$ & $8.0\times 10^{-13}$ & Holm+BH & \texttt{favorable\_higher\_score} \\
+15 & \texttt{repeated\_cv\_nb} & \texttt{nb\_livemonth\_doa\_lightgbm\_arm6\_minus\_arm1b\_r3\_ece\_q} & \texttt{r3\_ece\_q} & \texttt{nadeau\_bengio\_5x5} & -0.0109 & $1.9\times 10^{-13}$ & $1.6\times 10^{-11}$ & $1.2\times 10^{-12}$ & Holm+BH & \texttt{favorable\_lower\_error} \\
+16 & \texttt{repeated\_cv\_nb} & \texttt{nb\_livemonth\_doa\_catboost\_arm6\_minus\_arm1b\_r3\_ece\_q} & \texttt{r3\_ece\_q} & \texttt{nadeau\_bengio\_5x5} & -0.0100 & $5.0\times 10^{-13}$ & $4.0\times 10^{-11}$ & $3.0\times 10^{-12}$ & Holm+BH & \texttt{favorable\_lower\_error} \\
+17 & \texttt{repeated\_cv\_nb} & \texttt{nb\_livemonth\_doa\_catboost\_arm6\_minus\_arm1a\_r3\_ece\_q} & \texttt{r3\_ece\_q} & \texttt{nadeau\_bengio\_5x5} & -0.0079 & $8.4\times 10^{-11}$ & $6.6\times 10^{-9}$ & $4.7\times 10^{-10}$ & Holm+BH & \texttt{favorable\_lower\_error} \\
+19 & \texttt{repeated\_cv\_nb} & \texttt{nb\_livemonth\_doa\_catboost\_arm6\_minus\_arm1a\_spearman\_fnl} & \texttt{spearman\_fnl} & \texttt{nadeau\_bengio\_5x5} & +0.1157 & $1.0\times 10^{-8}$ & $7.8\times 10^{-7}$ & $5.1\times 10^{-8}$ & Holm+BH & \texttt{favorable\_higher\_score} \\
+20 & \texttt{repeated\_cv\_nb} & \texttt{nb\_livemonth\_doa\_catboost\_arm6\_minus\_arm1b\_spearman\_fnl} & \texttt{spearman\_fnl} & \texttt{nadeau\_bengio\_5x5} & +0.1161 & $1.2\times 10^{-8}$ & $9.5\times 10^{-7}$ & $5.9\times 10^{-8}$ & Holm+BH & \texttt{favorable\_higher\_score} \\
+21 & \texttt{repeated\_cv\_nb} & \texttt{nb\_livemonth\_doa\_lightgbm\_arm6\_minus\_arm1a\_burn5\_pr\_auc} & \texttt{burn5\_pr\_auc} & \texttt{nadeau\_bengio\_5x5} & +0.0540 & $2.8\times 10^{-8}$ & $2.1\times 10^{-6}$ & $1.2\times 10^{-7}$ & Holm+BH & \texttt{favorable\_higher\_score} \\
+27 & \texttt{repeated\_cv\_nb} & \texttt{nb\_livemonth\_doa\_lightgbm\_arm6\_minus\_arm1b\_burn5\_pr\_auc} & \texttt{burn5\_pr\_auc} & \texttt{nadeau\_bengio\_5x5} & +0.0576 & $1.2\times 10^{-5}$ & $8.4\times 10^{-4}$ & $4.3\times 10^{-5}$ & Holm+BH & \texttt{favorable\_higher\_score} \\
+29 & \texttt{repeated\_cv\_nb} & \texttt{nb\_livemonth\_doa\_lightgbm\_arm6\_minus\_arm1a\_r3\_ece\_q} & \texttt{r3\_ece\_q} & \texttt{nadeau\_bengio\_5x5} & -0.0042 & $9.4\times 10^{-5}$ & 0.006 & $3.1\times 10^{-4}$ & Holm+BH & \texttt{favorable\_lower\_error} \\
+30 & \texttt{repeated\_cv\_nb} & \texttt{nb\_livemonth\_doa\_lightgbm\_arm6\_minus\_arm1b\_spearman\_fnl} & \texttt{spearman\_fnl} & \texttt{nadeau\_bengio\_5x5} & +0.1722 & $2.5\times 10^{-4}$ & 0.017 & $7.9\times 10^{-4}$ & Holm+BH & \texttt{favorable\_higher\_score} \\
+31 & \texttt{repeated\_cv\_nb} & \texttt{nb\_livemonth\_doa\_catboost\_arm6\_minus\_arm1b\_burn5\_pr\_auc} & \texttt{burn5\_pr\_auc} & \texttt{nadeau\_bengio\_5x5} & +0.0260 & $6.1\times 10^{-4}$ & 0.039 & 0.002 & Holm+BH & \texttt{favorable\_higher\_score} \\
+33 & \texttt{repeated\_cv\_nb} & \texttt{nb\_livemonth\_doa\_lightgbm\_arm6\_minus\_arm1a\_nc\_burn5\_lift5} & \texttt{nc\_burn5\_lift5} & \texttt{nadeau\_bengio\_5x5} & +0.9963 & 0.001 & 0.086 & 0.004 & BH & \texttt{favorable\_higher\_score} \\
+34 & \texttt{repeated\_cv\_nb} & \texttt{nb\_livemonth\_doa\_catboost\_arm6\_minus\_arm1a\_burn5\_pr\_auc} & \texttt{burn5\_pr\_auc} & \texttt{nadeau\_bengio\_5x5} & +0.0234 & 0.003 & 0.179 & 0.008 & BH & \texttt{favorable\_higher\_score} \\
+35 & \texttt{repeated\_cv\_nb} & \texttt{nb\_livemonth\_doa\_lightgbm\_arm6\_minus\_arm1a\_burn5\_lift5} & \texttt{burn5\_lift5} & \texttt{nadeau\_bengio\_5x5} & +1.0064 & 0.003 & 0.202 & 0.009 & BH & \texttt{favorable\_higher\_score} \\
+36 & \texttt{repeated\_cv\_nb} & \texttt{nb\_livemonth\_doa\_lightgbm\_arm6\_minus\_arm1b\_nc\_burn5\_lift5} & \texttt{nc\_burn5\_lift5} & \texttt{nadeau\_bengio\_5x5} & +1.1317 & 0.004 & 0.238 & 0.010 & BH & \texttt{favorable\_higher\_score} \\
+39 & \texttt{repeated\_cv\_nb} & \texttt{nb\_livemonth\_doa\_lightgbm\_arm6\_minus\_arm1b\_burn5\_lift5} & \texttt{burn5\_lift5} & \texttt{nadeau\_bengio\_5x5} & +1.1710 & 0.006 & 0.325 & 0.014 & BH & \texttt{favorable\_higher\_score} \\
+45 & \texttt{repeated\_cv\_nb} & \texttt{nb\_cohort3a\_full\_lightgbm\_arm6\_minus\_arm1a\_ctrl\_plus\_noise\_ece\_q} & \texttt{ctrl\_plus\_noise\_ece\_q} & \texttt{nadeau\_bengio\_5x5} & -0.0081 & 0.072 & 1.000 & 0.153 & -- & \texttt{favorable\_lower\_error} \\
+47 & \texttt{repeated\_cv\_nb} & \texttt{nb\_livemonth\_doa\_lightgbm\_arm6\_minus\_arm1a\_r3\_pr\_auc} & \texttt{r3\_pr\_auc} & \texttt{nadeau\_bengio\_5x5} & +0.0044 & 0.082 & 1.000 & 0.163 & -- & \texttt{favorable\_higher\_score} \\
+48 & \texttt{repeated\_cv\_nb} & \texttt{nb\_livemonth\_doa\_lightgbm\_arm6\_minus\_arm1b\_r3\_pr\_auc} & \texttt{r3\_pr\_auc} & \texttt{nadeau\_bengio\_5x5} & +0.0048 & 0.082 & 1.000 & 0.163 & -- & \texttt{favorable\_higher\_score} \\
+56 & \texttt{repeated\_cv\_nb} & \texttt{nb\_cohort3a\_full\_lightgbm\_arm6\_minus\_arm1b\_clean\_strict\_ece\_q} & \texttt{clean\_strict\_ece\_q} & \texttt{nadeau\_bengio\_5x5} & +0.0112 & 0.206 & 1.000 & 0.350 & -- & \texttt{unfavorable\_higher\_error} \\
+58 & \texttt{repeated\_cv\_nb} & \texttt{nb\_cohort3a\_full\_lightgbm\_arm6\_minus\_arm1b\_ctrl\_plus\_noise\_ece\_q} & \texttt{ctrl\_plus\_noise\_ece\_q} & \texttt{nadeau\_bengio\_5x5} & +0.0097 & 0.218 & 1.000 & 0.357 & -- & \texttt{unfavorable\_higher\_error} \\
+59 & \texttt{repeated\_cv\_nb} & \texttt{nb\_cohort3a\_full\_lightgbm\_arm6\_minus\_arm1a\_repeat\_rg\_pr\_auc} & \texttt{repeat\_rg\_pr\_auc} & \texttt{nadeau\_bengio\_5x5} & -0.0083 & 0.334 & 1.000 & 0.519 & -- & \texttt{unfavorable\_lower\_score} \\
+62 & \texttt{repeated\_cv\_nb} & \texttt{nb\_cohort3a\_full\_catboost\_arm6\_minus\_arm1b\_ctrl\_plus\_noise\_ece\_q} & \texttt{ctrl\_plus\_noise\_ece\_q} & \texttt{nadeau\_bengio\_5x5} & +0.0063 & 0.340 & 1.000 & 0.519 & -- & \texttt{unfavorable\_higher\_error} \\
+63 & \texttt{repeated\_cv\_nb} & \texttt{nb\_cohort3a\_full\_catboost\_arm6\_minus\_arm1a\_clean\_strict\_ece\_q} & \texttt{clean\_strict\_ece\_q} & \texttt{nadeau\_bengio\_5x5} & +0.0069 & 0.347 & 1.000 & 0.519 & -- & \texttt{unfavorable\_higher\_error} \\
+64 & \texttt{repeated\_cv\_nb} & \texttt{nb\_cohort3a\_full\_catboost\_arm6\_minus\_arm1b\_clean\_strict\_ece\_q} & \texttt{clean\_strict\_ece\_q} & \texttt{nadeau\_bengio\_5x5} & +0.0082 & 0.351 & 1.000 & 0.519 & -- & \texttt{unfavorable\_higher\_error} \\
+67 & \texttt{repeated\_cv\_nb} & \texttt{nb\_livemonth\_doa\_catboost\_arm6\_minus\_arm1b\_r3\_pr\_auc} & \texttt{r3\_pr\_auc} & \texttt{nadeau\_bengio\_5x5} & +0.0033 & 0.366 & 1.000 & 0.519 & -- & \texttt{favorable\_higher\_score} \\
+70 & \texttt{repeated\_cv\_nb} & \texttt{nb\_livemonth\_doa\_catboost\_arm6\_minus\_arm1a\_r3\_pr\_auc} & \texttt{r3\_pr\_auc} & \texttt{nadeau\_bengio\_5x5} & +0.0031 & 0.400 & 1.000 & 0.543 & -- & \texttt{favorable\_higher\_score} \\
+72 & \texttt{repeated\_cv\_nb} & \texttt{nb\_cohort3a\_full\_lightgbm\_arm6\_minus\_arm1b\_repeat\_rg\_pr\_auc} & \texttt{repeat\_rg\_pr\_auc} & \texttt{nadeau\_bengio\_5x5} & -0.0069 & 0.427 & 1.000 & 0.564 & -- & \texttt{unfavorable\_lower\_score} \\
+74 & \texttt{repeated\_cv\_nb} & \texttt{nb\_cohort3a\_full\_catboost\_arm6\_minus\_arm1a\_clean\_strict\_pr\_auc} & \texttt{clean\_strict\_pr\_auc} & \texttt{nadeau\_bengio\_5x5} & -0.0036 & 0.478 & 1.000 & 0.614 & -- & \texttt{unfavorable\_lower\_score} \\
+76 & \texttt{repeated\_cv\_nb} & \texttt{nb\_cohort3a\_full\_catboost\_arm6\_minus\_arm1b\_repeat\_rg\_pr\_auc} & \texttt{repeat\_rg\_pr\_auc} & \texttt{nadeau\_bengio\_5x5} & +0.0056 & 0.608 & 1.000 & 0.758 & -- & \texttt{favorable\_higher\_score} \\
+81 & \texttt{repeated\_cv\_nb} & \texttt{nb\_cohort3a\_full\_lightgbm\_arm6\_minus\_arm1a\_clean\_strict\_pr\_auc} & \texttt{clean\_strict\_pr\_auc} & \texttt{nadeau\_bengio\_5x5} & -0.0013 & 0.701 & 1.000 & 0.812 & -- & \texttt{unfavorable\_lower\_score} \\
+82 & \texttt{repeated\_cv\_nb} & \texttt{nb\_cohort3a\_full\_catboost\_arm6\_minus\_arm1a\_ctrl\_plus\_noise\_pr\_auc} & \texttt{ctrl\_plus\_noise\_pr\_auc} & \texttt{nadeau\_bengio\_5x5} & -0.0020 & 0.710 & 1.000 & 0.812 & -- & \texttt{unfavorable\_lower\_score} \\
+83 & \texttt{repeated\_cv\_nb} & \texttt{nb\_cohort3a\_full\_lightgbm\_arm6\_minus\_arm1b\_ctrl\_plus\_noise\_pr\_auc} & \texttt{ctrl\_plus\_noise\_pr\_auc} & \texttt{nadeau\_bengio\_5x5} & +0.0021 & 0.710 & 1.000 & 0.812 & -- & \texttt{favorable\_higher\_score} \\
+85 & \texttt{repeated\_cv\_nb} & \texttt{nb\_cohort3a\_full\_catboost\_arm6\_minus\_arm1b\_ctrl\_plus\_noise\_pr\_auc} & \texttt{ctrl\_plus\_noise\_pr\_auc} & \texttt{nadeau\_bengio\_5x5} & -0.0016 & 0.780 & 1.000 & 0.850 & -- & \texttt{unfavorable\_lower\_score} \\
+86 & \texttt{repeated\_cv\_nb} & \texttt{nb\_cohort3a\_full\_lightgbm\_arm6\_minus\_arm1a\_ctrl\_plus\_noise\_pr\_auc} & \texttt{ctrl\_plus\_noise\_pr\_auc} & \texttt{nadeau\_bengio\_5x5} & +0.0012 & 0.781 & 1.000 & 0.850 & -- & \texttt{favorable\_higher\_score} \\
+87 & \texttt{repeated\_cv\_nb} & \texttt{nb\_cohort3a\_full\_catboost\_arm6\_minus\_arm1a\_repeat\_rg\_pr\_auc} & \texttt{repeat\_rg\_pr\_auc} & \texttt{nadeau\_bengio\_5x5} & +0.0025 & 0.788 & 1.000 & 0.850 & -- & \texttt{favorable\_higher\_score} \\
+88 & \texttt{repeated\_cv\_nb} & \texttt{nb\_livemonth\_doa\_catboost\_arm6\_minus\_arm1a\_nc\_burn5\_lift5} & \texttt{nc\_burn5\_lift5} & \texttt{nadeau\_bengio\_5x5} & +0.0725 & 0.800 & 1.000 & 0.850 & -- & \texttt{favorable\_higher\_score} \\
+89 & \texttt{repeated\_cv\_nb} & \texttt{nb\_cohort3a\_full\_lightgbm\_arm6\_minus\_arm1a\_clean\_strict\_ece\_q} & \texttt{clean\_strict\_ece\_q} & \texttt{nadeau\_bengio\_5x5} & -0.0014 & 0.801 & 1.000 & 0.850 & -- & \texttt{favorable\_lower\_error} \\
+90 & \texttt{repeated\_cv\_nb} & \texttt{nb\_livemonth\_doa\_catboost\_arm6\_minus\_arm1a\_burn5\_lift5} & \texttt{burn5\_lift5} & \texttt{nadeau\_bengio\_5x5} & +0.0846 & 0.806 & 1.000 & 0.850 & -- & \texttt{favorable\_higher\_score} \\
+91 & \texttt{repeated\_cv\_nb} & \texttt{nb\_livemonth\_doa\_catboost\_arm6\_minus\_arm1b\_burn5\_lift5} & \texttt{burn5\_lift5} & \texttt{nadeau\_bengio\_5x5} & +0.0752 & 0.828 & 1.000 & 0.865 & -- & \texttt{favorable\_higher\_score} \\
+92 & \texttt{repeated\_cv\_nb} & \texttt{nb\_livemonth\_doa\_catboost\_arm6\_minus\_arm1b\_nc\_burn5\_lift5} & \texttt{nc\_burn5\_lift5} & \texttt{nadeau\_bengio\_5x5} & +0.0580 & 0.855 & 1.000 & 0.883 & -- & \texttt{favorable\_higher\_score} \\
+93 & \texttt{repeated\_cv\_nb} & \texttt{nb\_cohort3a\_full\_lightgbm\_arm6\_minus\_arm1b\_clean\_strict\_pr\_auc} & \texttt{clean\_strict\_pr\_auc} & \texttt{nadeau\_bengio\_5x5} & +0.0008 & 0.876 & 1.000 & 0.895 & -- & \texttt{favorable\_higher\_score} \\
+94 & \texttt{repeated\_cv\_nb} & \texttt{nb\_cohort3a\_full\_catboost\_arm6\_minus\_arm1b\_clean\_strict\_pr\_auc} & \texttt{clean\_strict\_pr\_auc} & \texttt{nadeau\_bengio\_5x5} & +0.0003 & 0.955 & 1.000 & 0.956 & -- & \texttt{favorable\_higher\_score} \\
+95 & \texttt{repeated\_cv\_nb} & \texttt{nb\_cohort3a\_full\_catboost\_arm6\_minus\_arm1a\_ctrl\_plus\_noise\_ece\_q} & \texttt{ctrl\_plus\_noise\_ece\_q} & \texttt{nadeau\_bengio\_5x5} & -0.0003 & 0.956 & 1.000 & 0.956 & -- & \texttt{favorable\_lower\_error} \\
+2 & \texttt{xai\_oracle\_alignment} & \texttt{xai\_livemonth\_doa\_lightgbm\_tree\_path\_dependent\_delta\_split\_group\_l1\_vs\_arm1a} & \texttt{delta\_split\_group\_l1\_vs\_arm1a} & \texttt{paired\_bootstrap\_1000} & +0.1346 & $<0.001$ & $<0.001$ & $<0.001$ & Holm+BH & \texttt{adverse\_away\_from\_oracle} \\
+3 & \texttt{xai\_oracle\_alignment} & \texttt{xai\_livemonth\_doa\_lightgbm\_tree\_path\_dependent\_delta\_cosine\_vs\_arm1a} & \texttt{delta\_cosine\_vs\_arm1a} & \texttt{paired\_bootstrap\_1000} & -0.1931 & $<0.001$ & $<0.001$ & $<0.001$ & Holm+BH & \texttt{adverse\_away\_from\_oracle} \\
+4 & \texttt{xai\_oracle\_alignment} & \texttt{xai\_livemonth\_doa\_lightgbm\_interventional\_ipw\_delta\_split\_group\_l1\_vs\_arm1a} & \texttt{delta\_split\_group\_l1\_vs\_arm1a} & \texttt{paired\_bootstrap\_1000} & +0.1172 & $<0.001$ & $<0.001$ & $<0.001$ & Holm+BH & \texttt{adverse\_away\_from\_oracle} \\
+5 & \texttt{xai\_oracle\_alignment} & \texttt{xai\_livemonth\_doa\_lightgbm\_interventional\_ipw\_delta\_cosine\_vs\_arm1a} & \texttt{delta\_cosine\_vs\_arm1a} & \texttt{paired\_bootstrap\_1000} & -0.1574 & $<0.001$ & $<0.001$ & $<0.001$ & Holm+BH & \texttt{adverse\_away\_from\_oracle} \\
+6 & \texttt{xai\_oracle\_alignment} & \texttt{xai\_livemonth\_doa\_catboost\_tree\_path\_dependent\_delta\_split\_group\_l1\_vs\_arm1a} & \texttt{delta\_split\_group\_l1\_vs\_arm1a} & \texttt{paired\_bootstrap\_1000} & +0.0846 & $<0.001$ & $<0.001$ & $<0.001$ & Holm+BH & \texttt{adverse\_away\_from\_oracle} \\
+7 & \texttt{xai\_oracle\_alignment} & \texttt{xai\_livemonth\_doa\_catboost\_tree\_path\_dependent\_delta\_cosine\_vs\_arm1a} & \texttt{delta\_cosine\_vs\_arm1a} & \texttt{paired\_bootstrap\_1000} & -0.0683 & $<0.001$ & $<0.001$ & $<0.001$ & Holm+BH & \texttt{adverse\_away\_from\_oracle} \\
+8 & \texttt{xai\_oracle\_alignment} & \texttt{xai\_livemonth\_doa\_catboost\_interventional\_ipw\_delta\_split\_group\_l1\_vs\_arm1a} & \texttt{delta\_split\_group\_l1\_vs\_arm1a} & \texttt{paired\_bootstrap\_1000} & +0.0692 & $<0.001$ & $<0.001$ & $<0.001$ & Holm+BH & \texttt{adverse\_away\_from\_oracle} \\
+9 & \texttt{xai\_oracle\_alignment} & \texttt{xai\_livemonth\_doa\_catboost\_interventional\_ipw\_delta\_cosine\_vs\_arm1a} & \texttt{delta\_cosine\_vs\_arm1a} & \texttt{paired\_bootstrap\_1000} & -0.0655 & $<0.001$ & $<0.001$ & $<0.001$ & Holm+BH & \texttt{adverse\_away\_from\_oracle} \\
+10 & \texttt{xai\_oracle\_alignment} & \texttt{xai\_cohort3a\_full\_lightgbm\_tree\_path\_dependent\_delta\_split\_group\_l1\_vs\_arm1a} & \texttt{delta\_split\_group\_l1\_vs\_arm1a} & \texttt{paired\_bootstrap\_1000} & +0.0734 & $<0.001$ & $<0.001$ & $<0.001$ & Holm+BH & \texttt{adverse\_away\_from\_oracle} \\
+11 & \texttt{xai\_oracle\_alignment} & \texttt{xai\_cohort3a\_full\_lightgbm\_tree\_path\_dependent\_delta\_cosine\_vs\_arm1a} & \texttt{delta\_cosine\_vs\_arm1a} & \texttt{paired\_bootstrap\_1000} & -0.0363 & $<0.001$ & $<0.001$ & $<0.001$ & Holm+BH & \texttt{adverse\_away\_from\_oracle} \\
+12 & \texttt{xai\_oracle\_alignment} & \texttt{xai\_cohort3a\_full\_catboost\_tree\_path\_dependent\_delta\_split\_group\_l1\_vs\_arm1a} & \texttt{delta\_split\_group\_l1\_vs\_arm1a} & \texttt{paired\_bootstrap\_1000} & +0.0470 & $<0.001$ & $<0.001$ & $<0.001$ & Holm+BH & \texttt{adverse\_away\_from\_oracle} \\
+13 & \texttt{xai\_oracle\_alignment} & \texttt{xai\_cohort3a\_full\_catboost\_tree\_path\_dependent\_delta\_cosine\_vs\_arm1a} & \texttt{delta\_cosine\_vs\_arm1a} & \texttt{paired\_bootstrap\_1000} & -0.0212 & $<0.001$ & $<0.001$ & $<0.001$ & Holm+BH & \texttt{adverse\_away\_from\_oracle} \\
+\end{longtable}
+}
+\end{landscape}
+
+\end{document}

@@ -1,0 +1,358 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage[round,authoryear]{natbib}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\DeclareRobustCommand{\_}{\textunderscore\allowbreak}
+\emergencystretch=1.5em
+
+\newtheorem{proposition}{Proposition}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Proxy Label Cleaning in Responsible Gambling Truncates Low-Stake Problem Gamblers: A Calibrated Confident Learning and TreeSHAP Audit},
+  pdfauthor={Kirill Donetskov, Magomed Mukhamedov, Remudin Reshid Mekuria}
+}
+
+\title{\textbf{Proxy Label Cleaning in Responsible Gambling Truncates Low-Stake Problem Gamblers: A Calibrated Confident Learning and TreeSHAP Audit}}
+
+\author{%
+  \begin{minipage}{0.96\textwidth}
+    \centering
+    \begin{minipage}[t]{0.46\textwidth}
+      \centering\small
+      \textbf{1\textsuperscript{st} Kirill Donetskov}\thanks{Corresponding author.} \\
+      \textit{Faculty of Engineering and Informatics} \\
+      \textit{Ala-Too International University} \\
+      Bishkek, Kyrgyzstan \\
+      kirill.donetskov@alatoo.edu.kg \\
+      ORCID: \href{https://orcid.org/0009-0001-8121-7054}{0009-0001-8121-7054}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.46\textwidth}
+      \centering\small
+      \textbf{2\textsuperscript{nd} Magomed Mukhamedov} \\
+      \textit{Faculty of Engineering and Informatics} \\
+      \textit{Ala-Too International University} \\
+      Bishkek, Kyrgyzstan \\
+      magomed.mukhamedov@alatoo.edu.kg
+      % ORCID pending
+    \end{minipage}\\[0.8em]
+    \begin{minipage}[t]{0.55\textwidth}
+      \centering\small
+      \textbf{3\textsuperscript{rd} Remudin Reshid Mekuria} \\
+      \textit{Faculty of Engineering and Informatics} \\
+      \textit{Ala-Too International University} \\
+      Bishkek, Kyrgyzstan \\
+      remudin@alatoo.edu.kg \\
+      ORCID: \href{https://orcid.org/0000-0001-6207-8143}{0000-0001-6207-8143}
+    \end{minipage}
+  \end{minipage}%
+}
+
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Online gambling operators lack clinical PGSI/DSM-5 diagnoses at scale, training gradient-boosted decision trees (GBDTs) on noisy administrative proxies---self-exclusion, account closure, or staff contacts---contaminated by non-clinical exits and unflagged harm. Across two temporally censored \emph{Transparency Project} cohorts---\texttt{bwin LiveMonth} ($N=16{,}989$ primary / $23{,}147$ unfiltered; $66.8\%$ non-gambling exits) and ten-year \texttt{Cohort 3A/3B} ($N=3{,}729 / 2{,}516$; $74.9\%$ post-event leakage removed)---we benchmark 14 arms across six paradigms on LightGBM and CatBoost under a Three-Contour protocol. Anti-Memorization One-Sided Calibrated Confident Learning (\texttt{Arm 6}) reduces \texttt{LiveMonth} calibration error ($\text{ECE}_q = 0.0096$--$0.0108$ vs.\ $0.0134$ raw, $0.0215$ calibrated) and lifts prospective financial-loss correlation ($\rho = 0.336$--$0.342$ vs.\ $0.172$--$0.225$; $p_{\text{Holm}} \le 0.017$, $M=95$). Crucially, a pre-cutoff stake-quartile audit proves weak-signal \texttt{LiveMonth} cleaning operates as high-intensity stake truncation rather than noise detection: \texttt{Arm 6} prunes $93.2\%$ of lowest-stake \texttt{Q1} vs.\ $14.2\%$ of \texttt{Q4} self-reported problem gamblers ($6.56\times$), collapsing stake-standardized selectivity to $0.988\times$ ($p = 0.425$), while \texttt{Cohort 3A} pruning concentrates in \texttt{Q1} ($44.1\%$; $10.1\%$ Repeat-RG). Corroborating latent false negatives, $248/1{,}744$ ($14.2\%$) flagged controls show elevated turnover ($\delta=+0.82$, $p=2.9\times 10^{-95}$) and net loss ($\delta=+0.63$). Still, \texttt{Arm 6} retains $64.1\%$ of acute ($\le 30$d) RG cases erased by $>30$d rules ($0.0\%$) and peaks \texttt{LiveMonth} TreeSHAP stability ($\rho = 0.719 / 0.717$). Operators should retire rigid tenure rules and pair cleaning with unpruned universal low-friction safeguards.
+\end{abstract}
+
+\medskip
+\noindent\textbf{Keywords:} Responsible gambling; Proxy label noise; Confident learning; Positive-unlabeled learning; Probability calibration; TreeSHAP stability.
+
+% ==============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ==============================================================================
+
+Harm minimization in online gambling increasingly relies on supervised machine learning (ML) classifiers trained on player-tracking telemetry to trigger tiered responsible gaming (RG) interventions---expenditure feedback, limit prompts, cooling-off nudges, or proactive outreach \citep{finkenwirth2021,hopfgartner2023,ghaharian2026}. Lacking clinical Problem Gambling Severity Index (PGSI) or DSM-5 diagnoses at scale, operational pipelines substitute an administrative proxy $\tilde{y} \in \{0,1\}$---voluntary self-exclusion (VSE), account closure, or RG staff contact---for unobserved harm $y^* \in \{0,1\}$ \citep{griffiths2016,catania2021,nelson2022}.
+
+This substitution introduces asymmetric, feature-dependent \emph{proxy label noise}. False positives ($P(\tilde{y}=1 \mid y^*=0, X) > 0$) arise when players exit due to service dissatisfaction, bonus exhaustion, or frustration \citep{griffiths2016,luquiens2018,catania2021}; \citet{catania2021} found $50.39\%$ of VSEs occur within 7 days ($19.15\%$ within 24 hours). Conversely, false negatives ($P(\tilde{y}=0 \mid y^*=1, X) > 0$) arise because distressed gamblers avoid formal exclusion \citep{perrot2022,heirene2026}. Existing RG pipelines respond inadequately---training directly on raw proxies \citep{finkenwirth2021}, applying rigid 7- or 30-day tenure cutoffs \citep{catania2021,braverman2012}, or abandoning supervised targets for unsupervised clusters and latent states \citep{sandor2024,andersson2026}. Manual tenure cutoffs fail twice: non-gambling contamination persists past 30 days ($66.8\%$ of post-30-day closers in \texttt{bwin LiveMonth}; VIP requests and disputes after months in \texttt{bwin Cohort 3}), yet rigid cutoffs erase $100\%$ of acute short-tenure escalators distinguishable within 7--30 days \citep{auer2024,andersson2025}.
+
+Learning with noisy labels (LNL)---Confident Learning (CL) \citep{northcutt2021,chibane2025}, noise-aware trees and imbalanced data-level operators \citep{abellan2018,nikpour2026}, Positive-Unlabeled (PU) learning \citep{elkan2008,kumar2024}, and robust boosting \citep{zhang2018,luo2025,su2026}---offers a principled alternative, yet rare-event RG telemetry ($0.5\%$--$3\%$ prevalence; \citealp{nelson2022,hopfgartner2023,murch2024chbr}) exposes four obstacles: (1) scoring cleaned models on raw $\tilde{y}_{\text{test}}$ penalizes noise rejection, while pruning $\tilde{y}_{\text{test}}$ leaks test labels; (2) under weak-signal imbalance, unconstrained confident-joint and PU estimators inflate latent prevalence by $10\times$--$14\times$ while tabular cleaning risks order sensitivity and minority attrition \citep{idrees2026}; (3) deep GBDTs memorize feature-dependent false-positive pockets during out-of-fold probing, whereas two-sided CL pruning erodes the negative decision boundary; and (4) neither TreeSHAP stability \citep{lundberg2020,ukhov2021} nor the stake-tier equity impact \citep{murch2025igs} of pruning self-reported problem gamblers has been audited.
+
+We introduce a leakage-free \textbf{Three-Contour Validation Protocol}: \emph{Contour~1} injects feature-dependent training flips on a clean core scored on 100\% clean test labels; \emph{Contour~2} evaluates independent downstream harm (Months~2--24 net loss on \texttt{LiveMonth}, including non-closers, and repeat-RG on \texttt{Cohort 3}), $10\% \to 2\%$ downsampling sweeps, unfiltered cohorts, and chronological out-of-time (OOT) splits; and \emph{Contour~3} audits behavioral profiles, stake/turnover quartiles, and exposure-normalized harm of retained vs.\ pruned accounts. Our decision log (\texttt{specs/decision\_log.md}, \texttt{DEC-001}--\texttt{DEC-013}) distinguishes pre-specified choices (\texttt{DEC-001}--\texttt{DEC-003}) from post-hoc refinements (\texttt{Arm 5c}, \texttt{Arms 6--8}, orthogonal longevity/volume XAI splitting, stake-quartile audit), verified via unfiltered \texttt{m1\_all} ($N=23{,}147$), strict OOT splits, and 5-seed CV with Nadeau--Bengio tests and Global Holm control \citep{nadeau2003,bates2024}.
+
+We address three questions: \textbf{RQ1} (how blind CL acts across low-intensity exits, VIP requests, stake/turnover quartiles, and acute $\le 30$d retention); \textbf{RQ2} (paradigm trade-offs across clean \texttt{PR-AUC}, downstream harm, and calibration from $50\%$ to $1\%$--$2\%$ prevalence); and \textbf{RQ3} (orthogonal Path TreeSHAP, exact \texttt{float64} Interventional TreeSHAP, and Grouped Permutation Importance [GPI] shifts, stability, and oracle alignment). Our contributions are: (1) a leakage-free Dual-bwin benchmark removing $74.9\%$ post-RG leakage under 25-fold Global Holm and OOT validation; (2) proof of the $1/(2\hat{\pi}_1)$ prior-inflation limit, prior guardrails (\texttt{Arm 5c}), Anti-Memorization One-Sided Calibrated CL (\texttt{Arm 6}), and proof that weak-signal cleaning truncates low-stake players rather than detecting semantic noise; and (3) remediation of an upstream \texttt{shap 0.51.0} \texttt{float32} threshold defect (additivity error $0.21 \to <10^{-12}$) alongside an orthogonal TreeSHAP stability audit.
+
+\paragraph{Plain-Language Summary of Main Findings.}
+In plain terms, automated label cleaning (\texttt{Arm 6}) outperforms rigid 30-day tenure cutoffs by preserving nearly two-thirds of genuine rapid-onset problem gamblers, eliminating severe probability miscalibration, and producing more stable risk explanations. However, when behavioral signals are weak, automated cleaning does not truly distinguish non-gambling exits from genuine gambling problems---instead, it filters out lower-stake accounts regardless of exit motive, retaining heavier bettors who go on to incur larger financial losses. Because financially constrained players can experience serious harm at modest absolute stakes, automated label pruning should be used only to calibrate and prioritize high-friction escalations alongside unpruned universal safer-gambling safeguards.
+
+% ==============================================================================
+\section{Related Work}
+\label{sec:related}
+% ==============================================================================
+
+\subsection{Behavioral Tracking and Proxy Label Noise in Responsible Gambling}
+\label{sec:rel_rg}
+
+Foundational behavioral tracking studies established that wagering volume, stake variability, active-day cadence, and product breadth separate high-risk from recreational gamblers \citep{labrie2007,braverman2012,gray2012,braverman2013}, extended across lotteries, casinos, sportsbooks, and daily fantasy sports to early trajectories and multidimensional loss chasing \citep{challetbouju2020,finkenwirth2021,nelson2022,nelson2024,edson2025}. Simultaneously, validity audits showed VSE conflates clinical distress with precautionary breaks and non-clinical exits \citep{griffiths2016,luquiens2018}, with $50.39\%$ of VSEs occurring within 7 days \citep{catania2021}. Yet first-7-day activity \citep{auer2024} and 30-day trailing windows \citep{andersson2025} already distinguish early-onset risk, making rigid tenure exclusions \citep{catania2021,braverman2012} doubly flawed. Modern RG benchmarks emphasize rare-event \texttt{PR-AUC}, temporal stability, fairness \citep{hopfgartner2023,murch2024chbr,murch2025igs,heirene2026}, PGSI calibration \citep{perrot2022,auer2026}, repeat exclusions \citep{nelson2022}, open reproducible pipelines \citep{ghaharian2026,jiao2024}, unsupervised clustering \citep{sandor2024}, and dynamic Bayesian state proxies \citep{andersson2026}.
+
+\subsection{Noisy-Label Learning, PU Learning, and Regulated XAI}
+\label{sec:rel_lnl}
+
+Tabular LNL spans data-centric cleaning---Confident Learning \citep{northcutt2021}, calibrated mislabeling detection \citep{chibane2025}, rough-noise credal trees \citep{abellan2018}, and imbalanced data-level reviews \citep{nikpour2026}---alongside PU learning (\citealp{elkan2008}; SNAR \texttt{PULSNAR}, \citealp{kumar2024,kumar2025}) and robust boosting via Generalized Cross-Entropy (GCE) \citep{zhang2018}, \texttt{Robust-GBDT} \citep{luo2025}, and \texttt{ITBoost} \citep{su2026}. Yet tabular cleaning suffers order sensitivity \citep{idrees2026}, GBDTs vary under asymmetric noise \citep{morampudi2026}, and PU assumes pure observed positives.
+
+\label{sec:rel_xai}
+For regulated explanations, exact TreeSHAP \citep{lundberg2020} powers casino/sports RG audits \citep{ukhov2021} and temporal XGBoost--SHAP models \citep{andersson2025}, while \citet{abusitta2024} highlight perturbation stability and feature-correlation confounding as core XAI challenges. Auditing path-dependent and interventional TreeSHAP alongside GPI directly tests explanation invariance, while 5-seed $\times$ 5-fold CV paired with Nadeau--Bengio tests \citep{nadeau2003,bates2024} and Global Holm correction guards against shared-fold variance understatement.
+
+% ==============================================================================
+\section{Data, Anti-Leakage Engineering, and Proxy Noise Anatomy}
+\label{sec:data}
+% ==============================================================================
+
+\subsection{Dual-bwin Cohort Architecture and Proxy Noise Anatomy}
+\label{sec:cohorts}
+
+An upfront audit of \emph{The Transparency Project} confirmed that bet-level Entain \citep{nelson2024} and DraftKings \citep{nelson2022} VSE logs require restricted data-use agreements, whereas the public bwin archives provide 14 clean files exposing real-world proxy contamination across two complementary regimes (Table~\ref{tab:cohorts}; redundant \texttt{.sav} exports excluded).
+
+\paragraph{Dataset 1: \texttt{bwin\_livemonth} (Naturally Imbalanced Prospective Cohort).}
+From \texttt{LiveMonthLiveAction} ($849{,}928$ daily rows across $32{,}277$ February~2005 registrants over 24 months) and \texttt{LiveMonthAnalyticRoster} ($530$ closers) \citep{braverman2012}, self-reported exit motives partition closers into \texttt{ReasonCA=1} (unsatisfied, $n=98$), \texttt{ReasonCA=2} (not interested, $n=256$), and \texttt{ReasonCA=3} (gambling problems, $n=176$). Under $\tilde{y}=\mathbb{I}[\text{closer}]$, non-gambling exits form $354/530=\mathbf{66.8\%}$ FP noise while $y_{\text{clean}}=\mathbb{I}[\text{ReasonCA}=3]$. Applying Division-on-Addiction (DOA) closer eligibility ($\ge 2$ Month-1 days, $\ge 4$ overall days, $\ge 30$d span) identically to non-closers avoids survival-horizon leakage and yields \textbf{\texttt{LiveMonth DOA}} ($N=16{,}989$: $3.12\%$ noisy / $1.04\%$ clean PG; Table~\ref{tab:cohorts}A); unfiltered \textbf{\texttt{LiveMonth m1\_all}} ($\ge 2$ Month-1 days only, $N=23{,}147$) provides a sensitivity check. Joining 8-month \texttt{Cohort 1} logs \citep{labrie2007} was rejected because $48/530$ closers began live-action play after \texttt{Cohort 1} ended. Features are censored strictly to Month~1 ($[t_0, t_0+30\text{d}]$), reserving Months~2--24 (\texttt{future\_net\_loss} $=0$~EUR if inactive) for Contour~2A prospective harm.
+
+\paragraph{Dataset 2: \texttt{bwin\_cohort3\_rg} (10-Year Multi-Product Case-Control RG Cohort).}
+From \texttt{Raw\_Datset\_I--III} ($981{,}782$ daily product rows, 2000--2010; $2{,}068$ RG cases in 2008-11--2009-11 matched 1:1 on \texttt{First\_Deposit\_Date} with $2{,}066$ controls; $316$ repeat-RG, $15.3\%$; verified positive \texttt{Hold} $=$ player loss, $+4.741\%$ margin) \citep{gray2012,braverman2013}. Dropping $3$ null-\texttt{RGFirst\_Date} cases leaves $2{,}065$ valid-$t_{\text{cut}}$ cases across three strata: \textbf{\texttt{VERIFIED\_PG}} ($y_{\text{clean}}=1$, $1{,}379$ eligible: PG closures \texttt{ev2}, partial PG blocks \texttt{ev9}, third-party harm \texttt{ev1}, inpayment blocks \texttt{ev7}, exclusion-resulting \texttt{ev10}); \textbf{\texttt{NON\_PG\_NOISE}} ($178$ eligible: VIP limit requests \texttt{ev11} [$n=105$, $0$ exclusions, median $62{,}241$~EUR], fair-play complaints \texttt{ev6}, underage blocks \texttt{ev8} [median $402$~EUR], outpayment disputes \texttt{ev3} [median $151{,}884$~EUR]); and \textbf{\texttt{AMBIGUOUS\_RG}} ($428$ eligible: manual limits \texttt{ev4}, advice-only \texttt{ev10}, \texttt{ev12/13}).
+
+\input{tables/table1_cohort_and_noise_anatomy.tex}
+
+\subsection{Anti-Leakage Censoring, Orthogonal Features, and Split Geometry}
+\label{sec:antileakage}
+
+Four safeguards govern feature construction: (1) \textbf{Post-RG Leakage Removal ($74.9\%$):} raw \texttt{Cohort 3} logs held $221{,}910$ wagering rows on/after \texttt{RGFirst\_Date} across $1{,}548/2{,}068$ cases; enforcing $\text{Date} < t_{\text{cut}}$ yields $\min(t_{\text{cut}} - \max(\text{Date})) = 1$ day across all $3{,}729$ eligible users; (2) \textbf{Control Pseudo-Censoring \& Survivorship Sensitivity:} deterministic 1:1 \texttt{First\_Deposit\_Date} pairing (seed~42) matches $2{,}064/2{,}066$ ($99.90\%$) controls at zero-day lag (2 fallback lags: $123$d, $601$d), excluding dormancy-to-$t_{\text{cut}}$, calendar dates, and \texttt{Registration\_date} ($167$ control nulls). Requiring $\ge 2$ active and $\ge 2$ monetary days gives \textbf{\texttt{Cohort 3A}} ($N=3{,}729$, $303$ repeat-RG), while \textbf{\texttt{Cohort 3B}} (\texttt{active365}, $N=2{,}516$) narrows control-vs-case dormancy from $296$d vs.\ $13$d to $64$d vs.\ $4$d ($407/418$ excluded \texttt{VERIFIED\_PG} are dormant \texttt{ev2} inquiries); (3) \textbf{Third-Party Isolation:} all $19.51\%$ null \texttt{Turnover}/\texttt{Hold} rows stem from 16 third-party products and feed bet-count/product-breadth features only; and (4) \textbf{Orthogonal Features \& Screening:} $24$ features across 5 groups (\texttt{LiveMonth}) and $35$ across 6 groups (\texttt{Cohort 3}; Table~\ref{tab:cohorts}C) separate \texttt{TENURE\_LONGEVITY} from \texttt{WAGERING\_VOLUME}, pass univariate leakage screening ($\max \text{AUROC} = 0.614$ LM, $0.832$ C3A, $0.824$ C3B; cap $0.85$), and confirm invariance to explicit \texttt{MissingIndicator} flags (Online Supplement Table~S1).
+
+Primary benchmarks use deterministic 5-fold outer stratified splits (seed~42, disjoint \texttt{UserID}s) with all LNL, PU, and calibration steps nested inside outer training folds $\mathcal{D}_{\text{train}}^{(k)}$, reinforced by 5-seed $\times$ 5-fold CV ($\{42,101,202,303,404\}$) with Nadeau--Bengio / Global Holm control ($M=95$) and a chronological \texttt{Cohort 3A} OOT holdout ($t_{\text{cut}} \le \text{2009-05-15}$, $n=1{,}895$ train vs.\ $t_{\text{cut}} \ge \text{2009-05-17}$, $n=1{,}834$ test).
+
+% ==============================================================================
+\section{Methodology}
+\label{sec:method}
+% ==============================================================================
+
+\subsection{Problem Formulation, Backbones, and Core Paradigms}
+\label{sec:arms}
+
+Given $\mathcal{D} = \{(x_i, \tilde{y}_i)\}_{i=1}^N$ with observed prevalence $\hat{\pi}_1 = \frac{1}{N}\sum_i \tilde{y}_i$ ($\hat{\pi}_0 = 1-\hat{\pi}_1$) and unobserved harm $y_i^* \in \{0,1\}$, RG proxy corruption is asymmetric and feature-dependent:
+\begin{equation}
+  \eta_{\text{FP}}(x) = P(\tilde{y}=1 \mid y^*=0, X=x), \qquad \eta_{\text{FN}}(x) = P(\tilde{y}=0 \mid y^*=1, X=x).
+  \label{eq:fdn}
+\end{equation}
+We train natural-prior probabilistic models (\texttt{auto\_class\_weights=None}, \texttt{is\_unbalance=False}) under fixed \textbf{LightGBM} (\texttt{n\_estimators=300}, \texttt{lr=0.03}, \texttt{num\_leaves=31}, \texttt{min\_child\_samples=20}, \texttt{subsample=0.8}, \texttt{colsample\_bytree=0.8}, \texttt{reg\_lambda=1.0}) and \textbf{CatBoost} (\texttt{iterations=400}, \texttt{lr=0.04}, \texttt{depth=6}, \texttt{l2\_leaf\_reg=3.0}). Alongside an unsupervised spend ranker (\texttt{unsup\_spend}) and standalone linear probe (\texttt{probe\_only}), we compare core paradigms \texttt{Arms 1a--6} (with specialist hybrids \texttt{Arms 7--8} in Online Supplement Section~S1):
+
+\paragraph{Raw Proxy, Calibration Control, and Tenure Heuristics (Arms 1a--2b).}
+\textbf{\texttt{Arm 1a}} trains on raw $\tilde{y}$ \citep{finkenwirth2021}. \textbf{\texttt{Arm 1b} (Raw Calibrated)} adds nested 5-fold inner-OOF Platt/Isotonic calibration (lower inner-OOF Brier; Platt selected in $25/30$ folds), preserving fold-local ranking ($\max|\Delta\text{PR-AUC}|=0.0$). \textbf{\texttt{Arm 2a} ($>7$d)} and \textbf{\texttt{Arm 2b} ($>30$d)} drop training positives with span $\le 7$ or $\le 30$d \citep{catania2021,braverman2012} (collapsing to \texttt{Arm 1a} on \texttt{LiveMonth DOA}).
+
+\paragraph{Positive-Unlabeled Learning (Arms 3a--3b).}
+\textbf{\texttt{Arm 3a} (Elkan--Noto PU)} implements \citet[Section~3]{elkan2008} inside $\mathcal{D}_{\text{train}}^{(k)}$, estimating inner-OOF $g(x_i)=\hat{P}_{\text{oof}}(\tilde{y}=1\mid x_i)$ and $c=\mathbb{E}[g(x)\mid\tilde{y}=1]$, assigning unlabeled weights $w_+(x_i)=\operatorname{clip}(\frac{1-c}{c}\frac{g(x_i)}{1-g(x_i)},0,1)$ ($w_-=1-w_+$), and refitting on $(P,1,1)\cup(U,1,w_+)\cup(U,0,w_-)$. \textbf{\texttt{Arm 3b} (SNAR Sub-Cluster PU, PULSNAR-inspired)} adapts \citet{kumar2024} under backbone parity by clustering standardized training positives via \texttt{KMeans} (silhouette over $K\in\{2,\dots,5\}$; $K=2$), computing per-cluster SCAR weights $c_k=\operatorname{clip}(\mathbb{E}[g_k(x)\mid x\in P_k],\max(\pi_k,0.05),0.99)$, $r_k(x_i)=\operatorname{clip}(\frac{1-c_k}{c_k}\frac{g_k(x_i)}{1-g_k(x_i)},0,1)$, $\alpha_k=|U|^{-1}\sum_{i\in U}r_k(x_i)$, and capped aggregate weight $w_+(x_i)=\operatorname{clip}(\min(1,0.50/\sum_k\alpha_k)\sum_k r_k(x_i),0,1)$ (mean $\alpha=0.306$).
+
+\paragraph{Confident Learning and Weak-Signal Prior Over-Estimation (Arms 4a--5c).}
+From inner-OOF $\hat{p}_{\text{oof}}(\tilde{y}=l \mid x_i)$, Confident Learning \citep{northcutt2021} forms thresholds $t_l$, exclusive tie-breaking assignments $l^*(x_i)$, confident joint $C_{j,l}$, and row-calibrated joint $\hat{Q}_{j,l}$:
+\begin{equation}
+  \begin{aligned}
+    t_l &= \frac{1}{|\{i:\tilde{y}_i=l\}|} \sum_{i:\tilde{y}_i=l} \hat{p}_{\text{oof}}(\tilde{y}=l \mid x_i), \qquad
+    l^*(x_i) = \arg\max_{\substack{l \in \{0,1\}:\\ \hat{p}_{\text{oof}}(\tilde{y}=l \mid x_i) \ge t_l}} \hat{p}_{\text{oof}}(\tilde{y}=l \mid x_i), \\
+    C_{j,l} &= |\{i : \tilde{y}_i = j,\; l^*(x_i) = l\}|, \quad
+    \widetilde{C}_{j, l} = \frac{C_{j, l}}{\sum_{l'=0}^{1} C_{j, l'}}\,|\{i : \tilde{y}_i = j\}|, \quad
+    \hat{Q}_{j,l} = \frac{\widetilde{C}_{j, l}}{\sum_{j',l'} \widetilde{C}_{j', l'}},
+  \end{aligned}
+  \label{eq:cl_joint}
+\end{equation}
+with clean prior $\hat{\pi}_l^* = \sum_j \hat{Q}_{j,l}$. Under weak-signal imbalance, Eq.~\eqref{eq:cl_joint} systematically inflates $\hat{\pi}_1^*$:
+
+\begin{proposition}[Weak-Signal Prior Over-Estimation Limit]
+\label{prop:prior_inflation}
+In binary Confident Learning via Eq.~\eqref{eq:cl_joint}, suppose $\hat{p}_{\mathrm{oof}}(1 \mid X) = \mu_{\tilde{y}} + \sigma Z$ follows a continuous atom-free distribution ($P(\hat{p}_{\mathrm{oof}}(1 \mid X) = t_1) = 0$) around class means $\mu_0 \le \mu_1$, where $\sigma > 0$ and $Z$ is symmetric around $0$. As $(\mu_1 - \mu_0)/\sigma \to 0^+$, $\hat{\pi}_1^* \to \tfrac{1}{2}$ and $\hat{\pi}_1^* / \hat{\pi}_1 \to \frac{1}{2\hat{\pi}_1}$. (At the degenerate point mass $\hat{p}_{\mathrm{oof}}(1 \mid x) \equiv \hat{\pi}_1 < \tfrac{1}{2}$ where $\sigma=0$, $t_0 = 1-\hat{\pi}_1 > t_1 = \hat{\pi}_1$, so exclusive tie-breaking assigns all points to class $0$ and $\hat{\pi}_1^* = 0$.)
+\end{proposition}
+
+\begin{proof}
+By complementarity $\hat{p}_{\mathrm{oof}}(0 \mid x) = 1 - \hat{p}_{\mathrm{oof}}(1 \mid x)$, $t_1 = \mu_1$ and $t_0 = 1 - \mu_0 \ge 1 - t_1$; atom-free continuity ensures $P(\hat{p}_{\mathrm{oof}}(1 \mid X) \ge t_1 \text{ and } \hat{p}_{\mathrm{oof}}(0 \mid X) \ge t_0) = 0$. For $\tilde{y}=1$, $C_{1,1}/N_1 = P(Z \ge 0) = \tfrac{1}{2}$ and $C_{1,0}/N_1 = P(Z \le -(\mu_1-\mu_0)/\sigma) \to \tfrac{1}{2}$; symmetrically for $\tilde{y}=0$, $C_{0,1}/N_0 \to \tfrac{1}{2}$ and $C_{0,0}/N_0 = \tfrac{1}{2}$. Substituting into Eq.~\eqref{eq:cl_joint} gives $\hat{Q}_{j,1} \to \tfrac{1}{2}\hat{\pi}_j$ for $j \in \{0,1\}$, hence $\hat{\pi}_1^* = \hat{Q}_{0,1}+\hat{Q}_{1,1} \to \tfrac{1}{2}$ and $\hat{\pi}_1^*/\hat{\pi}_1 \to \frac{1}{2\hat{\pi}_1}$.
+\end{proof}
+
+Shared $\sigma$ is assumed above for exposition; the identical $\hat{\pi}_1^* \to \tfrac{1}{2}$ limit extends directly to class-specific dispersions $(\sigma_0, \sigma_1)$ whenever each class score distribution is symmetric around its own mean $\mu_j$ with $(\mu_1 - \mu_0)/\max(\sigma_0, \sigma_1) \to 0^+$. At \texttt{LiveMonth}'s $\hat{\pi}_1 = 0.0312$, Proposition~\ref{prop:prior_inflation} gives $16.0\times$; mild right-skewness yields the $13.73\times$ empirical ratio in \texttt{Arm 5b}---of the predicted order of magnitude.
+
+\textbf{\texttt{Arm 4a} (Std.\ CL Prune)} deletes uncalibrated CL errors without floors; \textbf{\texttt{Arm 4b} (Std.\ CL Reweight)} applies $w_i \propto \frac{s_i}{\mathbb{E}[s \mid \tilde{y}=j]}\cdot\frac{\hat{\pi}_j^*}{\hat{\pi}_j}$ ($s_i=\hat{p}_{\text{oof}}(\tilde{y}_i \mid x_i)$, mean $1$). \textbf{\texttt{Arm 5a/5b}} add inner-OOF Platt/Isotonic calibration \citep{chibane2025} with floor $\rho_{\min}=0.25$. \textbf{\texttt{Arm 5c} (Prior-Bounded CL)} clamps the clean prior in \texttt{Arm 5b}:
+\begin{equation}
+  \hat{\pi}_{1,\text{safe}}^* = \operatorname{clip}\!\left(\hat{\pi}_1^*,\; \rho_{\min}\,\hat{\pi}_1,\; 1.0\,\hat{\pi}_1\right), \qquad
+  \hat{\pi}_{0,\text{safe}}^* = 1 - \hat{\pi}_{1,\text{safe}}^*, \qquad \rho_{\min} = 0.25,
+  \label{eq:arm5c}
+\end{equation}
+restoring global Kish ESS from $15.9\%$ to $99.9\%$ whenever the ceiling binds ($5/5$ \texttt{LiveMonth} folds; $15/15$ \texttt{Cohort 3A} sweep fits).
+
+\paragraph{Anti-Memorization One-Sided Calibrated CL (\texttt{Arm 6}) and Specialist Paradigms (\texttt{Arms 7--8}).}
+To prevent deep-tree memorization of FP clusters and negative-boundary erosion, \textbf{\texttt{Arm 6}} executes three steps inside $\mathcal{D}_{\text{train}}^{(k)}$: (1) cross-fit a 5-fold inner-OOF linear probe $\mathcal{P}_{\text{AM}} = \texttt{MedianImputer} \circ \texttt{StandardScaler} \circ \texttt{LogisticRegression}(L_2, C=0.5)$ with Platt calibration yielding identical cleaning masks for both backbones; (2) prune strictly among observed positives ($\tilde{y}_i=1$) with $\hat{p}_{\text{AM}}(x_i) < t_1$ under floor $\rho_{\min}=0.25$ while keeping $100\%$ of negatives; and (3) refit the full GBDT on $\mathcal{D}_{\text{clean}}^{(k)}$ with nested post-clean Platt calibration (ablations and $C \in \{0.05, 5.0\}$ / \texttt{+MissInd} in Supplement Tables~S1 and~S5). Two specialist paradigms are documented in Online Supplement Section~S1 (Eqs.~S1--S2, Tables~S2--S4): \textbf{\texttt{Arm 7} (CL-PU Hybrid)}, applying deep-GBDT Stage-1 purification before prior-anchored Elkan--Noto refitting ($\le 1.30\,\pi_{\text{clean}}$), and \textbf{\texttt{Arm 8} (Prior-Normalized GCE, $q=0.5$)}, a zero-deletion loss-centric baseline adapting GCE \citep{zhang2018,luo2025} (leaving \texttt{ITBoost} \citealp{su2026} for future work) via iterative IRLS in LightGBM (odds-squaring) and 1-step early-learning reweighting in CatBoost (odds exponent $1+q=1.5$).
+
+\subsection{Three-Contour Validation, Calibration, and RQ3 TreeSHAP Protocol}
+\label{sec:contours}
+
+Our Three-Contour protocol audits: (1) \textbf{Contour 1} feature-dependent training flips on \texttt{Cohort 3 Clean Core} ($N=3{,}123$ native \texttt{1A}; $N=1{,}836$ 5\% 3-seed \texttt{1B}) scored on 100\% clean test folds (Supplement Section~S2); (2) \textbf{Contour 2} future Months~2--24 financial burn on \texttt{LiveMonth DOA/m1\_all} (globally and on non-closers), Clean-Strict / \texttt{C+N} / \texttt{y\_repeat\_rg} on \texttt{Cohort 3A/3B} and chronological OOT, plus a $10\% \to 2\%$ \texttt{Cohort 3A} downsampling sweep ($3\times 5$ fits); and (3) \textbf{Contour 3} behavioral, exposure-normalized (EUR/active day, EUR/open month), and stake/turnover-quartile audits of retained vs.\ pruned accounts ($\ge 2/4$ and $\ge 3/4$ masks; Mann--Whitney $U$, Fisher exact, Cliff's $\delta$, Cochran--Armitage, and Cochran--Mantel--Haenszel tests). Primary calibration is 10-bin equal-mass quantile ECE, $\text{ECE}_q = \sum_{b=1}^{10} \frac{|B_b|}{N} |\bar{y}_b - \bar{p}_b|$, alongside Brier/BSS. Five-seed $\times$ 5-fold contrasts use Nadeau--Bengio paired $t$-tests ($\text{df}=24$) \citep{nadeau2003,bates2024} with Global Holm and BH-FDR control across all $M=95$ hypotheses (Supplement Table~S9).
+
+For \textbf{RQ3}, we audit \texttt{Arms 1a, 2b, 5a, 6} (plus \texttt{Arms 7--8} in Supplement Section~S3) and in-fold \texttt{Oracle\_Clean\_PG} on held-out folds via Path-Dependent TreeSHAP, exact \texttt{float64} Interventional TreeSHAP (200-row train-only background; IPW-weighted on \texttt{LiveMonth}; Fold-0 $200$ vs.\ $1{,}000$ background check $\rho \in [0.988, 0.999]$), and 20-repeat Orthogonal GPI. Because upstream \texttt{shap 0.51.0} (\texttt{tree\_shap.h:771}) casts LightGBM \texttt{float64} split thresholds to \texttt{float32}---causing additivity errors up to $0.21$ log-odds---our exact \texttt{float64} engine cuts maximum additivity error to $\le 7.79\times 10^{-13}$ (Supplement Section~S3). We separate conditional test-set bootstrap CIs ($B=1{,}000$, fixed fold models) from 5-fold training SDs and 10-pair cross-fold rank stability $\rho_{\text{fold}}$. All pipelines run out-of-core on CPU (12--16~GB RAM) via \texttt{DuckDB} v2.0.1, \texttt{Polars} v2.2.0, Python~3.11.5, \texttt{scikit-learn} v1.9.1, \texttt{LightGBM} v4.7.0, \texttt{CatBoost} v1.2.10, \texttt{cleanlab} v2.9.0, and \texttt{shap} v0.51.0 \citep{ghaharian2026}, verified by automated \texttt{pytest} suites.
+
+% ==============================================================================
+\section{Experimental Results}
+\label{sec:results}
+% ==============================================================================
+
+\subsection{RQ1: Proxy Noise Anatomy, Stake-Quartile Truncation Proof, and Acute Retention}
+\label{sec:res_rq1}
+
+Algorithmic label cleaning preserves most genuine acute short-tenure RG accounts that rigid manual cutoffs erase, yet our pre-cutoff stake- and turnover-quartile audit proves that weak-signal cleaning operates as high-intensity stake truncation rather than semantic noise detection.
+
+\paragraph{Blind Selectivity and the Pre-Cutoff Stake-Quartile Proof on \texttt{LiveMonth DOA}.}
+Because all $530$ \texttt{LiveMonth DOA} closers survived past day~30, manual rules (\texttt{Arm 2a/2b}) remove $0.0\%$ of the $66.8\%$ non-gambling exits. Deep-GBDT CL (\texttt{Arm 4a/5a}) prunes $48.8\%$--$67.7\%$ with selectivity $0.941\times$--$1.001\times$, while \texttt{Arm 6} prunes $55.4\%$ of \texttt{R1+R2} noise vs.\ $52.1\%$ of \texttt{R3} closers (Table~\ref{tab:rq1_selectivity}A). Bootstrap inference ($B=1{,}000$) confirms \textbf{\texttt{LiveMonth} selectivity is indistinguishable from unity}: fold-mean $1.063\times$ [$0.916, 1.247$] ($p=0.408$), $\ge 2/4$ $1.024\times$ ($p=0.758$), and $\ge 3/4$ $1.087\times$ ($p=0.362$).
+
+\input{tables/table2_rq1_selectivity.tex}
+
+Stratifying \texttt{LiveMonth R3} ($n=176$) and \texttt{R1+R2} ($n=354$) by exact \texttt{R3} Month-1 stake quartiles (Table~\ref{tab:quartile_audit}A) explains why. Within \texttt{R3}, \texttt{Arm 6} pruning plunges from \textbf{$93.2\%$ in \texttt{Q1}} ($1.50$--$45.72$~EUR) and $72.2\%$ in \texttt{Q2} to $29.0\%$ in \texttt{Q3} and \textbf{$14.2\%$ in \texttt{Q4}} ($540$--$20{,}332$~EUR)---a \textbf{$6.56\times$} gradient (Prune $\rho=-0.744$, $p=3.1\times 10^{-32}$; CA $\ge 2/4$ $p=1.6\times 10^{-17}$), mirrored by \texttt{Arm 5a/4a}. Because \texttt{R1+R2} follows the identical curve (\texttt{Q1} $94.8\%$ to \texttt{Q4} $9.9\%$; all Fisher $p \ge 0.279$), conditioning on Month-1 stake collapses raw selectivity from $1.063\times$ to \textbf{$0.988\times$} (CMH $\ge 2/4$ $\text{OR}=0.816$, $p=0.425$; $\ge 3/4$ $p=0.944$). Weak-signal \texttt{LiveMonth} cleaning is therefore empirically \textbf{high-intensity stake truncation rather than semantic noise detection}.
+
+\input{tables/table3_quartile_ethical_audit.tex}
+
+\paragraph{Exposure-Normalized Harm Contrast and \texttt{Cohort 3A} Turnover-Quartile Equity Audit.}
+Because Month-1 stake strongly predicts prospective loss (Stake--FNL $\rho=+0.579$, $p=4.0\times 10^{-17}$; Table~\ref{tab:quartile_audit}A), \texttt{Arm 6}-retained \texttt{R3} accounts ($n=75$ vs.\ $101$ pruned under $\ge 2/4$) suffer far higher Months~2--24 harm (Table~\ref{tab:contour3}; Figure~\ref{fig:contour23}A1--A2): median net loss $289$ vs.\ $22$~EUR ($\delta=+0.48$, $p=6.1\times 10^{-8}$) and $5.7\times$ higher Top-5\% burn ($28.0\%$ vs.\ $4.95\%$, $p=2.5\times 10^{-5}$; $\ge 3/4$: $4.0\times$, $p=0.001$). Exposure-normalized rates rule out early-closure confounding: open spans are comparable ($329$d vs.\ $311$d, $p=0.080$), yet retained accounts lose $9.3$ vs.\ $1.6$~EUR/active day ($p=1.6\times 10^{-6}$) and $40.5$ vs.\ $3.3$~EUR/open month ($p=4.7\times 10^{-9}$).
+
+Yet the \texttt{Cohort 3A VERIFIED\_PG} turnover-quartile audit ($n=1{,}379$; Table~\ref{tab:quartile_audit}B) exposes the equity hazard: under \texttt{Arm 6}, \textbf{$89.8\%$ of all \texttt{VERIFIED\_PG} pruning falls in lowest-turnover \texttt{Q1}} ($7$--$1{,}598$~EUR: \textbf{$44.1\%$ pruned} vs.\ $0.0\%$ in \texttt{Q4}; Prune $\rho=-0.524$, $p=4.3\times 10^{-98}$), where \textbf{$10.1\%$ ($35/345$) still experience documented Repeat-RG events} (rising to $19.1\%$ in \texttt{Q4}, CA $p<0.001$). Absolute spend is thus not synonymous with clinical distress.
+
+\input{tables/table6_contour3_behavioral_audit.tex}
+
+\paragraph{Identifiability Boundary, Acute Retention, and Control Latent FNs.}
+Table~\ref{tab:rq1_selectivity}B separates two \texttt{Cohort 3A} noise regimes: blind CL prunes low-intensity compliance noise (\texttt{ev8\_minor\_case}: $63.0\% / 61.7\%$ \texttt{Arm 5a}, $45.4\%$ \texttt{Arm 6}) but prunes only $2.7\%$--$3.7\%$ of affluent VIP limit requests (\texttt{ev11\_higher\_limit}, median $62{,}241$~EUR), pulling aggregate selectivity below unity ($0.560\times$, $p=0.004$). Simultaneously, whereas $>30$d cutoffs (\texttt{Arm 2b}) erase $100\%$ ($0.0\%$ retention) of the $231$ acute ($\le 30$d) RG cases, \texttt{Arm 6} retains \textbf{$64.1\%$ ($148/231$)} vs.\ $58.9\%$--$59.7\%$ for \texttt{Arm 5a} (Table~\ref{tab:contour3}; Figure~\ref{fig:contour23}B1), separating heavier acute escalators ($\delta=+0.78$, $p=4.5\times 10^{-23}$). Repeat-RG enrichment is underpowered within the acute subset ($11.5\%$ vs.\ $7.2\%$, $p=0.365$) but significant across all $1{,}985$ RG cases ($16.06\%$ vs.\ $9.17\%$, $p=0.006$). Corroborating latent false negatives, $248/1{,}744$ ($14.2\%$) \texttt{Arm 5a}-flagged controls show sharply elevated turnover ($\delta=+0.82$, $p=2.9\times 10^{-95}$) and net loss ($\delta=+0.63$, $p=1.3\times 10^{-57}$; Figure~\ref{fig:contour23}B2).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{../figures/fig3_contour2_3_real_harm.pdf}
+  \caption{Contour~2 and Contour~3 real-world behavioral and prospective-harm audit. \textbf{(A1)} Within \texttt{LiveMonth R3} ($n=176$), \texttt{Arm 6} retained accounts show $5.7\times$ higher Top-5\% future burn ($28.0\%$ vs.\ $4.95\%$, $p=2.5\times 10^{-5}$) and higher median net loss ($289$ vs.\ $22$~EUR). \textbf{(A2)} Month-1 Cliff's $\delta$ separation inside \texttt{R3}. \textbf{(B1)} \texttt{Cohort 3A} acute ($\le 30$d) retention: \texttt{Arm 6} $64.1\%$ vs.\ $0.0\%$ for \texttt{Arm 2b}. \textbf{(B2)} \texttt{Arm 5a}-flagged \texttt{CONTROL} latent FNs ($n=248$) show elevated turnover ($\delta=+0.82$) and net loss ($\delta=+0.63$).}
+  \label{fig:contour23}
+\end{figure}
+
+\subsection{RQ2: Prior Over-Estimation, Paradigm Trade-Offs, and Hardening Validation}
+\label{sec:res_rq2}
+
+Under rare-event weak signal, unconstrained confident-learning and PU reweighting inflate predicted probabilities by more than an order of magnitude, whereas prior-bounded one-sided cleaning (\texttt{Arm 6}) achieves Holm-significant calibration and prospective financial-loss ranking gains on \texttt{LiveMonth} while eliminating two-sided calibration drift on balanced and out-of-time cohorts.
+
+\paragraph{Weak-Signal Prior Over-Estimation and Real-World Trade-Offs.}
+On \texttt{LiveMonth DOA} (Table~\ref{tab:jgs_benchmark}A; full 13-arm matrix in Supplement Table~S2), calibrating raw $\tilde{y}$ (\texttt{Arm 1b}) worsens clean-\texttt{R3} calibration vs.\ \texttt{Arm 1a} ($\text{ECE}_q: 0.0134 \to 0.0215$ LGB; $0.0188 \to 0.0211$ CB) by anchoring outputs to the $3.12\%$ closer rate (yielding negative R3 BSS vs.\ constant $\hat{p}\equiv 0.01036$). Confirming Proposition~\ref{prop:prior_inflation}, unconstrained \texttt{Arm 5b} inflates $\hat{\pi}_1^*/\hat{\pi}_{\text{obs}}$ to $13.73\times$ (global ESS $15.9\%$, $\text{ECE}_q=0.1589/0.1935$) and \texttt{Arm 3a} PU collapses to $0.3754/0.5304$, whereas prior-bounded \texttt{Arm 5c} cuts $\text{ECE}_q$ tenfold ($0.0142/0.0182$), restores ESS to $99.9\%$, and recovers CB \texttt{Burn5 L5} ($2.64\times \to 4.33\times$).
+
+Across GBDT paradigms (Table~\ref{tab:jgs_benchmark}A--C; Figure~\ref{fig:pareto}A), \textbf{\texttt{Arm 6}} delivers top Months~2--24 financial-loss correlation ($\rho = \mathbf{0.336 / 0.342}$ vs.\ $0.172 / 0.225$ \texttt{Arm 1a}; non-closers \texttt{NC B5 L5} $= 3.93\times / 4.36\times$) with strong clean calibration ($\text{ECE}_q = 0.0096 / 0.0108$). Under 25-fold Nadeau--Bengio Global Holm testing ($M=95$; Table~\ref{tab:jgs_benchmark}C), both \texttt{R3} $\text{ECE}_q$ reductions ($p_{\text{Holm}} \le 0.006$ vs.\ \texttt{1a}; $\le 4.0\times 10^{-11}$ vs.\ \texttt{1b}) and $\rho(\text{FNL})$ gains ($p_{\text{Holm}} \le 0.017$) survive on both backbones. Pruning $\approx 54\%$ of closers also shrinks base rates ($3.12\% \times 0.457 = 1.43\%$ toward $1.04\%$), explaining why low-selectivity \texttt{Arm 4a} reaches $\text{ECE}_q=0.0077$--$0.0080$, while \texttt{Arm 6} adds strong prospective harm sorting. On uncalibrated ranking alone, \texttt{unsup\_spend} ($6.83\times$, $\rho=0.372$) and \texttt{probe\_only} ($5.96\times$, R3 PR $0.0169$) lead GBDTs, yet \texttt{unsup\_spend} lacks probabilities and trails on \texttt{Cohort 3A} ($0.792$ vs.\ $0.827$--$0.841$), while \texttt{probe\_only} suffers $>2\times$ worse \texttt{R3} $\text{ECE}_q$ ($0.0209$, NB $p \le 4.0\times 10^{-12}$); 25-fold \texttt{Burn5 L5} gains do not survive Global Holm ($p_{\text{Holm}} \ge 0.202$).
+
+On balanced \texttt{Cohort 3A/3B} (Table~\ref{tab:jgs_benchmark}B; Supplement Table~S3), two-sided \texttt{Arm 5a} degrades calibration ($\text{ECE}_q: 0.060 \to 0.137$ LGB; $0.049 \to 0.135$ CB) by pruning $\sim 13\%$ of controls, whereas one-sided \texttt{Arm 6} restores calibration ($\text{ECE}_q = 0.056 / 0.056$ C3A; $0.060 / 0.060$ C3B, beating \texttt{1a} on C3B LGB, $\Delta=-0.023$, $p=0.006$). On balanced \texttt{Cohort 3A}, calibration-only \texttt{Arm 1b} matches or slightly edges \texttt{Arm 6} on $\text{ECE}_q$ (pooled $0.047 / 0.042$; 25-fold NB $p \ge 0.206$), while \texttt{Arm 2a/2b} match balanced calibration only by discarding $48\%$--$100\%$ of acute cases.
+
+\input{tables/table5_jgs_core_benchmark.tex}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{../figures/fig1_pareto_and_imbalance.pdf}
+  \caption{Real-world harm-calibration trade-offs and low-prevalence stability. \textbf{(A)} On \texttt{LiveMonth DOA}, \texttt{Arm 6} anchors the calibrated harm frontier ($\rho(\text{FNL}) = 0.336$--$0.342$, \texttt{R3} $\text{ECE}_q \approx 0.010$), while \texttt{Arm 3a/5b} suffer prior over-estimation cured by \texttt{Arm 5c/7}. \textbf{(B1)} Across \texttt{Cohort 3A} $10\% \to 2\%$, \texttt{Arm 4a} retention decays ($61\% \to 45\%$) while \texttt{Arm 6} holds $65\%$--$72\%$ ($0/15$ collapses). \textbf{(B2)} \texttt{Arm 5b} raw $\hat{\pi}_1^*/\hat{\pi}_{\text{obs}}$ rises to $3.54\times$ (\texttt{C3A}) and $13.73\times$ (\texttt{LM}), clamped by \texttt{Arm 5c}.}
+  \label{fig:pareto}
+\end{figure}
+
+\paragraph{Specialist Paradigms (\texttt{Arms 7--8}), Imbalance Sweep, and Contour 1 Stress Test.}
+Online Supplement Section~S1 (Tables~S2--S4) details specialist paradigms: prior-anchored \textbf{\texttt{Arm 7}} cures \texttt{Arm 3a}'s \texttt{LiveMonth} collapse ($\text{ECE}_q: 0.375/0.530 \to 0.0087/0.0115$) and leads \texttt{Repeat\_RG L10} ($2.87\times$ C3A CB; $2.22\times$ C3B LGB) with elevated balanced $\text{ECE}_q$ ($0.129$--$0.137$), while zero-deletion \textbf{\texttt{Arm 8}} logs $0/15$ collapses (CB 1-step GCE leads C3A Clean PR $0.842$ and \texttt{Repeat\_RG PR} $0.209$--$0.210$; LGB iterative GCE drifts on \texttt{LiveMonth}, $\text{ECE}_q=0.0264$). In the real-data $10\% \to 5\% \to 2\%$ \textbf{Contour 2C} sweep (Figure~\ref{fig:pareto}B; Supplement Table~S4), calibrated/hybrid/GCE arms maintain $0/15$ collapses while \texttt{Arm 4a} decays ($61\% \to 45\%$) and \texttt{Arm 5b} prior inflation climbs ($1.31\times \to 3.54\times$), with \texttt{Arm 6} anchoring $5\%$ ($0.255/0.010$ LGB, $0.261/0.007$ CB) and $2\%$ ($0.076/0.008$, $0.078/0.008$) frontiers.
+
+In our controlled \textbf{Contour 1} semi-synthetic stress test across \texttt{FP20/35/50} and combined FP+FN flips on 100\% clean test folds (Online Supplement Section~S2, Tables~S6--S7, Figure~S1), \texttt{Arm 6} more than doubles FP-Recall over \texttt{Arm 5a} at \texttt{FP20/FN0} ($11.6\%/10.7\% \to \mathbf{27.0\%}$; FP-Precision $32.1\%$), retains $92.7\%$ of acute $\le 30$d PG cases (vs.\ $48.1\%$ \texttt{2a}, $0.0\%$ \texttt{2b}), and achieves lowest pure-FP algorithmic $\text{ECE}_q$ ($0.107$--$0.244$), whereas \texttt{Arm 1b} leads balanced $\text{ECE}_q$ under combined FP+FN flips ($0.139$--$0.182$). At realistic $5\%$ prevalence (\textbf{Contour 1B}, 3-seed mean), \texttt{Arm 6} matches \texttt{Oracle} calibration ($\text{ECE}_q=0.021$--$0.024$), lifts FP-Recall to $44.9\%$--$52.3\%$, and boosts acute $\le 30$d retention over \texttt{Arm 5a} by \textbf{$+13.5$--$17.4$~pp} ($55.0\%$--$56.3\%$ vs.\ $38.9\%$--$41.5\%$).
+
+\paragraph{Generalization, Ablations, and Global Multiplicity Control.}
+Table~\ref{tab:jgs_benchmark}B--C and Supplement Tables~S1, S5, and~S9 confirm: (1) on unfiltered \textbf{\texttt{LiveMonth m1\_all}} ($N=23{,}147$), \texttt{Arm 6} still lifts $\rho(\text{FNL})$ ($0.308/0.318$ vs.\ $0.221/0.276$ \texttt{1a}), cuts \texttt{R3} $\text{ECE}_q$ ($0.0075/0.0078$ vs.\ $0.0099/0.0139$ \texttt{1a}, $0.0164/0.0156$ \texttt{1b}), and lifts LGB \texttt{NC Burn5 L5} ($4.72\times$ vs.\ $3.89\times$), whereas CB \texttt{Arm 6} trails raw \texttt{Arm 1a} on top-5\% non-closer lift ($5.00\times$ vs.\ $5.29\times$); (2) on chronological \textbf{\texttt{Cohort 3A} OOT}, \texttt{Arm 6} cuts Clean-Strict $\text{ECE}_q$ vs.\ \texttt{1a/5a} ($0.070/0.063$ vs.\ $0.095/0.075$ and $0.140/0.129$; matching \texttt{1b} $0.064/0.068$); and (3) ablations confirm both linear probing and post-clean Platt are required and invariant across $C \in \{0.05, 0.5, 5.0\}$ and \texttt{+MissInd}---while on heavily corrupted balanced \texttt{C1A-35/0}, standalone \texttt{Probe Only} beats \texttt{Arm 6} on \texttt{PR-AUC} ($0.536$ vs.\ $0.462/0.465$) as refit GBDTs re-memorize unflagged FPs. Across all $M=95$ primary tests (Supplement Table~S9), $31/95$ survive Global Holm ($39/95$ BH-FDR); removing $12/12$ adverse \texttt{xai\_oracle} divergences leaves $19/83$ predictive/harm/OOT Global Holm survivors, including OOT LGB \texttt{Arm 6} vs.\ \texttt{1a} \texttt{C+N} $\text{ECE}_q$ ($\Delta=-0.020$, $p_{\text{Holm}}<0.001$; Clean-Strict $q_{\text{BH}}=0.010$).
+
+\subsection{RQ3: Orthogonal TreeSHAP Attribution Shift, Stability, and Clean-Oracle Divergence}
+\label{sec:res_rq3}
+
+Exact \texttt{float64} TreeSHAP auditing demonstrates that one-sided anti-memorization cleaning shifts risk attributions away from account longevity toward wagering volume and betting intensity while achieving peak \texttt{LiveMonth} cross-fold stability, though it systematically diverges from an unpruned self-reported clean-label oracle.
+
+\paragraph{Estimator Invariance, Orthogonal Longevity Shift, and Peak Cross-Fold Stability.}
+Across cohorts, backbones, and core arms (Table~\ref{tab:jgs_xai}; full 7-model audit incl.\ \texttt{Arms 7--8} in Supplement Section~S3, Table~S8), Path-Dependent and exact \texttt{float64} Interventional TreeSHAP show high invariance (\textbf{Spearman $\rho \in [0.925, 0.997]$}; \texttt{Arm 6}: $0.984 / 0.981$ LM, $0.997 / 0.989$ C3A). Clean-Strict GPI corroborates TreeSHAP on \texttt{Cohort 3A/3B}, whereas weak-signal \texttt{LiveMonth Burn5-GPI} shows high variance (LGB cosine $0.809$, CB $0.435$).
+
+Separating \texttt{TENURE\_LONGEVITY} (\texttt{LON}) from \texttt{WAGERING\_VOLUME} (\texttt{VOL}) clarifies two effects (Table~\ref{tab:jgs_xai}; Figure~\ref{fig:xai_groups}): (1) \textbf{\texttt{Arm 6} lowers \texttt{LON}} across cohorts and backbones (\texttt{LiveMonth}: $-0.9$~pp LGB [SD $1.4$], $-1.3$~pp CB [SD $0.6$]; \texttt{Cohort 3A}: $9.6\% \to 7.2\%$ LGB, $9.4\% \to 7.5\%$ CB [SD $0.3$--$0.8$~pp]; \texttt{Cohort 3B}: $-1.4 / -1.2$~pp) while reallocating mass to \texttt{VOL} (\texttt{LM} $+9.5/+5.0$~pp; \texttt{C3A} $+2.9/+1.1$~pp) and \texttt{INTENSITY\_STAKE} (\texttt{C3A} $+5.2/+2.7$~pp), whereas $>30$d \texttt{Arm 2b} leaves \texttt{LON} flat, inflates \texttt{VOL} ($+2.9$~pp Path / $+8$~pp GPI LGB), and depresses \texttt{INTENSITY\_STAKE}; and (2) \textbf{\texttt{Arm 6} peaks \texttt{LiveMonth} cross-fold stability} on both backbones ($\rho = \mathbf{0.719 \pm 0.073}$ LGB, $\mathbf{0.717 \pm 0.077}$ CB vs.\ $0.507$ for \texttt{Arm 5a}) and improves CB stability on \texttt{Cohort 3A} ($0.950$ vs.\ $0.941$; \texttt{Arm 8} leads overall at $0.938/0.957$, Supplement Table~S8).
+
+\input{tables/table6_jgs_xai_core.tex}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{../figures/fig4_treeshap_group_shift.pdf}
+  \caption{RQ3 orthogonal semantic group shares across Path TreeSHAP (left), exact \texttt{float64} Interventional TreeSHAP (middle; IPW on \texttt{LiveMonth}), and 20-repeat GPI (right). Bars show LightGBM (conditional 95\% bootstrap CIs); markers overlay CatBoost. \texttt{Arm 6} reduces \texttt{TENURE\_LONGEVITY} while raising volume and intensity across both TreeSHAP estimators; weak-signal \texttt{LiveMonth Burn5-GPI} exhibits high variance (CB \texttt{Arm 6} \texttt{LON} $= 69\%$).}
+  \label{fig:xai_groups}
+\end{figure}
+
+\paragraph{Unmet Clean-Oracle Alignment and Local Explanations.}
+Our Clean-Oracle alignment criterion ($\Delta\text{Cos}>0$) was \textbf{not met} (Table~\ref{tab:jgs_xai}; Supplement Figure~S2): \texttt{Arm 6} diverges from \texttt{Oracle\_Clean\_PG} on \texttt{LiveMonth} ($\Delta=-0.193$ LGB, $-0.068$ CB; $p<0.001$) and mildly on \texttt{Cohort 3A} ($-0.036/-0.021$). Because \texttt{Oracle\_Clean\_PG} includes all $176$ \texttt{R3} closers---over half low-stake accounts with $22$~EUR median future loss---it mirrors \texttt{Arm 1a}'s loss-ratio reliance, whereas \texttt{Arm 6} shifts mass to \texttt{m1\_total\_stake\_log1p} ($+10.31/+4.83$~pp) and \texttt{m1\_sd\_daily\_stake\_log1p} ($+7.56$~pp LGB), and on \texttt{Cohort 3A} to \texttt{bets\_per\_active\_day} ($+4.00/+1.33$~pp). Locally on held-out \texttt{LiveMonth R3} Top-5\% burn ($n=26$; Figure~\ref{fig:xai_local}A), \texttt{Arm 6} trims \texttt{LON} ($9.4\% \to 8.2\%$) and \texttt{LOSS\_CHASING\_BURN} ($28.2\% \to 15.1\%$) while lifting \texttt{VOL} ($8.8\% \to 19.6\%$) and \texttt{VOLATILITY\_TRAJECTORY} ($31.6\% \to 35.8\%$). On \texttt{Cohort 3A} acute $\le 30$d \texttt{VERIFIED\_PG} ($n=154$; Figure~\ref{fig:xai_local}B), \texttt{Arm 6} lifts \texttt{VOL} ($21.5\% \to 25.0\%$) and \texttt{INTENSITY\_STAKE} ($17.5\% \to 22.2\%$), while \texttt{active\_density} ($+0.201$) and \texttt{active\_span\_days} ($+0.109$) remain top-5 signed drivers alongside \texttt{bets\_per\_active\_day} ($+0.200$) because compressed high-density play characterizes acute escalation.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{../figures/fig6_local_acute_explanations.pdf}
+  \caption{Local TreeSHAP audit under the split taxonomy on \texttt{LiveMonth R3} Top-5\% burn ($n=26$, left) and \texttt{Cohort 3A} acute $\le 30$d \texttt{VERIFIED\_PG} ($n=154$, right). \textbf{(A1, B1)} Local group shares. \textbf{(A2, B2)} \texttt{Arm 6} top-5 signed drivers corroborated by exact \texttt{float64} interventional TreeSHAP (diamonds).}
+  \label{fig:xai_local}
+\end{figure}
+
+\subsection{Sensitivity Analysis: Survivorship-Controlled Cohort 3B and Backbone Convergence}
+\label{sec:res_sens}
+
+Restricting \texttt{Cohort 3} to accounts active within 365 days before $t_{\text{cut}}$ (\texttt{Cohort 3B}, $N=2{,}516$) confirms that our predictive, calibration, and TreeSHAP conclusions are not artifacts of control dormancy, and both GBDT backbones converge onto nearly identical risk profiles under \texttt{Arm 6}.
+
+On \texttt{Cohort 3B} (Table~\ref{tab:jgs_benchmark}B; Supplement Table~S3), Clean-Strict \texttt{PR-AUC} remains $0.846$--$0.857$ while \texttt{Arm 6} achieves lowest Brier ($0.143/0.142$) and significantly lowers LightGBM $\text{ECE}_q$ vs.\ \texttt{Arm 1a} ($0.060$ vs.\ $0.082$, $p=0.006$). Removing dormant controls shifts baseline shares slightly, yet \texttt{Arm 6}'s reallocation replicates cleanly (\texttt{LON} $-1.4/-1.2$~pp, \texttt{VOL} $+1.4/+1.8$~pp, \texttt{INTENSITY\_STAKE} $+5.4/+1.4$~pp, all $p<0.001$; stability improves $0.895 \to 0.914$ LGB and $0.922 \to 0.924$ CB; Path--Intv $\rho=0.997/0.978$). While CatBoost buffers raw proxy noise better than LightGBM (\texttt{LiveMonth Burn5} $4.31\times$ vs.\ $3.08\times$; \texttt{C3A} $\text{ECE}_q$ $0.049$ vs.\ $0.060$), \texttt{Arm 6}'s shared linear-probe mask aligns both backbones onto nearly identical calibration, harm correlation, and explanation stability.
+
+% ==============================================================================
+\section{Discussion, Operational Checklist, and Limitations}
+\label{sec:discussion}
+% ==============================================================================
+
+\subsection{Stake-Quartile Equity, Tiered Governance, and Pre-Deployment Checklist}
+\label{sec:guidance}
+
+Our Stake/Turnover-Quartile Ethical Audit (Table~\ref{tab:quartile_audit}) decisively resolves whether \texttt{Arm 6}'s pruning of low-intensity problem gamblers reflects superior harm targeting or expenditure truncation: on \texttt{LiveMonth}, \texttt{Arm 6} prunes $93.2\%$ of \texttt{Q1} vs.\ $14.2\%$ of \texttt{Q4} \texttt{R3} closers ($6.56\times$, $p=3.1\times 10^{-32}$) and holding Month-1 stake constant collapses selectivity from $1.063\times$ to $0.988\times$ (CMH $p=0.425$). On \texttt{Cohort 3A}, $89.8\%$ of \texttt{VERIFIED\_PG} pruning falls in \texttt{Q1} ($44.1\%$ pruned vs.\ $0.0\%$ \texttt{Q4}), where $10.1\%$ ($35/345$) still experience Repeat-RG events. Although clinical adjudication requires prospective PGSI/DSM-5 assessments paired with individual income and affordability ratios, absolute Euro spend is demonstrably not a proxy for clinical severity among lower-income players.
+
+Under asymmetric outreach costs \citep{murch2025igs}---where missing a financially constrained distressed gambler carries severe human harm while a \emph{low-friction} nudge (feedback, voluntary limit prompt) carries modest cost compared with \emph{high-friction} escalations (mandatory affordability audits, involuntary caps)---automated label cleaning is ethically defensible only within a \textbf{tiered governance architecture} pairing cleaned high-friction models with unpruned universal low-friction safeguards and affordability monitoring. Because our evidence stems from historical daily-aggregate data of one operator without clinical ground truth, it constitutes \textbf{provisional empirical evidence} requiring four local verification gates on modern bet-level telemetry: (1) \textbf{retire rigid $>30$d tenure rules (\texttt{Arm 2b})}, which miss $66.8\%$ of post-30-day exits while erasing $100\%$ of acute escalators; (2) \textbf{verify \texttt{Arm 6} locally} on chronological OOT $\text{ECE}_q$, nonlinear gain over \texttt{probe\_only}/\texttt{unsup\_spend}, local stake-quartile equity with affordability safeguards, and cross-fold TreeSHAP stability; (3) \textbf{mandate prior guardrails (\texttt{Arm 5c/7})} on PU and CL reweighting below $5\%$ prevalence given Proposition~\ref{prop:prior_inflation}; and (4) \textbf{use zero-deletion CatBoost 1-step GCE (\texttt{Arm 8})} where compliance forbids dropping logged RG events.
+
+\subsection{Methodological Implications and Limitations}
+\label{sec:theory}
+
+Four lessons generalize across imbalanced tabular domains with noisy administrative proxies: (1) linear probing removes low-intensity administrative noise (\texttt{ev8\_minor\_case}), whereas tail-mimicking VIP requests (\texttt{ev11\_higher\_limit}) mark an identifiability limit requiring affordability covariates; (2) two boundary conditions govern \texttt{Arm 6}---under weak signal with low ($10\%$--$20\%$) FP rates thresholding at $t_1$ would over-shrink predicted risk, and under heavy balanced FP noise (\texttt{C1A-35/0}) refit GBDTs re-memorize unflagged FPs, leaving \texttt{Probe Only} ahead on \texttt{PR-AUC} ($0.536$ vs.\ $0.462$--$0.465$); (3) similarity to a noisy self-reported oracle is an ambiguous XAI criterion whenever proxies mix precautionary low-loss exits with intensive play; and (4) our upstream \texttt{shap 0.51.0} \texttt{float32} threshold-casting finding ($0.21$ log-odds drift; Supplement Section~S3) motivates mandatory automated Shapley additivity gates ($\max|\sum_j \phi_j + \phi_0 - f(x)| < 10^{-3}$). A minimal reproducible test case isolating this \texttt{float32} split-threshold defect (\texttt{tests/test\_phase4\_xai.py}) is included in our public archive, and an upstream issue report is being filed with the \texttt{shap} maintainers.
+
+\label{sec:limitations}
+Four limitations bound these conclusions: (1) \textbf{No Clinical Ground Truth or Affordability Data} (no PGSI/DSM-5 interviews, cross-operator play, or income); (2) \textbf{Historical Daily-Aggregate Telemetry (2005--2010)} omitting bet-level intervals, night sessions, mobile in-play impulsivity, and payment velocity; (3) \textbf{Single-Operator Public Scope} (newer Entain \citealp{nelson2024} and DraftKings \citealp{nelson2022} logs require restricted DUAs); and (4) \textbf{Retrospective Case-Control Sampling}, partially mitigated by exact deposit-date pseudo-censoring, \texttt{Cohort 3B}, and \texttt{+MissInd} checks (Supplement Table~S1).
+
+% ==============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% ==============================================================================
+
+Administrative proxies remain essential yet heavily contaminated training signals for responsible gambling risk detection. Across a leakage-free Dual-bwin benchmark, 14 modeling arms, and a Three-Contour protocol backed by 25-fold Global Holm inference, unfiltered \texttt{m1\_all}, and chronological OOT validation, we proved why unconstrained confident-joint and PU reweighting inflate rare-event priors toward $1/(2\hat{\pi}_1)$ and why rigid $>30$d tenure rules fail ($0.0\%$ acute retention; $66.8\%$ post-30-day noise untouched). Anti-Memorization One-Sided Calibrated Confident Learning (\texttt{Arm 6}) achieves Holm-significant clean-proxy calibration and prospective financial-loss correlation gains on \texttt{LiveMonth}, cures two-sided CL calibration drift on \texttt{Cohort 3A/3B} and OOT splits while retaining $64.1\%$ of acute ($\le 30$d) RG cases, and yields peak \texttt{LiveMonth} exact \texttt{float64} TreeSHAP stability across both LightGBM and CatBoost. Crucially, however, our pre-cutoff stake- and turnover-quartile audit proves that weak-signal \texttt{LiveMonth} cleaning operates as \textbf{high-intensity stake truncation rather than semantic noise detection} (\texttt{Q1} $93.2\%$ vs.\ \texttt{Q4} $14.2\%$ pruned, $6.56\times$; stake-standardized selectivity $0.988\times$, $p=0.425$), concentrating $89.8\%$ of \texttt{Cohort 3A VERIFIED\_PG} pruning in lowest-turnover \texttt{Q1} where $10.1\%$ still experience Repeat-RG events. Operators should therefore restrict cleaned models to tiered high-friction escalations paired with unpruned universal low-friction safeguards, and replicating this benchmark on modern session-resolved telemetry with clinical PGSI/DSM-5 and affordability ground truth represents the essential next step.
+
+% ==============================================================================
+\section*{Declarations}
+% ==============================================================================
+
+\paragraph{Author Contributions (CRediT).}
+\textbf{Kirill Donetskov:} Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Writing -- original draft, Visualization.
+\textbf{Magomed Mukhamedov:} Validation, Formal analysis, Investigation, Writing -- review \& editing.
+\textbf{Remudin Reshid Mekuria:} Conceptualization, Methodology, Supervision, Writing -- review \& editing.
+
+\paragraph{Funding.}
+This research received no specific grant from any funding agency.
+
+\paragraph{Competing Interests.}
+The authors declare no competing financial or non-financial interests.
+
+\paragraph{Ethics Statement.}
+This study conducts secondary analysis exclusively on de-identified public archives from \emph{The Transparency Project}; no personally identifiable information was accessed, no raw user identifiers appear in any file, and no live interventions occurred. Pruning self-reported problem gamblers is ethically defensible solely as a calibration and prioritization mechanism for high-friction escalations paired with unpruned universal low-friction safeguards and affordability monitoring, never to suppress outreach to financially constrained self-excluders.
+
+\paragraph{Data and Code Availability.}
+Raw bwin logs are available from \emph{The Transparency Project} (\url{https://www.thetransparencyproject.org/}); raw/staged player files are excluded from version control. All code (\texttt{src/}, \texttt{tests/}), frozen logs (\texttt{experiments/*.json}), generators (\texttt{src/reproduce\_artifacts.py}), decision log (\texttt{specs/decision\_log.md}), Online Supplementary Information (\texttt{manuscript/supplement\_jgs.pdf}), and walkthrough notebook are archived on Zenodo at \url{https://doi.org/10.5281/zenodo.XXXXXXX} [Zenodo DOI minted upon v1.0.0 release].
+
+\paragraph{Declaration of Generative AI and Use of AI-Assisted Tools.}
+During preparation of this work, the authors used Google Gemini (via Google AI Studio and Antigravity IDE) for software engineering, \texttt{pytest} verification, LaTeX table generation, and language editing; the authors reviewed all outputs and take full responsibility for the article.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

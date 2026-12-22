@@ -1,0 +1,30 @@
+December 22, 2026
+
+Editor-in-Chief
+Journal of Gambling Studies
+Springer Nature
+
+Dear Editor-in-Chief,
+
+We respectfully submit our original research manuscript, "Proxy Label Cleaning in Responsible Gambling Truncates Low-Stake Problem Gamblers: A Calibrated Confident Learning and TreeSHAP Audit," for consideration for publication in the Journal of Gambling Studies.
+
+Our study directly responds to the call in Journal of Gambling Studies by Ghaharian et al. (2026) for open, leakage-free, reproducible benchmarks to advance AI-enabled player risk detection—building alongside foundational longitudinal tracking and risk-modeling work published in the journal (e.g., LaBrie et al., 2007; Ukhov et al., 2021; Hopfgartner et al., 2023; Nelson et al., 2024; Sándor & Bakó, 2024; Edson et al., 2025). Operational responsible gambling (RG) classifiers rarely observe clinical PGSI or DSM-5 diagnoses at scale and instead train gradient-boosted decision trees (GBDTs) on noisy administrative proxies such as voluntary self-exclusion (VSE), account closure, or RG staff contacts. While algorithmic label cleaning and Positive-Unlabeled (PU) learning are increasingly proposed to remediate proxy label noise, their calibration behavior, ethical fairness across wagering tiers, and explanation stability under realistic low-prevalence gambling telemetry have never been systematically audited.
+
+Across two temporally censored open archives from The Transparency Project—naturally imbalanced bwin LiveMonth (N = 16,989 primary / 23,147 unfiltered; 66.8% documented non-gambling exits) and ten-year multi-product bwin Cohort 3A/3B (N = 3,729 / 2,516; 74.9% raw post-event activity leakage removed)—we evaluate 14 modeling arms across six paradigms on LightGBM and CatBoost under a leakage-free Three-Contour validation protocol reinforced by 25-fold Nadeau-Bengio paired testing, Global Holm-Bonferroni multiplicity control (M = 95), and strict chronological out-of-time splits. Our central empirical and ethical contributions are:
+
+1. Direct Stake- and Turnover-Quartile Ethical Audit: We prove empirically that under weak behavioral signals on LiveMonth, automated proxy cleaning (Anti-Memorization One-Sided Calibrated Confident Learning, Arm 6) operates as high-intensity stake truncation rather than semantic noise detection—pruning 93.2% of lowest-stake Q1 (<= EUR 45.72) versus 14.2% of Q4 self-reported problem gamblers (6.56x, Prune rho = -0.744, p = 3.1e-32) and collapsing stake-standardized selectivity from 1.063x to 0.988x (CMH p = 0.425). On Cohort 3A VERIFIED_PG, 89.8% of Arm 6 pruning falls in lowest-turnover Q1 (44.1% pruned vs. 0.0% in Q4), where 10.1% (35/345) still experience documented Repeat-RG events. Simultaneously, 248/1,744 (14.2%) flagged Cohort 3A controls exhibit markedly elevated turnover (delta = +0.82, p = 2.9e-95) and net loss (delta = +0.63), corroborating latent false negatives. These results establish why automated label cleaning must be restricted to tiered, affordability-aware high-friction escalations paired with unpruned universal low-friction safeguards.
+2. Retiring Rigid Tenure Heuristics & Solving Weak-Signal Prior Inflation: We prove analytically and empirically why unconstrained confident-joint and PU reweighting inflate rare-event priors toward 1 / (2 * pi_1) (up to 13.73x on LiveMonth) and resolve this with prior guardrails (Arm 5c) and Arm 6, which delivers Global Holm-significant reductions in LiveMonth clean calibration error and gains in prospective Months 2-24 financial-loss correlation (p_Holm <= 0.017) while retaining 64.1% of genuine acute (<= 30d) RG cases erased by rigid >30d heuristics (0.0%).
+3. Exact float64 Interventional TreeSHAP Stability Audit: We isolate an upstream shap 0.51.0 float32 split-threshold casting defect (reducing additivity error from 0.21 log-odds to < 1e-12; minimal test case included and upstream report being filed) and show that Arm 6 shifts attributions away from account longevity toward wagering volume and intensity while achieving peak LiveMonth cross-fold stability (rho = 0.719 / 0.717).
+
+To keep the main manuscript concise and aligned with Journal of Gambling Studies formatting (~6,000 prose words, 6 tables, 4 figures), secondary specialist paradigms (Arms 7-8), full 14-arm and hyperparameter tables, the full Contour 1 semi-synthetic stress test, extended TreeSHAP tables, the shap float32 technical note, and the complete 95-test Holm-Bonferroni ledger are housed cleanly in our companion Online Supplementary Information (supplement_jgs.pdf).
+
+We confirm that this manuscript is original, has not been published previously, and is not under consideration elsewhere. All authors have approved the manuscript, declare no competing financial or non-financial interests and no external funding, and request publication via the journal's standard subscription (non-open-access / no-APC) publishing route. In full support of open science, our complete deterministic codebase, automated pytest anti-leakage suites, frozen experimental logs, architectural decision log, and results walkthrough notebook are prepared for permanent open archival on Zenodo (DOI minted at v1.0.0 release).
+
+Thank you for your time and consideration.
+
+Sincerely,
+
+Kirill Donetskov (Corresponding Author)
+ORCID: 0009-0001-8121-7054 | kirill.donetskov@alatoo.edu.kg
+On behalf of co-authors Magomed Mukhamedov and Remudin Reshid Mekuria
+Faculty of Engineering and Informatics, Ala-Too International University, Bishkek, Kyrgyzstan

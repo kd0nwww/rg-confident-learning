@@ -1,0 +1,62 @@
+# Raw and processed datasets (never commit raw/processed data)
+data/raw/**
+!data/raw/
+!data/raw/.gitkeep
+!data/raw/*/
+!data/raw/*/.gitkeep
+
+data/processed/**
+!data/processed/
+!data/processed/.gitkeep
+
+# Internal phase audit reports (excluded from public repo; keep directory placeholder)
+reports/**
+!reports/
+!reports/.gitkeep
+
+# Large binary/archive/statistical data files
+*.parquet
+*.zip
+*.gz
+*.7z
+*.sav
+*.sas7bdat
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Agent instructions & local working logs / backup submission packages
+GEMINI.md
+conversation.md
+submission_eswa/
+
+specs/phase_briefs/
+specs/research_spec_v2.md
+
+manuscript/*.aux
+manuscript/*.bbl
+manuscript/*.blg
+manuscript/*.log
+manuscript/*.out
+manuscript/*.toc
+manuscript/*.fls
+manuscript/*.fdb_latexmk
+manuscript/*.synctex.gz
+
+submission_eswa/*.aux
+submission_eswa/*.bbl
+submission_eswa/*.blg
+submission_eswa/*.log
+submission_eswa/*.out
+submission_eswa/*.toc
+submission_eswa/*.fls
+submission_eswa/*.fdb_latexmk
+submission_eswa/*.synctex.gz

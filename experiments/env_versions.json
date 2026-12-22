@@ -1,0 +1,23 @@
+{
+  "captured_at_utc": "2026-11-29T20:08:25.261362+00:00",
+  "python_version": "3.11.5",
+  "platform": "Windows-10-10.0.19044-SP0",
+  "packages": {
+    "duckdb": "2.0.1",
+    "polars": "2.2.0",
+    "pyarrow": "26.0.1",
+    "pandas": "3.1.1",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1",
+    "catboost": "1.2.10",
+    "lightgbm": "4.7.0",
+    "cleanlab": "2.9.0",
+    "shap": "0.51.0",
+    "pytest": "9.2.0",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "pyreadstat": "1.3.8",
+    "openpyxl": "3.1.5"
+  }
+}

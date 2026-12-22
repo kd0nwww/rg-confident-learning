@@ -1,0 +1,1129 @@
+{
+  "generated_at_utc": "2026-11-29T21:28:53.526665+00:00",
+  "parquet_dir": "E:\\Coding\\Python\\deep_learning_course\\gambling_project\\rg-confident-learning\\data\\processed\\raw_parquet\\bwin",
+  "block1_pytest": {
+    "command": "pytest -v tests/test_phase0_audit.py",
+    "exit_code": 0,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "duration": "1.96s",
+    "summary_line": "6 passed in 1.96s"
+  },
+  "block2_livemonth": {
+    "roster_columns": [
+      {
+        "name": "UserID",
+        "dtype": "BIGINT",
+        "non_null": 530,
+        "min": "REDACTED_ID",
+        "max": "REDACTED_ID"
+      },
+      {
+        "name": "CountryID",
+        "dtype": "BIGINT",
+        "non_null": 530,
+        "min": 40,
+        "max": 826
+      },
+      {
+        "name": "LanguageID",
+        "dtype": "BIGINT",
+        "non_null": 530,
+        "min": 1,
+        "max": 19
+      },
+      {
+        "name": "Gender",
+        "dtype": "BIGINT",
+        "non_null": 530,
+        "min": 0,
+        "max": 1
+      },
+      {
+        "name": "Age",
+        "dtype": "BIGINT",
+        "non_null": 530,
+        "min": 17,
+        "max": 62
+      },
+      {
+        "name": "Dep1Date",
+        "dtype": "DATE",
+        "non_null": 530,
+        "min": "2005-02-01",
+        "max": "2006-11-14"
+      },
+      {
+        "name": "ReasonCA",
+        "dtype": "BIGINT",
+        "non_null": 530,
+        "min": 1,
+        "max": 3
+      },
+      {
+        "name": "Group",
+        "dtype": "VARCHAR",
+        "non_null": 530,
+        "min": null,
+        "max": null
+      },
+      {
+        "name": "Split",
+        "dtype": "VARCHAR",
+        "non_null": 530,
+        "min": null,
+        "max": null
+      }
+    ],
+    "highrisk_columns": [
+      {
+        "name": "UserID",
+        "dtype": "DOUBLE",
+        "non_null": 530,
+        "min": "REDACTED_ID",
+        "max": "REDACTED_ID"
+      },
+      {
+        "name": "CountryID",
+        "dtype": "DOUBLE",
+        "non_null": 530,
+        "min": 40.0,
+        "max": 826.0
+      },
+      {
+        "name": "Gender",
+        "dtype": "DOUBLE",
+        "non_null": 530,
+        "min": -0.0,
+        "max": 1.0
+      },
+      {
+        "name": "ageRDATE",
+        "dtype": "DOUBLE",
+        "non_null": 530,
+        "min": 17.0,
+        "max": 62.0
+      },
+      {
+        "name": "Sereason",
+        "dtype": "DOUBLE",
+        "non_null": 530,
+        "min": 1.0,
+        "max": 3.0
+      },
+      {
+        "name": "p2sumstake",
+        "dtype": "DOUBLE",
+        "non_null": 530,
+        "min": 4.6509,
+        "max": 391628.331
+      },
+      {
+        "name": "p2sumbet",
+        "dtype": "DOUBLE",
+        "non_null": 530,
+        "min": 4.0,
+        "max": 22053.0
+      },
+      {
+        "name": "p2sumday",
+        "dtype": "DOUBLE",
+        "non_null": 530,
+        "min": 4.0,
+        "max": 673.0
+      },
+      {
+        "name": "p2intvday",
+        "dtype": "DOUBLE",
+        "non_null": 530,
+        "min": 31.0,
+        "max": 750.0
+      },
+      {
+        "name": "p2bpd",
+        "dtype": "DOUBLE",
+        "non_null": 530,
+        "min": 1.0,
+        "max": 62.51587301587302
+      },
+      {
+        "name": "p2net",
+        "dtype": "DOUBLE",
+        "non_null": 530,
+        "min": -3558.290000000008,
+        "max": 22160.471199999956
+      },
+      {
+        "name": "p2bpd1m",
+        "dtype": "DOUBLE",
+        "non_null": 530,
+        "min": 1.0,
+        "max": 43.666666666666664
+      },
+      {
+        "name": "p2stakeSD1m",
+        "dtype": "DOUBLE",
+        "non_null": 530,
+        "min": 0.046188021535170036,
+        "max": 1266.8919014147084
+      },
+      {
+        "name": "p2totalactivedays1m",
+        "dtype": "DOUBLE",
+        "non_null": 530,
+        "min": 2.0,
+        "max": 31.0
+      },
+      {
+        "name": "p2stakeSlope1m",
+        "dtype": "DOUBLE",
+        "non_null": 530,
+        "min": -5.840358281810747,
+        "max": 4.113602378826514
+      },
+      {
+        "name": "Zp2bpd1m",
+        "dtype": "DOUBLE",
+        "non_null": 530,
+        "min": -0.6228497543340957,
+        "max": 7.563982937075435
+      },
+      {
+        "name": "Zp2stakeSD1m",
+        "dtype": "DOUBLE",
+        "non_null": 530,
+        "min": -0.2673479267295893,
+        "max": 7.942163207428058
+      },
+      {
+        "name": "Zp2totalactivedays1m",
+        "dtype": "DOUBLE",
+        "non_null": 530,
+        "min": -0.5916025965947681,
+        "max": 4.51212106594396
+      },
+      {
+        "name": "Zp2stakeslope1m",
+        "dtype": "DOUBLE",
+        "non_null": 530,
+        "min": -8.030303875072509,
+        "max": 5.830177947512658
+      },
+      {
+        "name": "random",
+        "dtype": "DOUBLE",
+        "non_null": 530,
+        "min": 0.0009801797568798065,
+        "max": 0.9979716767556965
+      },
+      {
+        "name": "p2clusteringactivity",
+        "dtype": "DOUBLE",
+        "non_null": 530,
+        "min": 1.0,
+        "max": 4.0
+      },
+      {
+        "name": "p2clusterhalf1",
+        "dtype": "DOUBLE",
+        "non_null": 274,
+        "min": 1.0,
+        "max": 4.0
+      },
+      {
+        "name": "p2clusterhalf2",
+        "dtype": "DOUBLE",
+        "non_null": 256,
+        "min": 1.0,
+        "max": 4.0
+      }
+    ],
+    "liveaction_total_rows": 849928,
+    "liveaction_distinct_user_date": 849928,
+    "stratified_activity_span": [
+      {
+        "group": "non_closer",
+        "n_users": 31747,
+        "span_days_q": [
+          0.0,
+          0.0,
+          207.0,
+          677.0,
+          742.0,
+          757.0
+        ],
+        "n_active_days_q": [
+          1.0,
+          1.0,
+          7.0,
+          61.0,
+          306.0,
+          715.0
+        ],
+        "min_min_date": "2005-02-01",
+        "max_max_date": "2007-02-28",
+        "median_max_date": "2006-03-26",
+        "n_span_gt_31": 21158
+      },
+      {
+        "group": "ReasonCA=1 (unsatisfied_service)",
+        "n_users": 98,
+        "span_days_q": [
+          31.0,
+          78.7,
+          401.5,
+          671.9,
+          737.3,
+          748.0
+        ],
+        "n_active_days_q": [
+          4.0,
+          8.7,
+          35.5,
+          225.6,
+          421.7,
+          445.0
+        ],
+        "min_min_date": "2005-02-01",
+        "max_max_date": "2007-02-28",
+        "median_max_date": "2006-06-17",
+        "n_span_gt_31": 97
+      },
+      {
+        "group": "ReasonCA=2 (not_interested)",
+        "n_users": 256,
+        "span_days_q": [
+          30.0,
+          136.0,
+          395.5,
+          671.0,
+          731.5,
+          749.0
+        ],
+        "n_active_days_q": [
+          4.0,
+          7.0,
+          28.0,
+          229.0,
+          409.3,
+          676.0
+        ],
+        "min_min_date": "2005-02-01",
+        "max_max_date": "2007-02-28",
+        "median_max_date": "2006-06-17",
+        "n_span_gt_31": 255
+      },
+      {
+        "group": "ReasonCA=3 (gambling_problems)",
+        "n_users": 176,
+        "span_days_q": [
+          31.0,
+          71.5,
+          315.5,
+          569.0,
+          706.2,
+          710.0
+        ],
+        "n_active_days_q": [
+          4.0,
+          6.5,
+          31.5,
+          147.0,
+          268.5,
+          323.0
+        ],
+        "min_min_date": "2005-02-01",
+        "max_max_date": "2007-02-23",
+        "median_max_date": "2006-02-25",
+        "n_span_gt_31": 175
+      }
+    ],
+    "missing_from_c1_daily": {
+      "total": 48,
+      "min_date_le_2005_09_30": 0,
+      "min_date_gt_2005_09_30": 48,
+      "min_date_min": "2005-10-02",
+      "min_date_median": "2006-01-29",
+      "min_date_max": "2006-11-19",
+      "dep1_le_2005_09_30": 3,
+      "dep1_gt_2005_09_30": 45,
+      "by_reason_ca": [
+        {
+          "reason_ca": 1,
+          "n": 10,
+          "min_date_le_sep30": 0,
+          "min_date_gt_sep30": 10,
+          "min_date_range": [
+            "2005-12-02",
+            "2006-11-19"
+          ]
+        },
+        {
+          "reason_ca": 2,
+          "n": 22,
+          "min_date_le_sep30": 0,
+          "min_date_gt_sep30": 22,
+          "min_date_range": [
+            "2005-10-02",
+            "2006-06-16"
+          ]
+        },
+        {
+          "reason_ca": 3,
+          "n": 16,
+          "min_date_le_sep30": 0,
+          "min_date_gt_sep30": 16,
+          "min_date_range": [
+            "2005-10-06",
+            "2006-08-11"
+          ]
+        }
+      ]
+    },
+    "dep1_to_min_date_530_closers": {
+      "n_closers": 530,
+      "diff_days_q": [
+        0.0,
+        0.0,
+        1.0,
+        102.0,
+        418.8,
+        637.0
+      ],
+      "n_min_lt_dep1": 0,
+      "n_min_eq_dep1": 208
+    }
+  },
+  "block3_cohort3_matching": {
+    "demo_columns": [
+      {
+        "name": "USERID",
+        "dtype": "DOUBLE",
+        "non_null": 4134,
+        "min": "REDACTED_ID",
+        "max": "REDACTED_ID"
+      },
+      {
+        "name": "RG_case",
+        "dtype": "DOUBLE",
+        "non_null": 4134,
+        "min": -0.0,
+        "max": 1.0
+      },
+      {
+        "name": "CountryName",
+        "dtype": "VARCHAR",
+        "non_null": 4134,
+        "min": null,
+        "max": null
+      },
+      {
+        "name": "LanguageName",
+        "dtype": "VARCHAR",
+        "non_null": 4134,
+        "min": null,
+        "max": null
+      },
+      {
+        "name": "Gender",
+        "dtype": "VARCHAR",
+        "non_null": 4134,
+        "min": null,
+        "max": null
+      },
+      {
+        "name": "YearofBirth",
+        "dtype": "DOUBLE",
+        "non_null": 3967,
+        "min": 1918.0,
+        "max": 1991.0
+      },
+      {
+        "name": "Registration_date",
+        "dtype": "DATE",
+        "non_null": 3967,
+        "min": "1999-09-17",
+        "max": "2009-11-27"
+      },
+      {
+        "name": "First_Deposit_Date",
+        "dtype": "DATE",
+        "non_null": 4134,
+        "min": "2000-05-08",
+        "max": "2009-11-27"
+      }
+    ],
+    "has_match_pair_id": false,
+    "reg_and_deposit_by_case": {
+      "RG_case=0": {
+        "n_users": 2066,
+        "reg_date_nulls": 167,
+        "reg_date_q": [
+          "1999-10-03",
+          "2005-09-30",
+          "2006-12-13",
+          "2008-05-06",
+          "2009-11-27"
+        ],
+        "first_deposit_q": [
+          "2000-05-08",
+          "2006-01-24",
+          "2007-04-21",
+          "2008-07-24",
+          "2009-11-27"
+        ],
+        "male_n": 1836,
+        "male_pct": 88.87,
+        "female_n": 230,
+        "n_countries": 41,
+        "n_languages": 22
+      },
+      "RG_case=1": {
+        "n_users": 2068,
+        "reg_date_nulls": 0,
+        "reg_date_q": [
+          "1999-09-17",
+          "2005-10-25",
+          "2006-12-29",
+          "2008-05-09",
+          "2009-11-27"
+        ],
+        "first_deposit_q": [
+          "2000-05-08",
+          "2006-01-24",
+          "2007-04-21",
+          "2008-07-24",
+          "2009-11-27"
+        ],
+        "male_n": 1903,
+        "male_pct": 92.02,
+        "female_n": 165,
+        "n_countries": 42,
+        "n_languages": 21
+      }
+    },
+    "country_overlap": {
+      "c0": 41,
+      "c1": 42,
+      "both": 33
+    },
+    "language_overlap": {
+      "l0": 22,
+      "l1": 21,
+      "both": 21
+    },
+    "first_deposit_exact_day_match": {
+      "distinct_dates": 1277,
+      "dates_with_exact_1to1_count": 1275,
+      "sum_abs_diff": 2
+    },
+    "post_window_activity": {
+      "RG_case=0": {
+        "n_total": 2066,
+        "n_with_daily": 2045,
+        "min_date_q": [
+          "2000-05-08",
+          "2006-01-16",
+          "2007-04-11",
+          "2008-07-20",
+          "2009-12-04"
+        ],
+        "max_date_q": [
+          "2001-10-10",
+          "2007-05-24",
+          "2008-11-06",
+          "2009-12-12",
+          "2010-11-09"
+        ],
+        "n_active_after_2009_11_30": 520,
+        "pct_of_total_after_2009_11_30": 25.17,
+        "pct_of_active_after_2009_11_30": 25.43
+      },
+      "RG_case=1": {
+        "n_total": 2068,
+        "n_with_daily": 2068,
+        "min_date_q": [
+          "2000-05-01",
+          "2006-01-11",
+          "2007-04-05",
+          "2008-07-09",
+          "2009-11-27"
+        ],
+        "max_date_q": [
+          "2004-05-26",
+          "2009-05-07",
+          "2010-02-23",
+          "2010-10-11",
+          "2010-11-10"
+        ],
+        "n_active_after_2009_11_30": 1154,
+        "pct_of_total_after_2009_11_30": 55.8,
+        "pct_of_active_after_2009_11_30": 55.8
+      }
+    },
+    "strictly_pre_rg_usable": {
+      "n_rg_total": 2068,
+      "n_missing_rg_date": 3,
+      "n_zero_pre_rg_days": 34,
+      "ge_1_active_day": {
+        "n": 2034,
+        "pct": 98.36
+      },
+      "ge_5_active_days": {
+        "n": 1909,
+        "pct": 92.31
+      },
+      "ge_10_active_days": {
+        "n": 1802,
+        "pct": 87.14
+      },
+      "ge_30_calendar_days_span": {
+        "n": 1890,
+        "pct": 91.39
+      }
+    }
+  },
+  "block4_sublabels_and_products": {
+    "event_type_decomposition": [
+      {
+        "event_code": 2,
+        "label": "account_closure_reopening_PG",
+        "n_users": 932,
+        "n_repeat_rg": 112,
+        "pct_repeat_rg": 12.0,
+        "block_exclusion": 924,
+        "limit_action": 4,
+        "advice_admin_other": 4,
+        "pre_rg_ge_1d": 912,
+        "median_pre_turnover": 8395.85,
+        "median_pre_hold": 698.4,
+        "pre_active_with_all_null_turnover": 5
+      },
+      {
+        "event_code": 10,
+        "label": "problem_reported",
+        "n_users": 334,
+        "n_repeat_rg": 60,
+        "pct_repeat_rg": 18.0,
+        "block_exclusion": 198,
+        "limit_action": 0,
+        "advice_admin_other": 136,
+        "pre_rg_ge_1d": 330,
+        "median_pre_turnover": 8777.46,
+        "median_pre_hold": 595.92,
+        "pre_active_with_all_null_turnover": 1
+      },
+      {
+        "event_code": 4,
+        "label": "manual_limit_change",
+        "n_users": 308,
+        "n_repeat_rg": 86,
+        "pct_repeat_rg": 27.9,
+        "block_exclusion": 1,
+        "limit_action": 306,
+        "advice_admin_other": 1,
+        "pre_rg_ge_1d": 304,
+        "median_pre_turnover": 8685.67,
+        "median_pre_hold": 657.67,
+        "pre_active_with_all_null_turnover": 6
+      },
+      {
+        "event_code": 9,
+        "label": "partial_block_PG",
+        "n_users": 274,
+        "n_repeat_rg": 35,
+        "pct_repeat_rg": 12.8,
+        "block_exclusion": 247,
+        "limit_action": 0,
+        "advice_admin_other": 27,
+        "pre_rg_ge_1d": 271,
+        "median_pre_turnover": 13453.03,
+        "median_pre_hold": 1028.77,
+        "pre_active_with_all_null_turnover": 0
+      },
+      {
+        "event_code": 11,
+        "label": "request_higher_limit",
+        "n_users": 105,
+        "n_repeat_rg": 11,
+        "pct_repeat_rg": 10.5,
+        "block_exclusion": 0,
+        "limit_action": 99,
+        "advice_admin_other": 6,
+        "pre_rg_ge_1d": 103,
+        "median_pre_turnover": 62240.55,
+        "median_pre_hold": 3489.35,
+        "pre_active_with_all_null_turnover": 0
+      },
+      {
+        "event_code": 6,
+        "label": "fair_play_complainer",
+        "n_users": 41,
+        "n_repeat_rg": 3,
+        "pct_repeat_rg": 7.3,
+        "block_exclusion": 4,
+        "limit_action": 0,
+        "advice_admin_other": 37,
+        "pre_rg_ge_1d": 41,
+        "median_pre_turnover": 33445.51,
+        "median_pre_hold": 2162.42,
+        "pre_active_with_all_null_turnover": 1
+      },
+      {
+        "event_code": 1,
+        "label": "3rd_party_contact",
+        "n_users": 23,
+        "n_repeat_rg": 5,
+        "pct_repeat_rg": 21.7,
+        "block_exclusion": 3,
+        "limit_action": 0,
+        "advice_admin_other": 20,
+        "pre_rg_ge_1d": 23,
+        "median_pre_turnover": 4327.33,
+        "median_pre_hold": 597.4,
+        "pre_active_with_all_null_turnover": 0
+      },
+      {
+        "event_code": 8,
+        "label": "minor_case",
+        "n_users": 20,
+        "n_repeat_rg": 1,
+        "pct_repeat_rg": 5.0,
+        "block_exclusion": 19,
+        "limit_action": 0,
+        "advice_admin_other": 1,
+        "pre_rg_ge_1d": 20,
+        "median_pre_turnover": 402.26,
+        "median_pre_hold": 29.14,
+        "pre_active_with_all_null_turnover": 0
+      },
+      {
+        "event_code": 3,
+        "label": "cancel_outpayment",
+        "n_users": 19,
+        "n_repeat_rg": 2,
+        "pct_repeat_rg": 10.5,
+        "block_exclusion": 1,
+        "limit_action": 0,
+        "advice_admin_other": 18,
+        "pre_rg_ge_1d": 19,
+        "median_pre_turnover": 151883.8,
+        "median_pre_hold": 8643.08,
+        "pre_active_with_all_null_turnover": 0
+      },
+      {
+        "event_code": 7,
+        "label": "inpayment_block_req",
+        "n_users": 10,
+        "n_repeat_rg": 0,
+        "pct_repeat_rg": 0.0,
+        "block_exclusion": 0,
+        "limit_action": 0,
+        "advice_admin_other": 10,
+        "pre_rg_ge_1d": 10,
+        "median_pre_turnover": 35998.97,
+        "median_pre_hold": 5899.73,
+        "pre_active_with_all_null_turnover": 0
+      },
+      {
+        "event_code": 12,
+        "label": "two_events_same_day",
+        "n_users": 1,
+        "n_repeat_rg": 1,
+        "pct_repeat_rg": 100.0,
+        "block_exclusion": 0,
+        "limit_action": 0,
+        "advice_admin_other": 1,
+        "pre_rg_ge_1d": 0,
+        "median_pre_turnover": null,
+        "median_pre_hold": null,
+        "pre_active_with_all_null_turnover": 0
+      },
+      {
+        "event_code": 13,
+        "label": "not_reported",
+        "n_users": 1,
+        "n_repeat_rg": 0,
+        "pct_repeat_rg": 0.0,
+        "block_exclusion": 0,
+        "limit_action": 0,
+        "advice_admin_other": 1,
+        "pre_rg_ge_1d": 1,
+        "median_pre_turnover": 38.35,
+        "median_pre_hold": 8.45,
+        "pre_active_with_all_null_turnover": 0
+      }
+    ],
+    "product_type_audit": [
+      {
+        "product_type": 1,
+        "label": "fixed_odds",
+        "n_rows": 399410,
+        "pct_null_turnover": 0.0,
+        "pct_null_hold": 0.0,
+        "pct_null_bets": 0.0,
+        "turnover_q": [
+          0.0,
+          2.0,
+          10.0,
+          35.0,
+          13145.08
+        ],
+        "hold_q": [
+          -27866.5,
+          0.0,
+          3.04,
+          17.95,
+          7386.5
+        ]
+      },
+      {
+        "product_type": 2,
+        "label": "live_action",
+        "n_rows": 331828,
+        "pct_null_turnover": 0.0,
+        "pct_null_hold": 0.0,
+        "pct_null_bets": 0.0,
+        "turnover_q": [
+          0.0,
+          14.0,
+          68.42,
+          282.99,
+          54806.37
+        ],
+        "hold_q": [
+          -17904.36,
+          -6.81,
+          4.5,
+          35.23,
+          14776.51
+        ]
+      },
+      {
+        "product_type": 10,
+        "label": "poker_bwin*",
+        "n_rows": 127223,
+        "pct_null_turnover": 100.0,
+        "pct_null_hold": 100.0,
+        "pct_null_bets": 0.0,
+        "turnover_q": null,
+        "hold_q": null
+      },
+      {
+        "product_type": 8,
+        "label": "casino_chartwell",
+        "n_rows": 37749,
+        "pct_null_turnover": 0.0,
+        "pct_null_hold": 0.0,
+        "pct_null_bets": 0.0,
+        "turnover_q": [
+          0.0,
+          50.0,
+          237.56,
+          1092.0,
+          1311342.0
+        ],
+        "hold_q": [
+          -16653.0,
+          -5.0,
+          10.64,
+          60.25,
+          30872.0
+        ]
+      },
+      {
+        "product_type": 15,
+        "label": "minigames*",
+        "n_rows": 25646,
+        "pct_null_turnover": 100.0,
+        "pct_null_hold": 100.0,
+        "pct_null_bets": 0.0,
+        "turnover_q": null,
+        "hold_q": null
+      },
+      {
+        "product_type": 4,
+        "label": "casino_bm2",
+        "n_rows": 20749,
+        "pct_null_turnover": 0.0,
+        "pct_null_hold": 0.0,
+        "pct_null_bets": 0.0,
+        "turnover_q": [
+          0.0,
+          78.75,
+          392.0,
+          1629.6,
+          393550.0
+        ],
+        "hold_q": [
+          -49701.5,
+          -2.5,
+          17.93,
+          99.94,
+          34695.0
+        ]
+      },
+      {
+        "product_type": 6,
+        "label": "games_vs*",
+        "n_rows": 13558,
+        "pct_null_turnover": 100.0,
+        "pct_null_hold": 100.0,
+        "pct_null_bets": 0.0,
+        "turnover_q": null,
+        "hold_q": null
+      },
+      {
+        "product_type": 3,
+        "label": "poker_bm4*",
+        "n_rows": 7539,
+        "pct_null_turnover": 100.0,
+        "pct_null_hold": 100.0,
+        "pct_null_bets": 0.0,
+        "turnover_q": null,
+        "hold_q": null
+      },
+      {
+        "product_type": 14,
+        "label": "games_football*",
+        "n_rows": 7310,
+        "pct_null_turnover": 100.0,
+        "pct_null_hold": 100.0,
+        "pct_null_bets": 0.0,
+        "turnover_q": null,
+        "hold_q": null
+      },
+      {
+        "product_type": 19,
+        "label": "gamArena*",
+        "n_rows": 6122,
+        "pct_null_turnover": 100.0,
+        "pct_null_hold": 100.0,
+        "pct_null_bets": 0.0,
+        "turnover_q": null,
+        "hold_q": null
+      },
+      {
+        "product_type": 7,
+        "label": "games_bwin*",
+        "n_rows": 1741,
+        "pct_null_turnover": 100.0,
+        "pct_null_hold": 100.0,
+        "pct_null_bets": 0.0,
+        "turnover_q": null,
+        "hold_q": null
+      },
+      {
+        "product_type": 23,
+        "label": "backgammon*",
+        "n_rows": 1215,
+        "pct_null_turnover": 100.0,
+        "pct_null_hold": 100.0,
+        "pct_null_bets": 0.0,
+        "turnover_q": null,
+        "hold_q": null
+      },
+      {
+        "product_type": 5,
+        "label": "supertoto*",
+        "n_rows": 559,
+        "pct_null_turnover": 100.0,
+        "pct_null_hold": 100.0,
+        "pct_null_bets": 0.0,
+        "turnover_q": null,
+        "hold_q": null
+      },
+      {
+        "product_type": 17,
+        "label": "mobile_casino",
+        "n_rows": 506,
+        "pct_null_turnover": 0.0,
+        "pct_null_hold": 0.0,
+        "pct_null_bets": 0.0,
+        "turnover_q": [
+          0.17,
+          24.0,
+          166.21,
+          1048.67,
+          315137.06
+        ],
+        "hold_q": [
+          -750.0,
+          -6.42,
+          4.37,
+          64.15,
+          11340.1
+        ]
+      },
+      {
+        "product_type": 20,
+        "label": "gratta_e_vinci*",
+        "n_rows": 321,
+        "pct_null_turnover": 100.0,
+        "pct_null_hold": 100.0,
+        "pct_null_bets": 0.0,
+        "turnover_q": null,
+        "hold_q": null
+      },
+      {
+        "product_type": 22,
+        "label": "paradice*",
+        "n_rows": 158,
+        "pct_null_turnover": 100.0,
+        "pct_null_hold": 100.0,
+        "pct_null_bets": 0.0,
+        "turnover_q": null,
+        "hold_q": null
+      },
+      {
+        "product_type": 9,
+        "label": "race_book*",
+        "n_rows": 67,
+        "pct_null_turnover": 100.0,
+        "pct_null_hold": 100.0,
+        "pct_null_bets": 43.28,
+        "turnover_q": null,
+        "hold_q": null
+      },
+      {
+        "product_type": 21,
+        "label": "fantasy_sports*",
+        "n_rows": 38,
+        "pct_null_turnover": 100.0,
+        "pct_null_hold": 100.0,
+        "pct_null_bets": 0.0,
+        "turnover_q": null,
+        "hold_q": null
+      },
+      {
+        "product_type": 24,
+        "label": "sidegames*",
+        "n_rows": 35,
+        "pct_null_turnover": 100.0,
+        "pct_null_hold": 100.0,
+        "pct_null_bets": 0.0,
+        "turnover_q": null,
+        "hold_q": null
+      },
+      {
+        "product_type": 25,
+        "label": "bingo*",
+        "n_rows": 7,
+        "pct_null_turnover": 100.0,
+        "pct_null_hold": 100.0,
+        "pct_null_bets": 0.0,
+        "turnover_q": null,
+        "hold_q": null
+      },
+      {
+        "product_type": 16,
+        "label": "mobile_games*",
+        "n_rows": 1,
+        "pct_null_turnover": 100.0,
+        "pct_null_hold": 100.0,
+        "pct_null_bets": 0.0,
+        "turnover_q": null,
+        "hold_q": null
+      }
+    ],
+    "hold_sign_verification": {
+      "n_valid_rows": 790242,
+      "aggregate_hold_eur": 12874354.02,
+      "aggregate_turnover_eur": 271527436.92,
+      "aggregate_hold_margin_pct": 4.741,
+      "n_hold_positive": 505460,
+      "n_hold_negative": 231537,
+      "n_hold_gt_turnover": 53,
+      "n_hold_gt_turnover_over_0_01": 53,
+      "max_hold_minus_turnover": 55.0
+    }
+  },
+  "block5_signs_and_derived": {
+    "negative_value_audit": [
+      {
+        "table": "LiveMonthLiveAction",
+        "total_rows": 849928,
+        "columns": {
+          "Stake": {
+            "n_lt_0": 0,
+            "pct_lt_0": 0.0,
+            "min": 0.0
+          },
+          "Winnings": {
+            "n_lt_0": 0,
+            "pct_lt_0": 0.0,
+            "min": 0.0
+          },
+          "Bets": {
+            "n_lt_0": 0,
+            "pct_lt_0": 0.0,
+            "min": 0.0
+          }
+        }
+      },
+      {
+        "table": "c1_daily (UserDailyAggregation)",
+        "total_rows": 1740196,
+        "columns": {
+          "Stakes": {
+            "n_lt_0": 1,
+            "pct_lt_0": 0.0001,
+            "min": -28.3
+          },
+          "Winnings": {
+            "n_lt_0": 30,
+            "pct_lt_0": 0.0017,
+            "min": -40.0
+          },
+          "Bets": {
+            "n_lt_0": 1,
+            "pct_lt_0": 0.0001,
+            "min": -1.0
+          }
+        }
+      },
+      {
+        "table": "c3_daily (Daily_aggregates)",
+        "total_rows": 981782,
+        "columns": {
+          "Turnover": {
+            "n_lt_0": 0,
+            "pct_lt_0": 0.0,
+            "min": 0.0
+          },
+          "Hold": {
+            "n_lt_0": 231537,
+            "pct_lt_0": 23.5833,
+            "min": -49701.5
+          },
+          "NumberofBets": {
+            "n_lt_0": 0,
+            "pct_lt_0": 0.0,
+            "min": 0.0
+          }
+        }
+      }
+    ],
+    "analytic_tables_check": {
+      "AnalyticDataSet_HighRisk_col_count": 23,
+      "AnalyticDataSet_HighRisk_purely_derived_plus_roster": true,
+      "AnalyticDataSet_HighRisk_unique_non_raw_cols": [
+        "Random",
+        "p2clusteringactivity",
+        "p2clusterhalf1",
+        "p2clusterhalf2"
+      ],
+      "Braverman_2013_col_count": 114,
+      "Braverman_2013_duplicate_user_groups": 1,
+      "Braverman_2013_duplicate_rows_involved": 2,
+      "Braverman_2013_purely_derived_from_raw_I_III": true,
+      "Braverman_2013_unique_non_raw_cols": [
+        "ValidationSet",
+        "RiskGroup1",
+        "RiskGroup2",
+        "RiskGroupCombined"
+      ]
+    }
+  }
+}

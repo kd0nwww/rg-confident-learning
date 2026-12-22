@@ -1,0 +1,179 @@
+{
+  "bwin": {
+    "packages": {
+      "bwin_cohort3_rg": {
+        "description": "Gray 2012 / Braverman 2013 (identical Raw I-III; 1:1 case-control RG cohort; 19.5% Turnover/Hold null on 3rd-party products)",
+        "account_table": {
+          "table": "Raw_Datset_I_Demographics_Gray_LaPlante_PAB_2012",
+          "user_id_col": "USERID",
+          "registration_ts_col": "Registration_date",
+          "vse_flag_col": "RG_case"
+        },
+        "activity_table": {
+          "table": "Raw_Datset_II_Daily_aggregates_Gray_LaPlante_PAB_2012",
+          "user_id_col": "UserID",
+          "event_ts_col": "Date"
+        },
+        "vse_table": {
+          "table": "Raw_Datset_III_Responsible_gambling_details_Gray_LaPlante_PAB_2012",
+          "user_id_col": "UserID",
+          "vse_ts_col": "RGFirst_Date",
+          "vse_count_col": "RGsumevents",
+          "vse_reason_col": "Event_type_first",
+          "reason_labels": {
+            "1": "3rd_party_contact",
+            "2": "account_closure_reopening_PG",
+            "3": "cancel_outpayment",
+            "4": "manual_limit_change",
+            "6": "fair_play_complainer",
+            "7": "inpayment_block_req",
+            "8": "minor_case",
+            "9": "partial_block_PG",
+            "10": "problem_reported",
+            "11": "request_higher_limit",
+            "12": "two_events_same_day",
+            "13": "not_reported"
+          },
+          "secondary_reason_col": "Interventiontype_first",
+          "secondary_reason_labels": {
+            "1": "rg_advice",
+            "2": "reopened_after_exclusion",
+            "3": "req_not_possible",
+            "4": "blocked_investigation",
+            "5": "vip_limit_accepted",
+            "6": "partial_block_incomplete",
+            "7": "3rd_party_privacy_open",
+            "8": "partial_block_complete",
+            "9": "inpay_not_blocked",
+            "10": "inpay_blocked",
+            "11": "higher_limit_denied",
+            "12": "higher_limit_accepted",
+            "13": "limit_changed",
+            "14": "imposed_block_bwin",
+            "15": "betting_limit_changed",
+            "16": "remains_closed",
+            "17": "blocked_reimbursed",
+            "18": "partial_block_impossible"
+          }
+        },
+        "timestamp_granularity": "auto",
+        "activity_granularity": "daily",
+        "feature_columns": {
+          "stake_col": "Turnover",
+          "net_loss_col": "Hold",
+          "bets_count_col": "NumberofBets",
+          "product_col": "ProductType"
+        }
+      },
+      "bwin_livemonth_closers": {
+        "description": "Braverman & Shaffer 2010/2012 (Feb 2005 cohort; 530 closers >=30d in Roster/HighRisk; no closure date column; Dep1Date only)",
+        "account_table": {
+          "table": "LiveMonthAnalyticRoster",
+          "user_id_col": "UserID",
+          "registration_ts_col": null
+        },
+        "activity_table": {
+          "table": "LiveMonthLiveAction",
+          "user_id_col": "UserID",
+          "event_ts_col": "Date"
+        },
+        "vse_table": {
+          "table": "LiveMonthAnalyticRoster",
+          "user_id_col": "UserID",
+          "vse_ts_col": null,
+          "vse_reason_col": "ReasonCA",
+          "reason_labels": {
+            "1": "unsatisfied_service",
+            "2": "not_interested",
+            "3": "gambling_problems"
+          }
+        },
+        "denominator": "activity_unique_users",
+        "timestamp_granularity": "auto",
+        "activity_granularity": "daily",
+        "feature_columns": {
+          "stake_col": "Stake",
+          "win_col": "Winnings",
+          "bets_count_col": "Bets"
+        }
+      },
+      "bwin_cohort1_sports": {
+        "description": "LaBrie et al. 2007 (Feb-Sep 2005 multi-product daily logs; no native VSE column; negative accounting corrections exist)",
+        "account_table": {
+          "table": "RawDataIDemographicsTXT_RawDataIDemographics",
+          "user_id_col": "UserID",
+          "registration_ts_col": "RegDate"
+        },
+        "activity_table": {
+          "table": "RawDataIIUserDailyAggregationTXT_RawDataIIUserDailyAggregation",
+          "user_id_col": "UserID",
+          "event_ts_col": "Date"
+        },
+        "timestamp_format": "%Y%m%d",
+        "timestamp_granularity": "auto",
+        "activity_granularity": "daily",
+        "feature_columns": {
+          "stake_col": "Stakes",
+          "win_col": "Winnings",
+          "bets_count_col": "Bets",
+          "product_col": "ProductID"
+        }
+      }
+    },
+    "cross_table_overlaps": {
+      "tables": {
+        "c1_demo": {
+          "table": "RawDataIDemographicsTXT_RawDataIDemographics",
+          "user_id_col": "UserID"
+        },
+        "c1_daily": {
+          "table": "RawDataIIUserDailyAggregationTXT_RawDataIIUserDailyAggregation",
+          "user_id_col": "UserID"
+        },
+        "lm_daily": {
+          "table": "LiveMonthLiveAction",
+          "user_id_col": "UserID"
+        },
+        "lm_closers": {
+          "table": "LiveMonthAnalyticRoster",
+          "user_id_col": "UserID"
+        },
+        "highrisk_sav": {
+          "table": "AnalyticDataSet_HighRisk",
+          "user_id_col": "UserID"
+        },
+        "c3_demo": {
+          "table": "Raw_Datset_I_Demographics_Gray_LaPlante_PAB_2012",
+          "user_id_col": "USERID"
+        },
+        "c3_daily": {
+          "table": "Raw_Datset_II_Daily_aggregates_Gray_LaPlante_PAB_2012",
+          "user_id_col": "UserID"
+        },
+        "c3_rg": {
+          "table": "Raw_Datset_III_Responsible_gambling_details_Gray_LaPlante_PAB_2012",
+          "user_id_col": "UserID"
+        }
+      },
+      "pairs": [
+        ["c1_demo", "c1_daily"],
+        ["c1_demo", "lm_daily"],
+        ["c1_daily", "lm_daily"],
+        ["c1_demo", "lm_closers"],
+        ["c1_daily", "lm_closers"],
+        ["lm_daily", "lm_closers"],
+        ["lm_closers", "highrisk_sav"],
+        ["c1_demo", "c3_demo"],
+        ["lm_daily", "c3_demo"],
+        ["lm_closers", "c3_rg"],
+        ["c3_demo", "c3_daily"],
+        ["c3_demo", "c3_rg"]
+      ]
+    },
+    "signoff_notes": [
+      "**CONFLICT — Granularity & imbalance in bwin:** All 14 bwin tables are **date-only daily aggregates** (`within_session_var`, `inter_bet_interval`, `night_play_ratio`, bet-level loss-chasing are `NOT_COMPUTABLE`). Cohort 3 (`Gray 2012 / Braverman 2013`, identical Raw I-III) is a **1:1 matched case-control sample (50.0% RG)**, not `<2%` natural imbalance; `Braverman 2013` analytic `.sav` also has 1 duplicate `USERID` (`4,056` rows / `4,055` unique).",
+      "**OPPORTUNITY — Real-world proxy noise in bwin:** (a) `LiveMonth` (`32,277` users, `1.64%` closers, `0.55%` PG closers; `29,738` overlap `c1_daily` multi-product logs) has **ground-truth noisy proxy labels** (`354/530 = 66.8%` closed for non-gambling reasons vs. `176` PG closers), though it lacks exact closure dates and filters to `>=30d` closers; (b) `Cohort 3` (`2,068` RG cases, `316` repeat RG) mixes PG blocks (`2`/`9`/`1`=1,229) with noisy triggers (`11`: higher-limit req=105, `6`: complainer=41, `8`: minor=20, `4`: limit change=308, `10`: unverified report=334) and has heavy post-RG activity leakage.",
+      "**PROPOSED DEC-002 OPTIONS (Awaiting Architect Sign-Off):** (Option A) Pivot primary empirical benchmarks to **Dual-bwin Natural + Case-Control Design** — (1) `LiveMonth + Cohort 1` (`N=32,277`, `1.64%` natural imbalance; all closers as noisy proxy vs. `ReasonCA=3` clean PG core, using strict fixed first-30-day feature window since all 530 closed `>=30d`) + (2) `Cohort 3` (`N=4,113` active, date-censored strictly `< RGFirst_Date`; raw `RG_case` vs. PG-verified subset & repeat-RG Contour 2, plus imbalanced subsampling sensitivity sweeps `2%/5%/10%`) — strictly with daily-valid features; OR (Option B) Pause Phase 1 to request/acquire modern bet-level VSE datasets (e.g., author data-request for Entain/DraftKings or alternative open RG dataset) before locking Phase 1 features."
+    ]
+  }
+}
