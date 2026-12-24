@@ -129,7 +129,7 @@ def test_jgs_length_and_round3_edits() -> None:
     # C1: Finding-led title
     assert "Truncates Low-Stake Problem Gamblers" in main_tex, "Missing C1 finding-led title in main.tex"
 
-    # C3: Abstract <= 250 words with Control Latent FN clause (248 / 14.2% / +0.82 / +0.63 / 2.9e-95)
+    # C3: Abstract <= 250 words with harm-first findings (14.2%, 93.2%, 26)
     m_abs = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", main_tex, flags=re.S)
     assert m_abs is not None, "Missing abstract in main.tex"
     abs_raw = m_abs.group(1)
@@ -138,8 +138,8 @@ def test_jgs_length_and_round3_edits() -> None:
     abs_al = re.findall(r"\b[A-Za-z0-9-]+\b", abs_clean)
     assert len(abs_ws) <= 250, f"Abstract whitespace words {len(abs_ws)} > 250"
     assert len(abs_al) <= 250, f"Abstract alphanumeric tokens {len(abs_al)} > 250"
-    for tok in ("248", "14.2", "0.82", "0.63", "10^{-95}"):
-        assert tok in abs_raw, f"Missing C3 Control Latent FN statistic {tok!r} in Abstract"
+    for tok in (r"14.2\%", r"93.2\%", "26"):
+        assert tok in abs_raw, f"Missing C3 harm-first abstract statistic {tok!r} in Abstract"
 
     # Compact JGS body prose length: strictly 5,000 <= words <= 7,200 (target 5,200-6,800)
     body_raw = main_tex.split(r"\begin{document}")[1].split(r"\bibliographystyle")[0]
@@ -187,10 +187,10 @@ def test_jgs_length_and_round3_edits() -> None:
     # C6: Class-specific dispersion note in Proposition 1
     assert r"\sigma_0" in main_tex and r"\sigma_1" in main_tex, "Missing C6 class-specific dispersion note in main.tex"
 
-    # C20: Upstream shap issue-report sentence in BOTH main.tex and supplement_jgs.tex
-    c20_phrase = "upstream issue report is being filed with the"
-    assert c20_phrase in main_tex and "test\\_phase4\\_xai.py" in main_tex, "Missing C20 shap bug-report sentence in main.tex"
-    assert c20_phrase in supp_tex and "test\\_phase4\\_xai.py" in supp_tex, "Missing C20 shap bug-report sentence in supplement_jgs.tex"
+    # C20: Upstream shap#5116 / PR #5365 attribution in BOTH main.tex and supplement_jgs.tex
+    for tok in ("5116", "5365", "test\\_phase4\\_xai.py"):
+        assert tok in main_tex, f"Missing C20 shap upstream token {tok!r} in main.tex"
+        assert tok in supp_tex, f"Missing C20 shap upstream token {tok!r} in supplement_jgs.tex"
 
     # C23: Live Zenodo Concept DOI appears strictly once in Data and Code Availability (no placeholder left)
     assert "zenodo.XXXXXXX" not in main_tex, "Legacy zenodo.XXXXXXX placeholder still in main.tex"
